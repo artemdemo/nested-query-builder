@@ -66,7 +66,7 @@ class NestedQuery extends React.PureComponent {
                 ...this.state.query,
                 predicates: [
                     ...this.state.query.predicates,
-                    new NQRule(),
+                    new NQRule({}),
                 ],
             }),
         });
@@ -83,21 +83,30 @@ class NestedQuery extends React.PureComponent {
     renderPredicate(itemPredicate, index) {
         if (itemPredicate instanceof NQGroup) {
             return (
-                <div className='predicate-group'>
+                <div
+                    className='predicate-group'
+                    key={itemPredicate.id}
+                >
                     {itemPredicate.predicates
                         .map((item, subIndex) => this.renderPredicate(item, `${index}-${subIndex}`))}
                 </div>
             );
         } else if (itemPredicate instanceof NQObject) {
             return (
-                <div className='predicate-object'>
+                <div
+                    className='predicate-object'
+                    key={itemPredicate.id}
+                >
                     {itemPredicate.predicates
                         .map((item, subIndex) => this.renderPredicate(item, `${index}-${subIndex}`))}
                 </div>
             );
         }
         return (
-            <Rule data={itemPredicate} />
+            <Rule
+                data={itemPredicate}
+                key={itemPredicate.id}
+            />
         );
     }
 
