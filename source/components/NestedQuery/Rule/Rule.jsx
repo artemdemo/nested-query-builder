@@ -2,6 +2,10 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Select from '../../Select/Select';
 import Icon from '../../Icon/Icon';
+import { predicateTypes } from '../constants';
+import NQAtom from '../NQAtom';
+import NQGroup from '../NQGroup';
+import NQObject from '../NQObject';
 
 import './Rule.less';
 
@@ -33,7 +37,19 @@ class Rule extends React.PureComponent {
 
     handleChange = (item) => {
         const { onChange } = this.props;
-        onChange(item);
+        if (item.type === predicateTypes.ATOM) {
+            onChange(new NQAtom({
+                id: item.id,
+            }, item));
+        } else if (item.type === predicateTypes.GROUP) {
+            onChange(new NQGroup({
+                id: item.id,
+            }, item));
+        } else if (item.type === predicateTypes.OBJECT) {
+            onChange(new NQObject({
+                id: item.id,
+            }, item));
+        }
     };
 
     render() {

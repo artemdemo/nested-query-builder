@@ -4,6 +4,11 @@ import uuid from 'uuid/v1';
 import NestedQuery from '../../components/NestedQuery/NestedQuery';
 
 const MainView = () => {
+    const predicateTypes = [
+        'PredicateAtom',
+        'PredicateGroup',
+        'PredicateObject',
+    ];
     return (
         <React.Fragment>
             <NestedQuery
@@ -16,6 +21,7 @@ const MainView = () => {
                                 name,
                                 value: id,
                                 id,
+                                type: predicateTypes[Math.floor(Math.random() * predicateTypes.length)],
                             };
                         }));
                     }, 200);

@@ -38,7 +38,7 @@ class NestedQuery extends React.PureComponent {
         });
     };
 
-    renderPredicate(itemPredicate, index) {
+    renderPredicate(itemPredicate, index, parentPredicate = null) {
         const { onRequestRuleData } = this.props;
         if (itemPredicate instanceof NQGroup) {
             return (
@@ -47,7 +47,11 @@ class NestedQuery extends React.PureComponent {
                     key={itemPredicate.id}
                 >
                     {itemPredicate.predicates
-                        .map((item, subIndex) => this.renderPredicate(item, `${index}-${subIndex}`))}
+                        .map((item, subIndex) => this.renderPredicate(
+                            item,
+                            `${index}-${subIndex}`,
+                            itemPredicate,
+                        ))}
                 </div>
             );
         } else if (itemPredicate instanceof NQObject) {
@@ -57,7 +61,11 @@ class NestedQuery extends React.PureComponent {
                     key={itemPredicate.id}
                 >
                     {itemPredicate.predicates
-                        .map((item, subIndex) => this.renderPredicate(item, `${index}-${subIndex}`))}
+                        .map((item, subIndex) => this.renderPredicate(
+                            item,
+                            `${index}-${subIndex}`,
+                            itemPredicate,
+                        ))}
                 </div>
             );
         }
@@ -66,11 +74,10 @@ class NestedQuery extends React.PureComponent {
                 data={itemPredicate}
                 onChange={(item) => {
                     console.log(item);
+                    this.updateQuery(updatePredicate(this.state.query, itemPredicate, item));
                 }}
                 onRequestData={() => {
-                    // There is no parent rule, therefore I'm passing `null`
-                    // It means that I'm requesting root rules
-                    return onRequestRuleData(null);
+                    return onRequestRuleData(parentPredicate);
                 }}
                 key={itemPredicate.id}
             />
@@ -78,6 +85,7 @@ class NestedQuery extends React.PureComponent {
     }
 
     render() {
+        console.log(this.state.query);
         return (
             <div>
                 {this.renderPredicate(this.state.query, 'root')}

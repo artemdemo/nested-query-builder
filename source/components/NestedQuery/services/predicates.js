@@ -8,8 +8,8 @@ export const removePredicate = (predicatesList, predicate) => {
         return _without(predicatesList, predicate);
     }
     return predicatesList.map((item) => {
-        if (item.rules) {
-            item.rules = removePredicate(item.rules, predicate);
+        if (item.predicates) {
+            item.predicates = removePredicate(item.predicates, predicate);
             return item;
         }
         return item;
@@ -19,25 +19,30 @@ export const removePredicate = (predicatesList, predicate) => {
 export const updatePredicate = (query, oldPredicate, newPredicate) => {
     const Predicate = (() => {
         switch (true) {
-            case query instanceof NQAtom:
+            case newPredicate instanceof NQAtom:
                 return NQAtom;
-            case query instanceof NQObject:
+            case newPredicate instanceof NQObject:
                 return NQObject;
-            case query instanceof NQGroup:
+            case newPredicate instanceof NQGroup:
                 return NQGroup;
         }
         return null;
     })();
     if (query === oldPredicate) {
-        return new Predicate({
-            ...oldPredicate,
-            ...newPredicate,
-        });
+        try {
+            return new Predicate({
+                ...oldPredicate,
+                ...newPredicate,
+            });
+        } catch (e) {
+            console.warn(query);
+            throw new Error(e);
+        }
     }
     if (query instanceof NQObject || query instanceof NQGroup) {
         return new Predicate({
             ...query,
-            rules: query.rules.map((item) => {
+            predicates: query.predicates.map((item) => {
                 return updatePredicate(item, oldPredicate, newPredicate);
             }),
         });
