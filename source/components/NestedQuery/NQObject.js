@@ -1,16 +1,21 @@
 import uuid from 'uuid/v1';
+import _get from 'lodash/get';
 import { operatorTypes, predicateTypes } from './constants';
 
 class NQObject {
-    constructor({
-        operator = operatorTypes.AND,
-        id = uuid(),
-        predicates = [],
-    }) {
-        this.operator = operator;
-        this.id = id;
+    /**
+     * @param props {object}
+     * @param props.id {string}
+     * @param props.operator {string}
+     * @param props.predicates {array}
+     * @param data {*}
+     */
+    constructor(props, data) {
+        this.id = _get(props, 'id', uuid());
+        this.operator = _get(props, 'operator', operatorTypes.AND);
         this.predicate_type = predicateTypes.OBJECT;
-        this.predicates = predicates;
+        this.predicates = _get(props, 'predicates', []);
+        this.data = data;
     }
 }
 

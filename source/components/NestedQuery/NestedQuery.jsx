@@ -64,7 +64,14 @@ class NestedQuery extends React.PureComponent {
         return (
             <Rule
                 data={itemPredicate}
-                onRequestData={onRequestRuleData}
+                onChange={(item) => {
+                    console.log(item);
+                }}
+                onRequestData={() => {
+                    // There is no parent rule, therefore I'm passing `null`
+                    // It means that I'm requesting root rules
+                    return onRequestRuleData(null);
+                }}
                 key={itemPredicate.id}
             />
         );

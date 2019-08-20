@@ -31,7 +31,10 @@ class Rule extends React.PureComponent {
         }
     }
 
-    handleChange = () => {};
+    handleChange = (item) => {
+        const { onChange } = this.props;
+        onChange(item);
+    };
 
     render() {
         return (

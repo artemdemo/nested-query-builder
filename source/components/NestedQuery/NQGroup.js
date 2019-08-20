@@ -1,15 +1,18 @@
-import uuid from 'uuid/v1';
+import _get from 'lodash/get';
 import { predicateTypes, operatorTypes } from './constants';
 
 class NQGroup {
-    constructor({
-        operator = operatorTypes.AND,
-        id = uuid(),
-        predicates = [],
-    }) {
-        this.operator = operator;
+    /**
+     * @param props {object}
+     * @param props.operator {string}
+     * @param props.predicates {array}
+     * @param data {*}
+     */
+    constructor(props, data) {
+        this.operator = _get(props, 'operator', operatorTypes.AND);
         this.predicate_type = predicateTypes.GROUP;
-        this.predicates = predicates;
+        this.predicates = _get(props, 'predicates', []);
+        this.data = data;
     }
 }
 
