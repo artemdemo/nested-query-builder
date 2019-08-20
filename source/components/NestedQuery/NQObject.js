@@ -1,8 +1,8 @@
-import uuid from 'uuid/v1';
 import _get from 'lodash/get';
 import { operatorTypes, predicateTypes } from './constants';
+import NQRule from './NQRule';
 
-class NQObject {
+class NQObject extends NQRule {
     /**
      * @param props {object}
      * @param props.id {string}
@@ -11,11 +11,10 @@ class NQObject {
      * @param data {*}
      */
     constructor(props, data) {
-        this.id = _get(props, 'id', uuid());
+        super(props, data);
         this.operator = _get(props, 'operator', operatorTypes.AND);
         this.predicate_type = predicateTypes.OBJECT;
         this.predicates = _get(props, 'predicates', []);
-        this.data = data;
     }
 }
 

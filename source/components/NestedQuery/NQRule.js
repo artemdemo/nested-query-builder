@@ -9,7 +9,9 @@ class NQRule {
      */
     constructor(props, data) {
         this.id = _get(props, 'id', uuid());
-        this.data = data;
+        if (data) {
+            this.data = data;
+        }
     }
 }
 

@@ -1,8 +1,8 @@
 import _get from 'lodash/get';
-import uuid from 'uuid/v1';
 import { predicateTypes } from './constants';
+import NQRule from './NQRule';
 
-class NQAtom {
+class NQAtom extends NQRule {
     /**
      * @param props {object}
      * @param props.id {string}
@@ -11,11 +11,10 @@ class NQAtom {
      * @param data {*}
      */
     constructor(props, data) {
-        this.id = _get(props, 'id', uuid());
+        super(props, data);
         this.predicate_type = predicateTypes.ATOM;
         this.value = _get(props, 'value');
         this.operator = _get(props, 'operator');
-        this.data = data;
     }
 }
 
