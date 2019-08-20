@@ -39,12 +39,11 @@ class NestedQuery extends React.PureComponent {
         });
     };
 
-    renderPredicate(itemPredicate, parentPredicate = null) {
-        const { onRequestRuleData } = this.props;
-        if (itemPredicate instanceof NQGroup) {
+    renderRuleContent(itemPredicate) {
+        if (itemPredicate instanceof NQObject) {
             return (
                 <div
-                    className='predicate-group'
+                    className='predicate-object'
                     key={itemPredicate.id}
                 >
                     {itemPredicate.predicates
@@ -54,10 +53,16 @@ class NestedQuery extends React.PureComponent {
                         ))}
                 </div>
             );
-        } else if (itemPredicate instanceof NQObject) {
+        }
+        return null;
+    }
+
+    renderPredicate(itemPredicate, parentPredicate = null) {
+        const { onRequestRuleData } = this.props;
+        if (itemPredicate instanceof NQGroup) {
             return (
                 <div
-                    className='predicate-object'
+                    className='predicate-group'
                     key={itemPredicate.id}
                 >
                     {itemPredicate.predicates
@@ -79,7 +84,9 @@ class NestedQuery extends React.PureComponent {
                     return onRequestRuleData(parentPredicate);
                 }}
                 key={itemPredicate.id}
-            />
+            >
+                {this.renderRuleContent(itemPredicate)}
+            </Rule>
         );
     }
 

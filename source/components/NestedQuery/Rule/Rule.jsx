@@ -62,6 +62,7 @@ class Rule extends React.PureComponent {
                     disabled={this.state.loading}
                     list={this.state.data}
                 />
+                {this.props.children}
             </div>
         );
     }

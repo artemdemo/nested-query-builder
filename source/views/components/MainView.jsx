@@ -5,14 +5,15 @@ import NestedQuery from '../../components/NestedQuery/NestedQuery';
 
 const MainView = () => {
     const predicateTypes = [
-        'PredicateAtom',
-        'PredicateGroup',
+        // 'PredicateAtom',
+        // 'PredicateGroup',
         'PredicateObject',
     ];
     return (
         <React.Fragment>
             <NestedQuery
                 onRequestRuleData={() => new Promise((resolve) => {
+                    console.log('onRequestRuleData');
                     setTimeout(() => {
                         resolve(Array.from(Array(10)).map(() => {
                             const name = faker.commerce.product();

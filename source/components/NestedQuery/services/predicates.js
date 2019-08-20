@@ -33,7 +33,10 @@ export const updatePredicate = (query, oldPredicate, newPredicate) => {
             return new Predicate({
                 ...oldPredicate,
                 ...newPredicate,
-            });
+                // `id` will be used as key, therefore each object should maintain previous `id` value.
+                // This way React will not override it.
+                ...{ id: oldPredicate.id },
+            }, oldPredicate.data);
         } catch (e) {
             console.warn(query);
             throw new Error(e);
@@ -44,7 +47,7 @@ export const updatePredicate = (query, oldPredicate, newPredicate) => {
             ...query,
             predicates: query.predicates.map((item) => {
                 return updatePredicate(item, oldPredicate, newPredicate);
-            }),
+            }, oldPredicate.data),
         });
     }
     return query;
