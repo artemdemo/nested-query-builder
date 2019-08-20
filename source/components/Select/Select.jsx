@@ -2,6 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
 
+import './Select.less';
+
 const PLACEHOLDER_VALUE = 'placeholder-12#$';
 
 const Select = (props) => {
@@ -27,6 +29,7 @@ const Select = (props) => {
     return (
         <select
             className={classnames(className, {
+                select: true,
                 'form-control': true,
                 'form-control-lg': large,
                 'form-control-sm': small,

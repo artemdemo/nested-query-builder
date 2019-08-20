@@ -1,10 +1,41 @@
 /* eslint-disable consistent-return, max-len,import/newline-after-import */
+const uuid = require('uuid/v1');
 
-const campaignsRegex = /\/api\/campaigns/;
-const campaigns = require('./mock-data/campaigns.json');
+const predicatesRegex = /\/api\/predicates/;
+const predicates = () => {
+    return [
+        {
+            name: 'ECU',
+            id: uuid(),
+        },
+        {
+            name: 'HW module',
+            id: uuid(),
+        },
+        {
+            name: 'SW module',
+            id: uuid(),
+        },
+    ];
+};
 
-const emailsRegex = /\/api\/email/;
-const emails = require('./mock-data/emails.json');
+const predicatesByIdRegex = /\/api\/predicates\/(\S+)$/;
+const predicatesById = () => {
+    return [
+        {
+            name: 'Name',
+            id: uuid(),
+        },
+        {
+            name: 'Version',
+            id: uuid(),
+        },
+        {
+            name: 'Type',
+            id: uuid(),
+        },
+    ];
+};
 
 module.exports = {
     '/api': {
@@ -12,11 +43,11 @@ module.exports = {
             const testUrl = (urlRegex, method = 'GET') => urlRegex.test(req.url) && req.method === method;
 
             switch (true) {
-                case testUrl(emailsRegex):
-                    res.json(emails);
+                case testUrl(predicatesRegex):
+                    res.json(predicates());
                     return true;
-                case testUrl(campaignsRegex):
-                    res.json(campaigns);
+                case testUrl(predicatesByIdRegex):
+                    res.json(predicatesById());
                     return true;
                 default:
                     return '/index.html';

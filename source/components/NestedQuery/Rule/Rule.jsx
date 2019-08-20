@@ -2,6 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Select from '../../Select/Select';
 
+import './Rule.less';
+
 class Rule extends React.PureComponent {
     handleChange = () => {};
 
@@ -10,6 +12,7 @@ class Rule extends React.PureComponent {
             <div className='predicate-rule'>
                 <Select
                     onChange={this.handleChange}
+                    placeholder='Select...'
                     list={[
                         {name: '1', value: '1'},
                         {name: '2', value: '2'},
