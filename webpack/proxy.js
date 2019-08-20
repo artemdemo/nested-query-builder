@@ -1,11 +1,12 @@
 /* eslint-disable consistent-return, max-len,import/newline-after-import */
 const uuid = require('uuid/v1');
+const faker = require('faker');
 
 const predicatesRegex = /\/api\/predicates/;
 const predicates = () => {
     return [
         {
-            name: 'ECU',
+            name: faker.company.productName(),
             id: uuid(),
         },
         {

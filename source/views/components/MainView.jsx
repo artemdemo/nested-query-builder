@@ -1,10 +1,26 @@
 import React from 'react';
+import faker from 'faker';
+import uuid from 'uuid/v1';
 import NestedQuery from '../../components/NestedQuery/NestedQuery';
 
 const MainView = () => {
     return (
         <React.Fragment>
-            <NestedQuery />
+            <NestedQuery
+                onRequestRuleData={() => new Promise((resolve) => {
+                    setTimeout(() => {
+                        resolve(Array.from(Array(10)).map(() => {
+                            const name = faker.commerce.product();
+                            const id = uuid();
+                            return {
+                                name,
+                                value: id,
+                                id,
+                            };
+                        }));
+                    }, 200);
+                })}
+            />
         </React.Fragment>
     );
 };

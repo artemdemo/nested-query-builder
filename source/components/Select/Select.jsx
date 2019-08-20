@@ -7,7 +7,7 @@ import './Select.less';
 const PLACEHOLDER_VALUE = 'placeholder-12#$';
 
 const Select = (props) => {
-    const { className, id, placeholder, list, onChange, value, large, small } = props;
+    const { className, id, placeholder, disabled, list, onChange, value, large, small } = props;
     const onChangeValue = (e) => {
         onChange(list.find(item => item.value === e.target.value));
     };
@@ -37,6 +37,7 @@ const Select = (props) => {
             defaultValue={placeholder && !value ? PLACEHOLDER_VALUE : undefined}
             value={selectedValue && selectedValue.value}
             onChange={onChange && onChangeValue}
+            disabled={disabled}
             id={id}
         >
             {renderPlaceholder()}
@@ -62,6 +63,7 @@ Select.propTypes = {
     className: PropTypes.string,
     id: PropTypes.string,
     placeholder: PropTypes.string,
+    disabled: PropTypes.bool,
     list: PropTypes.arrayOf(valueProp),
     value: valueProp,
     onChange: PropTypes.func,
@@ -73,6 +75,7 @@ Select.defaultProps = {
     className: '',
     id: undefined,
     placeholder: undefined,
+    disabled: false,
     list: [],
     value: undefined,
     onChange: undefined,

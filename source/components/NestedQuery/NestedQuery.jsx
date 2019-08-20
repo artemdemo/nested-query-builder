@@ -1,55 +1,13 @@
 /* eslint-disable react/prefer-stateless-function */
 import React from 'react';
 import PropTypes from 'prop-types';
-import _without from 'lodash/without';
 import Button from '../Button/Button';
 import Rule from './Rule/Rule';
 import NQRule from './NQRule';
-import NQAtom from './NQAtom';
 import NQGroup from './NQGroup';
 import NQObject from './NQObject';
+import { updatePredicate, removePredicate } from './services/predicates';
 
-const removePredicate = (predicatesList, predicate) => {
-    if (predicatesList.includes(predicate)) {
-        return _without(predicatesList, predicate);
-    }
-    return predicatesList.map((item) => {
-        if (item.rules) {
-            item.rules = removePredicate(item.rules, predicate);
-            return item;
-        }
-        return item;
-    });
-};
-
-const updatePredicate = (query, oldPredicate, newPredicate) => {
-    const Predicate = (() => {
-        switch (true) {
-            case query instanceof NQAtom:
-                return NQAtom;
-            case query instanceof NQObject:
-                return NQObject;
-            case query instanceof NQGroup:
-                return NQGroup;
-        }
-        return null;
-    })();
-    if (query === oldPredicate) {
-        return new Predicate({
-            ...oldPredicate,
-            ...newPredicate,
-        });
-    }
-    if (query instanceof NQObject || query instanceof NQGroup) {
-        return new Predicate({
-            ...query,
-            rules: query.rules.map((item) => {
-                return updatePredicate(item, oldPredicate, newPredicate);
-            }),
-        });
-    }
-    return query;
-};
 
 class NestedQuery extends React.PureComponent {
     constructor(props) {
@@ -81,6 +39,7 @@ class NestedQuery extends React.PureComponent {
     };
 
     renderPredicate(itemPredicate, index) {
+        const { onRequestRuleData } = this.props;
         if (itemPredicate instanceof NQGroup) {
             return (
                 <div
@@ -105,6 +64,7 @@ class NestedQuery extends React.PureComponent {
         return (
             <Rule
                 data={itemPredicate}
+                onRequestData={onRequestRuleData}
                 key={itemPredicate.id}
             />
         );
@@ -126,6 +86,7 @@ class NestedQuery extends React.PureComponent {
 
 NestedQuery.propTypes = {
     query: PropTypes.shape({}),
+    onRequestRuleData: PropTypes.func.isRequired,
 };
 
 NestedQuery.defaultProps = {
