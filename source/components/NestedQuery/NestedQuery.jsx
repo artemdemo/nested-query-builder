@@ -1,6 +1,7 @@
 /* eslint-disable react/prefer-stateless-function */
 import React from 'react';
 import PropTypes from 'prop-types';
+import _get from 'lodash/get';
 import Button from '../Button/Button';
 import Rule from './Rule/Rule';
 import NQRule from './NQRule';
@@ -38,7 +39,7 @@ class NestedQuery extends React.PureComponent {
         });
     };
 
-    renderPredicate(itemPredicate, index, parentPredicate = null) {
+    renderPredicate(itemPredicate, parentPredicate = null) {
         const { onRequestRuleData } = this.props;
         if (itemPredicate instanceof NQGroup) {
             return (
@@ -47,9 +48,8 @@ class NestedQuery extends React.PureComponent {
                     key={itemPredicate.id}
                 >
                     {itemPredicate.predicates
-                        .map((item, subIndex) => this.renderPredicate(
+                        .map(item => this.renderPredicate(
                             item,
-                            `${index}-${subIndex}`,
                             itemPredicate,
                         ))}
                 </div>
@@ -61,9 +61,8 @@ class NestedQuery extends React.PureComponent {
                     key={itemPredicate.id}
                 >
                     {itemPredicate.predicates
-                        .map((item, subIndex) => this.renderPredicate(
+                        .map(item => this.renderPredicate(
                             item,
-                            `${index}-${subIndex}`,
                             itemPredicate,
                         ))}
                 </div>
