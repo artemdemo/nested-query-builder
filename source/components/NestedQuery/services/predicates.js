@@ -33,9 +33,9 @@ export const updatePredicate = (query, oldPredicate, newPredicate) => {
             return new Predicate({
                 ...oldPredicate,
                 ...newPredicate,
-                // `id` will be used as key, therefore each object should maintain previous `id` value.
+                // `$id` will be used as key, therefore each object should maintain previous `$id` value.
                 // This way React will not override it.
-                ...{ id: oldPredicate.id },
+                ...{ $id: oldPredicate.$id },
             }, oldPredicate.data);
         } catch (e) {
             console.warn(query);

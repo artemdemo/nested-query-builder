@@ -5,7 +5,7 @@ import NQRule from './NQRule';
 class NQAtom extends NQRule {
     /**
      * @param props {object}
-     * @param props.id {string}
+     * @param props.$id {string}
      * @param props.operator {string}
      * @param props.value {string}
      * @param data {*}

@@ -39,15 +39,15 @@ class Rule extends React.PureComponent {
         const { onChange } = this.props;
         if (item.type === predicateTypes.ATOM) {
             onChange(new NQAtom({
-                id: item.id,
+                $id: item.$id,
             }, item));
         } else if (item.type === predicateTypes.GROUP) {
             onChange(new NQGroup({
-                id: item.id,
+                $id: item.$id,
             }, item));
         } else if (item.type === predicateTypes.OBJECT) {
             onChange(new NQObject({
-                id: item.id,
+                $id: item.$id,
             }, item));
         }
     };
