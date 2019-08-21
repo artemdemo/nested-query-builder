@@ -8,6 +8,7 @@ import NQGroup from './NQGroup';
 import NQObject from './NQObject';
 import { updatePredicate, removePredicate } from './services/predicates';
 
+import './NestedQuery.less';
 
 class NestedQuery extends React.PureComponent {
     constructor(props) {
@@ -58,6 +59,20 @@ class NestedQuery extends React.PureComponent {
 
     renderPredicate(itemPredicate, parentPredicate = null) {
         const { onRequestRuleData } = this.props;
+        const ruleEl = (
+            <Rule
+                data={itemPredicate}
+                onChange={(item) => {
+                    this.updateQuery(updatePredicate(this.state.query, itemPredicate, item));
+                }}
+                onRequestData={() => {
+                    return onRequestRuleData(parentPredicate);
+                }}
+                key={itemPredicate.$id}
+            >
+                {this.renderRuleContent(itemPredicate)}
+            </Rule>
+        );
         if (itemPredicate instanceof NQGroup) {
             return (
                 <div
@@ -72,20 +87,7 @@ class NestedQuery extends React.PureComponent {
                 </div>
             );
         }
-        return (
-            <Rule
-                data={itemPredicate}
-                onChange={(item) => {
-                    this.updateQuery(updatePredicate(this.state.query, itemPredicate, item));
-                }}
-                onRequestData={() => {
-                    return onRequestRuleData(parentPredicate);
-                }}
-                key={itemPredicate.$id}
-            >
-                {this.renderRuleContent(itemPredicate)}
-            </Rule>
-        );
+        return ruleEl;
     }
 
     render() {

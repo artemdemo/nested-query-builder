@@ -1,4 +1,4 @@
-import uuid from 'uuid/v1';
+import uuid from 'uuid/v4';
 import _get from 'lodash/get';
 
 class NQRule {
@@ -7,7 +7,7 @@ class NQRule {
      * @param props.$id {string}
      * @param data {*}
      */
-    constructor(props, data) {
+    constructor(props, data = null) {
         this.$id = _get(props, '$id', uuid());
         if (data) {
             this.data = data;

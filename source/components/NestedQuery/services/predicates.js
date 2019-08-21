@@ -1,7 +1,9 @@
+import _get from 'lodash/get';
 import _without from 'lodash/without';
 import NQAtom from '../NQAtom';
 import NQObject from '../NQObject';
 import NQGroup from '../NQGroup';
+import NQRule from '../NQRule';
 
 export const removePredicate = (predicatesList, predicate) => {
     if (predicatesList.includes(predicate)) {
@@ -30,13 +32,21 @@ export const updatePredicate = (query, oldPredicate, newPredicate) => {
     })();
     if (query === oldPredicate) {
         try {
-            return new Predicate({
-                ...oldPredicate,
-                ...newPredicate,
-                // `$id` will be used as key, therefore each object should maintain previous `$id` value.
-                // This way React will not override it.
-                ...{ $id: oldPredicate.$id },
-            }, oldPredicate.data);
+            return new Predicate(
+                Object.assign(
+                    oldPredicate,
+                    newPredicate,
+                    // `$id` will be used as key, therefore each object should maintain previous `$id` value.
+                    // This way React will not override it.
+                    oldPredicate.$id ? { $id: oldPredicate.$id } : null,
+                    // If there is no `predicates` in the list, then I'm adding general `NQRule`
+                    // This will be placeholder for the next selection
+                    _get(newPredicate, 'predicates.length') === 0 ?
+                        { predicates: [new NQRule({})] } :
+                        null,
+                ),
+                oldPredicate.data,
+            );
         } catch (e) {
             console.warn(query);
             throw new Error(e);

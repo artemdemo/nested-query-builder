@@ -1,6 +1,6 @@
 import React from 'react';
 import faker from 'faker';
-import uuid from 'uuid/v1';
+import uuid from 'uuid/v4';
 import NestedQuery from '../../components/NestedQuery/NestedQuery';
 
 const MainView = () => {
@@ -12,8 +12,8 @@ const MainView = () => {
     return (
         <React.Fragment>
             <NestedQuery
-                onRequestRuleData={() => new Promise((resolve) => {
-                    console.log('onRequestRuleData');
+                onRequestRuleData={parentPredicate => new Promise((resolve) => {
+                    // Here I'm mocking response from the server.
                     setTimeout(() => {
                         resolve(Array.from(Array(10)).map(() => {
                             const name = faker.commerce.product();
