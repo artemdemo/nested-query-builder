@@ -10,7 +10,7 @@ class NQAtom extends NQRule {
      * @param props.value {string}
      * @param data {*}
      */
-    constructor(props, data) {
+    constructor(props, data = null) {
         super(props, data);
         this.predicate_type = predicateTypes.ATOM;
         this.value = _get(props, 'value');

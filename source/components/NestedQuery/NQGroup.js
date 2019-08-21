@@ -9,7 +9,7 @@ class NQGroup extends NQRule {
      * @param props.predicates {array}
      * @param data {*}
      */
-    constructor(props, data) {
+    constructor(props, data = null) {
         super(props, data);
         this.operator = _get(props, 'operator', operatorTypes.AND);
         this.predicate_type = predicateTypes.GROUP;
