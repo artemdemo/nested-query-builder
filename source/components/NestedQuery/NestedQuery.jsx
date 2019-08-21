@@ -32,6 +32,7 @@ class NestedQuery extends React.PureComponent {
     };
 
     updateQuery = (query) => {
+        console.log(query);
         this.setState({
             query: new NQGroup({
                 ...query,
@@ -46,11 +47,7 @@ class NestedQuery extends React.PureComponent {
                     className='predicate-object'
                     key={itemPredicate.$id}
                 >
-                    {itemPredicate.predicates
-                        .map(item => this.renderPredicate(
-                            item,
-                            itemPredicate,
-                        ))}
+                    {this.renderPredicate(itemPredicate.predicate, itemPredicate)}
                 </div>
             );
         }

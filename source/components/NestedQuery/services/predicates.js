@@ -1,9 +1,7 @@
-import _get from 'lodash/get';
 import _without from 'lodash/without';
 import NQAtom from '../NQAtom';
 import NQObject from '../NQObject';
 import NQGroup from '../NQGroup';
-import NQRule from '../NQRule';
 
 export const removePredicate = (predicatesList, predicate) => {
     if (predicatesList.includes(predicate)) {
@@ -19,18 +17,18 @@ export const removePredicate = (predicatesList, predicate) => {
 };
 
 export const updatePredicate = (query, oldPredicate, newPredicate) => {
-    const Predicate = (() => {
-        switch (true) {
-            case newPredicate instanceof NQAtom:
-                return NQAtom;
-            case newPredicate instanceof NQObject:
-                return NQObject;
-            case newPredicate instanceof NQGroup:
-                return NQGroup;
-        }
-        return null;
-    })();
     if (query === oldPredicate) {
+        const Predicate = (() => {
+            switch (true) {
+                case newPredicate instanceof NQAtom:
+                    return NQAtom;
+                case newPredicate instanceof NQObject:
+                    return NQObject;
+                case newPredicate instanceof NQGroup:
+                    return NQGroup;
+            }
+            return null;
+        })();
         try {
             return new Predicate(
                 Object.assign(
@@ -39,11 +37,6 @@ export const updatePredicate = (query, oldPredicate, newPredicate) => {
                     // `$id` will be used as key, therefore each object should maintain previous `$id` value.
                     // This way React will not override it.
                     oldPredicate.$id ? { $id: oldPredicate.$id } : null,
-                    // If there is no `predicates` in the list, then I'm adding general `NQRule`
-                    // This will be placeholder for the next selection
-                    _get(newPredicate, 'predicates.length') === 0 ?
-                        { predicates: [new NQRule({})] } :
-                        null,
                 ),
                 oldPredicate.data,
             );
@@ -52,12 +45,30 @@ export const updatePredicate = (query, oldPredicate, newPredicate) => {
             throw new Error(e);
         }
     }
-    if (query instanceof NQObject || query instanceof NQGroup) {
+
+    const Predicate = (() => {
+        switch (true) {
+            case query instanceof NQAtom:
+                return NQAtom;
+            case query instanceof NQObject:
+                return NQObject;
+            case query instanceof NQGroup:
+                return NQGroup;
+        }
+        return null;
+    })();
+    if (query instanceof NQGroup) {
         return new Predicate({
             ...query,
             predicates: query.predicates.map((item) => {
                 return updatePredicate(item, oldPredicate, newPredicate);
-            }, oldPredicate.data),
+            }),
+        });
+    }
+    if (query instanceof NQObject) {
+        return new Predicate({
+            ...query,
+            predicate: updatePredicate(query.predicate, oldPredicate, newPredicate),
         });
     }
     return query;

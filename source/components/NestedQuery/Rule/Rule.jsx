@@ -8,6 +8,7 @@ import NQGroup from '../NQGroup';
 import NQObject from '../NQObject';
 
 import './Rule.less';
+import NQRule from '../NQRule';
 
 class Rule extends React.PureComponent {
     constructor(props) {
@@ -44,10 +45,20 @@ class Rule extends React.PureComponent {
         } else if (item.type === predicateTypes.GROUP) {
             onChange(new NQGroup({
                 $id: item.$id,
+                // By default I'm adding general `NQRule`.
+                // It will be placeholder for the next selection.
+                predicates: [new NQRule({})],
             }, item));
         } else if (item.type === predicateTypes.OBJECT) {
             onChange(new NQObject({
                 $id: item.$id,
+                // `object` could have only one predicate.
+                // The easiest solution is to have group placed there by default.
+                predicate: new NQGroup({
+                    // By default I'm adding general `NQRule`.
+                    // It will be placeholder for the next selection.
+                    predicates: [new NQRule({})],
+                }),
             }, item));
         }
     };
