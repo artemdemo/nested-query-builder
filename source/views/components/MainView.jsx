@@ -5,7 +5,7 @@ import NestedQuery from '../../components/NestedQuery/NestedQuery';
 
 const MainView = () => {
     const predicateTypes = [
-        // 'PredicateAtom',
+        'PredicateAtom',
         // 'PredicateGroup',
         'PredicateObject',
     ];
