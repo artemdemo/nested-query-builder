@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import classnames from 'classnames';
 import Select from '../../Select/Select';
 import Icon from '../../Icon/Icon';
+import RuleButtons from '../RuleButtons/RuleButtons';
 import { predicateTypes } from '../constants';
 import NQAtom from '../NQAtom';
 import NQGroup from '../NQGroup';
@@ -74,6 +75,7 @@ class Rule extends React.PureComponent {
     };
 
     render() {
+        const disabled = this.state.loading || this.state.loadingError;
         return (
             <div
                 className={classnames({
@@ -81,16 +83,20 @@ class Rule extends React.PureComponent {
                     'border border-danger rounded-lg': this.state.loadingError,
                 })}
             >
-                {this.state.loading ? <Icon name='spinner' /> : null}
-                <Select
-                    onChange={this.handleChange}
-                    placeholder='Select...'
-                    disabled={this.state.loading || this.state.loadingError}
-                    list={this.state.data.map(item => ({
-                        ...item,
-                        value: item.baseRi,
-                    }))}
-                />
+                <RuleButtons
+                    disabled={disabled}
+                >
+                    {this.state.loading ? <Icon name='spinner' /> : null}
+                    <Select
+                        onChange={this.handleChange}
+                        placeholder='Select...'
+                        disabled={disabled}
+                        list={this.state.data.map(item => ({
+                            ...item,
+                            value: item.baseRi,
+                        }))}
+                    />
+                </RuleButtons>
                 {this.props.children}
             </div>
         );
