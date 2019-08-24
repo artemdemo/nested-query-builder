@@ -1,14 +1,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import classnames from 'classnames';
 import Select from '../../Select/Select';
 import Icon from '../../Icon/Icon';
 import { predicateTypes } from '../constants';
 import NQAtom from '../NQAtom';
 import NQGroup from '../NQGroup';
 import NQObject from '../NQObject';
+import NQRule from '../NQRule';
 
 import './Rule.less';
-import NQRule from '../NQRule';
 
 class Rule extends React.PureComponent {
     constructor(props) {
@@ -16,6 +17,7 @@ class Rule extends React.PureComponent {
 
         this.state = {
             loading: true,
+            loadingError: false,
             data: [],
         };
     }
@@ -24,10 +26,18 @@ class Rule extends React.PureComponent {
         const { onRequestData, parent } = this.props;
         const result = onRequestData(parent);
         if (result instanceof Promise) {
-            result.then(data => this.setState({
-                data,
-                loading: false,
-            }));
+            result
+                .then(data => this.setState({
+                    data,
+                    loading: false,
+                }))
+                .catch((err) => {
+                    this.setState({
+                        loading: false,
+                        loadingError: true,
+                    });
+                    console.error(err);
+                });
         } else {
             this.setState({
                 data: result,
@@ -65,13 +75,21 @@ class Rule extends React.PureComponent {
 
     render() {
         return (
-            <div className='predicate-rule'>
+            <div
+                className={classnames({
+                    'predicate-rule': true,
+                    'border border-danger rounded-lg': this.state.loadingError,
+                })}
+            >
                 {this.state.loading ? <Icon name='spinner' /> : null}
                 <Select
                     onChange={this.handleChange}
                     placeholder='Select...'
-                    disabled={this.state.loading}
-                    list={this.state.data}
+                    disabled={this.state.loading || this.state.loadingError}
+                    list={this.state.data.map(item => ({
+                        ...item,
+                        value: item.baseRi,
+                    }))}
                 />
                 {this.props.children}
             </div>
