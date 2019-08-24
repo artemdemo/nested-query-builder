@@ -6,6 +6,8 @@ import Rule from './Rule/Rule';
 import NQRule from './NQRule';
 import NQGroup from './NQGroup';
 import NQObject from './NQObject';
+import NQAtom from './NQAtom';
+import Atom from './Atom/Atom';
 import { updatePredicate, removePredicate } from './services/predicates';
 
 import './NestedQuery.less';
@@ -48,6 +50,14 @@ class NestedQuery extends React.PureComponent {
                 >
                     {this.renderPredicate(itemPredicate.predicate, itemPredicate)}
                 </div>
+            );
+        }
+        if (itemPredicate instanceof NQAtom) {
+            return (
+                <Atom
+                    data={itemPredicate}
+                    key={itemPredicate.$id}
+                />
             );
         }
         return null;

@@ -21,6 +21,11 @@ const basePredicates = [
         baseRi: '08776616-ea19-40f4-91d9-ebbe0ad8c02c',
     },
     {
+        name: 'Atom',
+        type: 'PredicateAtom',
+        baseRi: '254fb029-b4ed-40d0-a8af-36893a6eb8cb',
+    },
+    {
         name: 'Err',
         type: 'PredicateObject',
         baseRi: '123',
