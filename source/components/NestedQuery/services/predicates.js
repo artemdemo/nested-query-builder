@@ -86,3 +86,30 @@ export const updatePredicate = (query, oldPredicate, newPredicate) => {
     }
     return query;
 };
+
+export const addToParent = (parent, child) => {
+    let newPredicate = null;
+    if (parent instanceof NQObject) {
+        newPredicate = new NQObject({
+            ...parent,
+            // Here I'm assuming that `predicate` property of NQObject is a group.
+            // It's true in current implementation, but not necessary true in the general case.
+            predicate: new NQGroup({
+                ...parent.predicate,
+                predicates: [
+                    ...parent.predicate.predicates,
+                    child,
+                ],
+            }),
+        }, parent.data);
+    } else if (parent instanceof NQGroup) {
+        newPredicate = new NQGroup({
+            ...parent,
+            predicates: [
+                ...parent.predicates,
+                child,
+            ],
+        }, parent.data);
+    }
+    return newPredicate;
+};

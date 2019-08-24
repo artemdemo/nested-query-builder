@@ -8,7 +8,7 @@ import NQGroup from './NQGroup';
 import NQObject from './NQObject';
 import NQAtom from './NQAtom';
 import Atom from './Atom/Atom';
-import { updatePredicate, removePredicate } from './services/predicates';
+import { updatePredicate, removePredicate, addToParent } from './services/predicates';
 
 import './NestedQuery.less';
 
@@ -22,30 +22,10 @@ class NestedQuery extends React.PureComponent {
     }
 
     onAddRule = (parent) => {
-        let newPredicate = null;
-        if (parent instanceof NQObject) {
-            newPredicate = new NQObject({
-                ...parent,
-                // Here I'm assuming that `predicate` property of NQObject is a group.
-                // It's true in current implementation, but not necessary true in the general case.
-                predicate: new NQGroup({
-                    ...parent.predicate,
-                    predicates: [
-                        ...parent.predicate.predicates,
-                        new NQRule({}),
-                    ],
-                }),
-            }, parent.data);
-        } else if (parent instanceof NQGroup) {
-            newPredicate = new NQGroup({
-                ...parent,
-                predicates: [
-                    ...parent.predicates,
-                    new NQRule({}),
-                ],
-            }, parent.data);
-        }
-
+        const newPredicate = addToParent(
+            parent,
+            new NQRule({}),
+        );
         if (newPredicate) {
             this.setState({
                 query: updatePredicate(
@@ -58,7 +38,23 @@ class NestedQuery extends React.PureComponent {
     };
 
     onAddGroup = (parent) => {
-        console.log(parent);
+        const newPredicate = addToParent(
+            parent,
+            new NQGroup({
+                predicates: [
+                    new NQRule({}),
+                ],
+            }),
+        );
+        if (newPredicate) {
+            this.setState({
+                query: updatePredicate(
+                    this.state.query,
+                    parent,
+                    newPredicate,
+                ),
+            });
+        }
     };
 
     onDelete = (predicate) => {
