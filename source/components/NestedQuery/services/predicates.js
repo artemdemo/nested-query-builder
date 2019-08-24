@@ -10,12 +10,12 @@ export const removePredicate = (query, predicate) => {
             const predicates = _without(query.predicates, predicate);
             return new NQGroup({
                 ...query,
-                predicates: predicates.length > 0 ? predicates : [new NQRule({}, predicate.data)],
+                predicates,
             }, query.data);
         }
         return new NQGroup({
             ...query,
-            predicates: query.predicates.map(item => removePredicate(item, predicate)),
+            predicates: query.predicates.map(item => removePredicate(item, predicate, true)),
         }, query.data);
     }
 

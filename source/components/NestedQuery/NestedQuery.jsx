@@ -1,6 +1,7 @@
 /* eslint-disable react/prefer-stateless-function */
 import React from 'react';
 import PropTypes from 'prop-types';
+import classnames from 'classnames';
 import Button from '../Button/Button';
 import Rule from './Rule/Rule';
 import NQRule from './NQRule';
@@ -129,7 +130,10 @@ class NestedQuery extends React.PureComponent {
         if (itemPredicate instanceof NQGroup) {
             return (
                 <div
-                    className='predicate-group'
+                    className={classnames({
+                        'predicate-group': true,
+                        'predicate-group_empty': itemPredicate.predicates.length === 0,
+                    })}
                     key={itemPredicate.$id}
                 >
                     {itemPredicate.predicates
