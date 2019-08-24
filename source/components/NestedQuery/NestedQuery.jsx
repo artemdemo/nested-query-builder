@@ -21,6 +21,18 @@ class NestedQuery extends React.PureComponent {
         };
     }
 
+    onAddRule = (parent) => {
+        console.log(parent);
+    };
+
+    onAddGroup = (parent) => {
+        console.log(parent);
+    };
+
+    onDelete = (rule) => {
+        console.log(rule);
+    };
+
     addRule = () => {
         this.setState({
             query: new NQGroup({
@@ -69,6 +81,9 @@ class NestedQuery extends React.PureComponent {
             <Rule
                 data={itemPredicate}
                 parent={parentPredicate}
+                onAddRule={this.onAddRule}
+                onAddGroup={this.onAddGroup}
+                onDelete={this.onDelete}
                 onChange={(item) => {
                     this.updateQuery(updatePredicate(this.state.query, itemPredicate, item));
                 }}

@@ -47,6 +47,21 @@ class Rule extends React.PureComponent {
         }
     }
 
+    onAddRule = () => {
+        const { parent, onAddRule } = this.props;
+        onAddRule(parent);
+    };
+
+    onAddGroup = () => {
+        const { parent, onAddGroup } = this.props;
+        onAddGroup(parent);
+    };
+
+    onDelete = () => {
+        const { data, onDelete } = this.props;
+        onDelete(data);
+    };
+
     handleChange = (item) => {
         const { onChange } = this.props;
         if (item.type === predicateTypes.ATOM) {
@@ -84,6 +99,9 @@ class Rule extends React.PureComponent {
                 })}
             >
                 <RuleButtons
+                    onAddRule={this.onAddRule}
+                    onAddGroup={this.onAddGroup}
+                    onDelete={this.onDelete}
                     disabled={disabled}
                 >
                     {this.state.loading ? <Icon name='spinner' /> : null}
@@ -107,6 +125,9 @@ Rule.propTypes = {
     data: PropTypes.shape({}),
     parent: PropTypes.shape({}),
     onChange: PropTypes.func,
+    onAddRule: PropTypes.func.isRequired,
+    onAddGroup: PropTypes.func.isRequired,
+    onDelete: PropTypes.func.isRequired,
     onRequestData: PropTypes.func.isRequired,
 };
 
