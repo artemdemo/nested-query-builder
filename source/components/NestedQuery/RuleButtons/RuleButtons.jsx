@@ -6,7 +6,7 @@ import './RuleButtons.less';
 
 class RuleButtons extends React.PureComponent {
     renderButtons() {
-        const { disabled, onAddRule, onAddGroup, onDelete } = this.props;
+        const { disabled, onAddRule, onAddGroup, onDelete, level } = this.props;
         if (!disabled) {
             return (
                 <React.Fragment>
@@ -54,13 +54,15 @@ RuleButtons.propTypes = {
     onAddRule: PropTypes.func,
     onAddGroup: PropTypes.func,
     onDelete: PropTypes.func,
+    level: PropTypes.number,
 };
 
-RuleButtons.defaltProps = {
+RuleButtons.defaultProps = {
     disabled: false,
     onAddRule: undefined,
     onAddGroup: undefined,
     onDelete: undefined,
+    level: 0,
 };
 
 export default RuleButtons;

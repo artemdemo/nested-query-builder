@@ -87,14 +87,14 @@ class NestedQuery extends React.PureComponent {
         });
     };
 
-    renderRuleContent(itemPredicate) {
+    renderRuleContent(itemPredicate, level) {
         if (itemPredicate instanceof NQObject) {
             return (
                 <div
                     className='predicate-object'
                     key={itemPredicate.$id}
                 >
-                    {this.renderPredicate(itemPredicate.predicate, itemPredicate)}
+                    {this.renderPredicate(itemPredicate.predicate, itemPredicate, level)}
                 </div>
             );
         }
@@ -109,7 +109,7 @@ class NestedQuery extends React.PureComponent {
         return null;
     }
 
-    renderPredicate(itemPredicate, parentPredicate = null) {
+    renderPredicate(itemPredicate, parentPredicate = null, level = 0) {
         const { onRequestRuleData } = this.props;
         const ruleEl = (
             <Rule
@@ -124,9 +124,10 @@ class NestedQuery extends React.PureComponent {
                 onRequestData={(parent) => {
                     return onRequestRuleData(parent);
                 }}
+                level={level}
                 key={itemPredicate.$id}
             >
-                {this.renderRuleContent(itemPredicate, parentPredicate)}
+                {this.renderRuleContent(itemPredicate, level)}
             </Rule>
         );
         if (itemPredicate instanceof NQGroup) {
@@ -139,6 +140,7 @@ class NestedQuery extends React.PureComponent {
                         .map(item => this.renderPredicate(
                             item,
                             parentPredicate instanceof NQObject ? parentPredicate : itemPredicate,
+                            level + 1,
                         ))}
                 </div>
             );
@@ -149,7 +151,7 @@ class NestedQuery extends React.PureComponent {
     render() {
         return (
             <div>
-                {this.renderPredicate(this.state.query)}
+                {this.renderPredicate(this.state.query, null, -1)}
                 <Button
                     onClick={this.addRule}
                 >

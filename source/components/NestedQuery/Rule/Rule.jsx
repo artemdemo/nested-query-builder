@@ -90,6 +90,7 @@ class Rule extends React.PureComponent {
     };
 
     render() {
+        const { level } = this.props;
         const disabled = this.state.loading || this.state.loadingError;
         return (
             <div
@@ -103,6 +104,7 @@ class Rule extends React.PureComponent {
                     onAddGroup={this.onAddGroup}
                     onDelete={this.onDelete}
                     disabled={disabled}
+                    level={level}
                 >
                     {this.state.loading ? <Icon name='spinner' /> : null}
                     <Select
@@ -124,6 +126,7 @@ class Rule extends React.PureComponent {
 Rule.propTypes = {
     data: PropTypes.shape({}),
     parent: PropTypes.shape({}),
+    level: PropTypes.number,
     onChange: PropTypes.func,
     onAddRule: PropTypes.func.isRequired,
     onAddGroup: PropTypes.func.isRequired,
@@ -134,6 +137,7 @@ Rule.propTypes = {
 Rule.defaultProps = {
     data: {},
     parent: null,
+    level: 0,
     onChange: null,
 };
 
