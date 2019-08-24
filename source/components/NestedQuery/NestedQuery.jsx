@@ -61,8 +61,10 @@ class NestedQuery extends React.PureComponent {
         console.log(parent);
     };
 
-    onDelete = (rule) => {
-        console.log(rule);
+    onDelete = (predicate) => {
+        this.setState({
+            query: removePredicate(this.state.query, predicate),
+        });
     };
 
     addRule = () => {

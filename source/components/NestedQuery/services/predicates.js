@@ -1,19 +1,32 @@
 import _without from 'lodash/without';
+import NQRule from '../NQRule';
 import NQAtom from '../NQAtom';
 import NQObject from '../NQObject';
 import NQGroup from '../NQGroup';
 
-export const removePredicate = (predicatesList, predicate) => {
-    if (predicatesList.includes(predicate)) {
-        return _without(predicatesList, predicate);
-    }
-    return predicatesList.map((item) => {
-        if (item.predicates) {
-            item.predicates = removePredicate(item.predicates, predicate);
-            return item;
+export const removePredicate = (query, predicate) => {
+    if (query instanceof NQGroup) {
+        if (query.predicates.includes(predicate)) {
+            const predicates = _without(query.predicates, predicate);
+            return new NQGroup({
+                ...query,
+                predicates: predicates.length > 0 ? predicates : [new NQRule({}, predicate.data)],
+            }, query.data);
         }
-        return item;
-    });
+        return new NQGroup({
+            ...query,
+            predicates: query.predicates.map(item => removePredicate(item, predicate)),
+        }, query.data);
+    }
+
+    if (query instanceof NQObject && query.predicate instanceof NQGroup) {
+        return new NQObject({
+            ...query,
+            predicate: removePredicate(query.predicate, predicate),
+        }, query.data);
+    }
+
+    return query;
 };
 
 export const updatePredicate = (query, oldPredicate, newPredicate) => {
@@ -63,13 +76,13 @@ export const updatePredicate = (query, oldPredicate, newPredicate) => {
             predicates: query.predicates.map((item) => {
                 return updatePredicate(item, oldPredicate, newPredicate);
             }),
-        });
+        }, query.data);
     }
     if (query instanceof NQObject) {
         return new Predicate({
             ...query,
             predicate: updatePredicate(query.predicate, oldPredicate, newPredicate),
-        });
+        }, query.data);
     }
     return query;
 };
