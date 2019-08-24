@@ -8,7 +8,7 @@ const MainView = () => {
         <React.Fragment>
             <NestedQuery
                 onRequestRuleData={(parentPredicate) => {
-                    return loadPredicates(_get(parentPredicate, 'baseRi', null));
+                    return loadPredicates(_get(parentPredicate, 'data.baseRi', null));
                 }}
             />
         </React.Fragment>

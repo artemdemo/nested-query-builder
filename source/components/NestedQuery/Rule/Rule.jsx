@@ -21,8 +21,8 @@ class Rule extends React.PureComponent {
     }
 
     componentDidMount() {
-        const { onRequestData } = this.props;
-        const result = onRequestData();
+        const { onRequestData, parent } = this.props;
+        const result = onRequestData(parent);
         if (result instanceof Promise) {
             result.then(data => this.setState({
                 data,
@@ -81,12 +81,14 @@ class Rule extends React.PureComponent {
 
 Rule.propTypes = {
     data: PropTypes.shape({}),
+    parent: PropTypes.shape({}),
     onChange: PropTypes.func,
     onRequestData: PropTypes.func.isRequired,
 };
 
 Rule.defaultProps = {
     data: {},
+    parent: null,
     onChange: null,
 };
 
