@@ -27,13 +27,11 @@ class NestedQuery extends React.PureComponent {
             new NQRule({}),
         );
         if (newPredicate) {
-            this.setState({
-                query: updatePredicate(
-                    this.state.query,
-                    parent,
-                    newPredicate,
-                ),
-            });
+            this.updateQuery(updatePredicate(
+                this.state.query,
+                parent,
+                newPredicate,
+            ));
         }
     };
 
@@ -47,39 +45,45 @@ class NestedQuery extends React.PureComponent {
             }),
         );
         if (newPredicate) {
-            this.setState({
-                query: updatePredicate(
-                    this.state.query,
-                    parent,
-                    newPredicate,
-                ),
-            });
+            this.updateQuery(updatePredicate(
+                this.state.query,
+                parent,
+                newPredicate,
+            ));
         }
     };
 
     onDelete = (predicate) => {
-        this.setState({
-            query: removePredicate(this.state.query, predicate),
-        });
+        this.updateQuery(removePredicate(this.state.query, predicate));
     };
 
     addRule = () => {
-        this.setState({
-            query: new NQGroup({
-                ...this.state.query,
-                predicates: [
-                    ...this.state.query.predicates,
-                    new NQRule({}),
-                ],
+        this.updateQuery(new NQGroup({
+            ...this.state.query,
+            predicates: [
+                ...this.state.query.predicates,
+                new NQRule({}),
+            ],
+        }));
+    };
+
+    handleChangeAtom = (predicate, data) => {
+        this.updateQuery(updatePredicate(
+            this.state.query,
+            predicate,
+            new NQAtom({
+                value: data.value,
+                operator: data.operator.value,
             }),
-        });
+        ));
     };
 
     updateQuery = (query) => {
+        const { onChange } = this.props;
         this.setState({
-            query: new NQGroup({
-                ...query,
-            }),
+            query,
+        }, () => {
+            onChange && onChange(this.state.query);
         });
     };
 
@@ -100,6 +104,7 @@ class NestedQuery extends React.PureComponent {
             return (
                 <Atom
                     data={itemPredicate}
+                    onChange={this.handleChangeAtom}
                     key={itemPredicate.$id}
                 />
             );
@@ -177,11 +182,13 @@ class NestedQuery extends React.PureComponent {
 
 NestedQuery.propTypes = {
     query: PropTypes.shape({}),
+    onChange: PropTypes.func,
     onRequestRuleData: PropTypes.func.isRequired,
 };
 
 NestedQuery.defaultProps = {
     query: {},
+    onChange: null,
 };
 
 export default NestedQuery;

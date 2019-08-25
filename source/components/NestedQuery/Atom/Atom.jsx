@@ -24,12 +24,20 @@ class Atom extends React.PureComponent {
     onChangeOperator = (operator) => {
         this.setState({
             operator,
-        });
+        }, this.updateParent);
     };
 
     onChangeValue = (e) => {
         this.setState({
             value: e.target.value,
+        }, this.updateParent);
+    };
+
+    updateParent = () => {
+        const { onChange, data } = this.props;
+        onChange(data, {
+            value: this.state.value,
+            operator: this.state.operator,
         });
     };
 
@@ -52,6 +60,7 @@ class Atom extends React.PureComponent {
 
 Atom.propTypes = {
     data: PropTypes.instanceOf(NQAtom).isRequired,
+    onChange: PropTypes.func.isRequired,
 };
 
 export default Atom;
