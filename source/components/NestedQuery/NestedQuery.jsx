@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import classnames from 'classnames';
 import Button from '../Button/Button';
 import Rule from './Rule/Rule';
+import Group from './Group/Group';
 import NQRule from './NQRule';
 import NQGroup from './NQGroup';
 import NQObject from './NQObject';
@@ -129,11 +130,8 @@ class NestedQuery extends React.PureComponent {
         );
         if (itemPredicate instanceof NQGroup) {
             return (
-                <div
-                    className={classnames({
-                        'predicate-group': true,
-                        'predicate-group_empty': itemPredicate.predicates.length === 0,
-                    })}
+                <Group
+                    data={itemPredicate}
                     key={itemPredicate.$id}
                 >
                     {itemPredicate.predicates
@@ -142,7 +140,7 @@ class NestedQuery extends React.PureComponent {
                             parentPredicate instanceof NQObject ? parentPredicate : itemPredicate,
                             level + 1,
                         ))}
-                </div>
+                </Group>
             );
         }
         return ruleEl;
