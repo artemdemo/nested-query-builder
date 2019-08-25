@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
+import GroupOperator from './GroupOperator';
 import NQGroup from '../NQGroup';
 
 import './Group.less';
@@ -16,7 +17,10 @@ class Group extends React.PureComponent {
                     'group_one-child': data.predicates.length === 1,
                 })}
             >
-                {this.props.children}
+                <GroupOperator data={data} />
+                <div className='group-content'>
+                    {this.props.children}
+                </div>
             </div>
         );
     }

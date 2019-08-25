@@ -1,0 +1,26 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import classnames from 'classnames';
+import NQGroup from '../NQGroup';
+
+import './GroupOperator.less';
+
+const GroupOperator = (props) => {
+    const { data } = props;
+    return (
+        <div
+            className={classnames({
+                'group-operator': true,
+                'group-operator_empty': data.predicates.length <= 1,
+            })}
+        >
+            {data.operator}
+        </div>
+    );
+};
+
+GroupOperator.propTypes = {
+    data: PropTypes.instanceOf(NQGroup).isRequired,
+};
+
+export default GroupOperator;
