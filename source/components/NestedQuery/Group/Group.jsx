@@ -15,10 +15,15 @@ class Group extends React.PureComponent {
                     group: true,
                     group_empty: data.predicates.length === 0,
                     'group_one-child': data.predicates.length === 1,
+                    'group_more-then-one-child': data.predicates.length > 1,
                 })}
             >
                 <GroupOperator data={data} />
-                <div className='group-content'>
+                <div
+                    className={classnames({
+                        'group-content': data.predicates.length > 1,
+                    })}
+                >
                     {this.props.children}
                 </div>
             </div>
