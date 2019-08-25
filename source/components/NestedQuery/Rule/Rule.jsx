@@ -48,13 +48,13 @@ class Rule extends React.PureComponent {
     }
 
     onAddRule = () => {
-        const { parent, onAddRule } = this.props;
-        onAddRule(parent);
+        const { parentGroup, onAddRule } = this.props;
+        onAddRule(parentGroup);
     };
 
     onAddGroup = () => {
-        const { parent, onAddGroup } = this.props;
-        onAddGroup(parent);
+        const { parentGroup, onAddGroup } = this.props;
+        onAddGroup(parentGroup);
     };
 
     onDelete = () => {
@@ -125,7 +125,12 @@ class Rule extends React.PureComponent {
 
 Rule.propTypes = {
     data: PropTypes.shape({}),
+    // Closest data parent - it could be only object.
+    // I need it in order to fetch predicates list from the server.
     parent: PropTypes.shape({}),
+    // Closes group.
+    // I need it in order to add siblings in the same group.
+    parentGroup: PropTypes.shape({}),
     level: PropTypes.number,
     onChange: PropTypes.func,
     onAddRule: PropTypes.func.isRequired,
@@ -137,6 +142,7 @@ Rule.propTypes = {
 Rule.defaultProps = {
     data: {},
     parent: null,
+    parentGroup: null,
     level: 0,
     onChange: null,
 };

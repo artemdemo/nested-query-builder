@@ -1,7 +1,6 @@
 /* eslint-disable react/prefer-stateless-function */
 import React from 'react';
 import PropTypes from 'prop-types';
-import classnames from 'classnames';
 import Button from '../Button/Button';
 import Rule from './Rule/Rule';
 import Group from './Group/Group';
@@ -92,7 +91,7 @@ class NestedQuery extends React.PureComponent {
                     className='predicate-object'
                     key={itemPredicate.$id}
                 >
-                    {this.renderPredicate(itemPredicate.predicate, itemPredicate, level)}
+                    {this.renderPredicate(itemPredicate.predicate, itemPredicate, itemPredicate.predicate, level)}
                 </div>
             );
         }
@@ -107,12 +106,21 @@ class NestedQuery extends React.PureComponent {
         return null;
     }
 
-    renderPredicate(itemPredicate, parentPredicate = null, level = 0) {
+    /**
+     * Render predicate
+     * @param itemPredicate {object} - predicate to render
+     * @param parentPredicate {object} - parent object. Will be used to fetch data
+     * @param parentGroup {object} - parent group. Siblings will be added there
+     * @param level {number}
+     * @return {*}
+     */
+    renderPredicate(itemPredicate, parentPredicate = null, parentGroup = null, level = 0) {
         const { onRequestRuleData } = this.props;
         const ruleEl = (
             <Rule
                 data={itemPredicate}
                 parent={parentPredicate}
+                parentGroup={parentGroup}
                 onAddRule={this.onAddRule}
                 onAddGroup={this.onAddGroup}
                 onDelete={this.onDelete}
@@ -138,6 +146,7 @@ class NestedQuery extends React.PureComponent {
                         .map(item => this.renderPredicate(
                             item,
                             parentPredicate instanceof NQObject ? parentPredicate : itemPredicate,
+                            itemPredicate,
                             level + 1,
                         ))}
                 </Group>
