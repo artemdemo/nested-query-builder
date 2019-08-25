@@ -4,14 +4,13 @@ import PropTypes from 'prop-types';
 import Button from '../Button/Button';
 import Rule from './Rule/Rule';
 import Group from './Group/Group';
+import Object from './Object/Object';
 import NQRule from './NQRule';
 import NQGroup from './NQGroup';
 import NQObject from './NQObject';
 import NQAtom from './NQAtom';
 import Atom from './Atom/Atom';
 import { updatePredicate, removePredicate, addToParent } from './services/predicates';
-
-import './NestedQuery.less';
 
 class NestedQuery extends React.PureComponent {
     constructor(props) {
@@ -87,12 +86,14 @@ class NestedQuery extends React.PureComponent {
     renderRuleContent(itemPredicate, level) {
         if (itemPredicate instanceof NQObject) {
             return (
-                <div
-                    className='predicate-object'
-                    key={itemPredicate.$id}
-                >
-                    {this.renderPredicate(itemPredicate.predicate, itemPredicate, itemPredicate.predicate, level)}
-                </div>
+                <Object key={itemPredicate.$id}>
+                    {this.renderPredicate(
+                        itemPredicate.predicate,
+                        itemPredicate,
+                        itemPredicate.predicate,
+                        level,
+                    )}
+                </Object>
             );
         }
         if (itemPredicate instanceof NQAtom) {
@@ -158,7 +159,12 @@ class NestedQuery extends React.PureComponent {
     render() {
         return (
             <div>
-                {this.renderPredicate(this.state.query, null, -1)}
+                {this.renderPredicate(
+                    this.state.query,
+                    null,
+                    null,
+                    -1,
+                )}
                 <Button
                     onClick={this.addRule}
                 >
