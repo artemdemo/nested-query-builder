@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
+import NQGroup from '../NQGroup';
 
 import './Group.less';
 
@@ -22,11 +23,9 @@ class Group extends React.PureComponent {
 }
 
 Group.propTypes = {
-    data: PropTypes.shape({}),
+    data: PropTypes.instanceOf(NQGroup).isRequired,
 };
 
-Group.defaultProps = {
-    data: null,
-};
+Group.defaultProps = {};
 
 export default Group;

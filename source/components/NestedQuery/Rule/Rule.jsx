@@ -124,13 +124,20 @@ class Rule extends React.PureComponent {
 }
 
 Rule.propTypes = {
-    data: PropTypes.shape({}),
-    // Closest data parent - it could be only object.
+    data: PropTypes.oneOfType([
+        PropTypes.instanceOf(NQRule),
+        PropTypes.instanceOf(NQObject),
+        PropTypes.instanceOf(NQGroup),
+    ]).isRequired,
+    // Closest data parent - it could be object or group.
     // I need it in order to fetch predicates list from the server.
-    parent: PropTypes.shape({}),
-    // Closes group.
+    parent: PropTypes.oneOfType([
+        PropTypes.instanceOf(NQGroup),
+        PropTypes.instanceOf(NQObject),
+    ]),
+    // Parent group.
     // I need it in order to add siblings in the same group.
-    parentGroup: PropTypes.shape({}),
+    parentGroup: PropTypes.instanceOf(NQGroup),
     level: PropTypes.number,
     onChange: PropTypes.func,
     onAddRule: PropTypes.func.isRequired,
@@ -140,7 +147,6 @@ Rule.propTypes = {
 };
 
 Rule.defaultProps = {
-    data: {},
     parent: null,
     parentGroup: null,
     level: 0,

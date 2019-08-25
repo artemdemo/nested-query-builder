@@ -110,7 +110,7 @@ class NestedQuery extends React.PureComponent {
     /**
      * Render predicate
      * @param itemPredicate {object} - predicate to render
-     * @param parentPredicate {object} - parent object. Will be used to fetch data
+     * @param parentPredicate {object} - parent predicate (object or group). Will be used to fetch data
      * @param parentGroup {object} - parent group. Siblings will be added there
      * @param level {number}
      * @return {*}
