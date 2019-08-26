@@ -119,7 +119,7 @@ class Rule extends React.PureComponent {
     };
 
     render() {
-        const { level } = this.props;
+        const { level, parentGroup } = this.props;
         const disabled = this.state.loading || this.state.loadingError;
         return (
             <div
@@ -134,6 +134,7 @@ class Rule extends React.PureComponent {
                     onDelete={this.onDelete}
                     disabled={disabled}
                     level={level}
+                    parentGroup={parentGroup}
                 >
                     {this.state.loading ? <Icon name='spinner' /> : null}
                     <Select

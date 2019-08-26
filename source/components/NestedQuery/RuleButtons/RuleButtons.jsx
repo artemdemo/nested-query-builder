@@ -1,12 +1,21 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import _get from 'lodash/get';
 import Icon from '../../Icon/Icon';
 
 import './RuleButtons.less';
+import NQGroup from '../NQGroup';
 
 class RuleButtons extends React.PureComponent {
     renderButtons() {
-        const { disabled, onAddRule, onAddGroup, onDelete, level } = this.props;
+        const {
+            disabled,
+            onAddRule,
+            onAddGroup,
+            onDelete,
+            parentGroup,
+            level,
+        } = this.props;
         if (!disabled) {
             return (
                 <React.Fragment>
@@ -27,6 +36,8 @@ class RuleButtons extends React.PureComponent {
                     <button
                         className='rule-buttons__btn'
                         onClick={onDelete}
+                        // User not allowed to remove last predicate in the root.
+                        disabled={level === 0 && _get(parentGroup, 'predicates.length', 0) === 1}
                         type='button'
                     >
                         <Icon name='trash-o' />
@@ -55,6 +66,7 @@ RuleButtons.propTypes = {
     onAddGroup: PropTypes.func,
     onDelete: PropTypes.func,
     level: PropTypes.number,
+    parentGroup: PropTypes.instanceOf(NQGroup),
 };
 
 RuleButtons.defaultProps = {
@@ -63,6 +75,7 @@ RuleButtons.defaultProps = {
     onAddGroup: undefined,
     onDelete: undefined,
     level: 0,
+    parentGroup: null,
 };
 
 export default RuleButtons;
