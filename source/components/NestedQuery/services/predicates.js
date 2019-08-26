@@ -1,57 +1,24 @@
 import _without from 'lodash/without';
+import NQRule from '../NQRule';
 import NQAtom from '../NQAtom';
 import NQObject from '../NQObject';
 import NQGroup from '../NQGroup';
 
-export const removePredicate = (query, predicate) => {
-    if (query instanceof NQGroup) {
-        if (query.predicates.includes(predicate)) {
-            const predicates = _without(query.predicates, predicate);
-            return new NQGroup({
-                ...query,
-                predicates,
-            }, query.data);
-        }
-        return new NQGroup({
-            ...query,
-            predicates: query.predicates.map(item => removePredicate(item, predicate, true)),
-        }, query.data);
-    }
-
-    if (query instanceof NQObject && query.predicate instanceof NQGroup) {
-        return new NQObject({
-            ...query,
-            predicate: removePredicate(query.predicate, predicate),
-        }, query.data);
-    }
-
-    return query;
-};
-
-const isInstanceOfNQ = (predicate) => {
-    return predicate instanceof NQAtom ||
-        predicate instanceof NQGroup ||
-        predicate instanceof NQObject;
-};
-
 export const updatePredicate = (query, oldPredicate, newPredicate) => {
     if (query === oldPredicate) {
         const Predicate = (() => {
-            // There are 2 scenarios of predicate updating:
-            // 1. Update existing predicate _without_ changing its class.
-            //    In this case I would like to send simple object in `newPredicate`.
-            // 2. Replace predicate with new class.
-            //    This will happen when I'm replacing NQRule placeholder.
-            // The solution is - if I can use class from `newPredicate` I'll do it.
-            // If no - I'll use class from `oldPredicate`.
-            const predicate = isInstanceOfNQ(newPredicate) ? newPredicate : oldPredicate;
             switch (true) {
-                case predicate instanceof NQAtom:
+                case newPredicate instanceof NQAtom:
                     return NQAtom;
-                case predicate instanceof NQObject:
+                case newPredicate instanceof NQObject:
                     return NQObject;
-                case predicate instanceof NQGroup:
+                case newPredicate instanceof NQGroup:
                     return NQGroup;
+                // It could be the case, that I would like to change it back to simple NQRule.
+                // For example, when I user delete last child related to the object.
+                // In this situation I would like to reset the object itself - so user will select its value again.
+                case newPredicate instanceof NQRule:
+                    return NQRule;
             }
             return null;
         })();
@@ -98,6 +65,76 @@ export const updatePredicate = (query, oldPredicate, newPredicate) => {
         }, query.data);
     }
     return query;
+};
+
+const removePredicateRunner = (query, predicate) => {
+    if (query instanceof NQGroup) {
+        if (query.predicates.includes(predicate)) {
+            const predicates = _without(query.predicates, predicate);
+            return new NQGroup({
+                ...query,
+                predicates,
+            }, query.data);
+        }
+        return new NQGroup({
+            ...query,
+            predicates: query.predicates.map(item => removePredicateRunner(item, predicate, true)),
+        }, query.data);
+    }
+
+    if (query instanceof NQObject && query.predicate instanceof NQGroup) {
+        return new NQObject({
+            ...query,
+            predicate: removePredicateRunner(query.predicate, predicate),
+        }, query.data);
+    }
+
+    return query;
+};
+
+const listEmptyPredicates = (query) => {
+    if (query instanceof NQGroup) {
+        if (query.predicates.length === 0) {
+            listEmptyPredicates.emptyPredicates.push(query);
+        } else {
+            query.predicates.forEach(item => listEmptyPredicates(item));
+        }
+    }
+
+    if (query instanceof NQObject && query.predicate instanceof NQGroup) {
+        if (query.predicate.predicates.length === 0) {
+            listEmptyPredicates.emptyPredicates.push(query);
+        } else {
+            query.predicate.predicates.forEach(item => listEmptyPredicates(item));
+        }
+    }
+};
+// I will store here empty predicates (group or object).
+// I'm using this approach since `listEmptyPredicates` will be used recursively
+// and I need variable in closure to store data.
+// BUT, I'll need manually empty it in order to use again.
+listEmptyPredicates.emptyPredicates = [];
+
+export const removePredicate = (query, predicate) => {
+    let resultQuery = removePredicateRunner(query, predicate);
+    listEmptyPredicates.emptyPredicates = [];
+    listEmptyPredicates(resultQuery);
+    const { emptyPredicates } = listEmptyPredicates;
+
+    // No I need replace empty predicates (group or object) with NQRules.
+    // I will not replace the root query, since root query should stay group no matter what.
+    // If there is root group in the list, then list will be of length 1.
+    // Therefore I only need to check that there are predicates in the list
+    // and the first one is not root query.
+    if (emptyPredicates.length > 0 && emptyPredicates[0] !== query) {
+        emptyPredicates.forEach((predicate) => {
+            // Clearing data, otherwise it will pass to new NQRule
+            predicate.data = null;
+            resultQuery = updatePredicate(resultQuery, predicate, new NQRule({}));
+        });
+    }
+
+    return resultQuery;
 };
 
 export const addToParent = (parent, child) => {
