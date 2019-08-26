@@ -1,5 +1,4 @@
 import _without from 'lodash/without';
-import NQRule from '../NQRule';
 import NQAtom from '../NQAtom';
 import NQObject from '../NQObject';
 import NQGroup from '../NQGroup';
@@ -29,15 +28,29 @@ export const removePredicate = (query, predicate) => {
     return query;
 };
 
+const isInstanceOfNQ = (predicate) => {
+    return predicate instanceof NQAtom ||
+        predicate instanceof NQGroup ||
+        predicate instanceof NQObject;
+};
+
 export const updatePredicate = (query, oldPredicate, newPredicate) => {
     if (query === oldPredicate) {
         const Predicate = (() => {
+            // There are 2 scenarios of predicate updating:
+            // 1. Update existing predicate _without_ changing its class.
+            //    In this case I would like to send simple object in `newPredicate`.
+            // 2. Replace predicate with new class.
+            //    This will happen when I'm replacing NQRule placeholder.
+            // The solution is - if I can use class from `newPredicate` I'll do it.
+            // If no - I'll use class from `oldPredicate`.
+            const predicate = isInstanceOfNQ(newPredicate) ? newPredicate : oldPredicate;
             switch (true) {
-                case newPredicate instanceof NQAtom:
+                case predicate instanceof NQAtom:
                     return NQAtom;
-                case newPredicate instanceof NQObject:
+                case predicate instanceof NQObject:
                     return NQObject;
-                case newPredicate instanceof NQGroup:
+                case predicate instanceof NQGroup:
                     return NQGroup;
             }
             return null;
