@@ -80,7 +80,14 @@ class NestedQuery extends React.PureComponent {
     };
 
     handleOperatorChange = (group) => {
-        console.log(group);
+        this.updateQuery(updatePredicate(
+            this.state.query,
+            group,
+            new NQGroup({
+                operator: group.operator === operatorTypes.AND ? operatorTypes.OR : operatorTypes.AND,
+                predicates: group.predicates,
+            }),
+        ));
     };
 
     updateQuery = (query) => {
