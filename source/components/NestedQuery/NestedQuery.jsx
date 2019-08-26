@@ -1,7 +1,6 @@
 /* eslint-disable react/prefer-stateless-function */
 import React from 'react';
 import PropTypes from 'prop-types';
-import uuid from 'uuid/v4';
 import Button from '../Button/Button';
 import Rule from './Rule/Rule';
 import Group from './Group/Group';
