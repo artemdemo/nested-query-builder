@@ -6,9 +6,12 @@ import NQGroup from '../NQGroup';
 import './GroupOperator.less';
 
 const GroupOperator = (props) => {
-    const { data } = props;
+    const { data, onClick } = props;
     return (
         <div
+            onClick={() => {
+                onClick(data);
+            }}
             className={classnames({
                 'group-operator': true,
                 'group-operator_empty': data.predicates.length <= 1,
@@ -21,6 +24,7 @@ const GroupOperator = (props) => {
 
 GroupOperator.propTypes = {
     data: PropTypes.instanceOf(NQGroup).isRequired,
+    onClick: PropTypes.func.isRequired,
 };
 
 export default GroupOperator;

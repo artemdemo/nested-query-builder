@@ -11,6 +11,7 @@ import NQObject from './NQObject';
 import NQAtom from './NQAtom';
 import Atom from './Atom/Atom';
 import { updatePredicate, removePredicate, addToParent } from './services/predicates';
+import { operatorTypes } from './constants';
 
 class NestedQuery extends React.PureComponent {
     constructor(props) {
@@ -76,6 +77,10 @@ class NestedQuery extends React.PureComponent {
                 operator: data.operator.value,
             }),
         ));
+    };
+
+    handleOperatorChange = (group) => {
+        console.log(group);
     };
 
     updateQuery = (query) => {
@@ -146,6 +151,7 @@ class NestedQuery extends React.PureComponent {
             return (
                 <Group
                     data={itemPredicate}
+                    onOperatorChange={this.handleOperatorChange}
                     key={itemPredicate.$id}
                 >
                     {itemPredicate.predicates

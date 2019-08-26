@@ -8,7 +8,7 @@ import './Group.less';
 
 class Group extends React.PureComponent {
     render() {
-        const { data } = this.props;
+        const { data, onOperatorChange } = this.props;
         return (
             <div
                 className={classnames({
@@ -18,7 +18,10 @@ class Group extends React.PureComponent {
                     'group_more-then-one-child': data.predicates.length > 1,
                 })}
             >
-                <GroupOperator data={data} />
+                <GroupOperator
+                    onClick={onOperatorChange}
+                    data={data}
+                />
                 <div
                     className={classnames({
                         'group-content': data.predicates.length > 1,
@@ -33,6 +36,7 @@ class Group extends React.PureComponent {
 
 Group.propTypes = {
     data: PropTypes.instanceOf(NQGroup).isRequired,
+    onOperatorChange: PropTypes.func.isRequired,
 };
 
 Group.defaultProps = {};
