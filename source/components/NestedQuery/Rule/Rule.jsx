@@ -12,6 +12,12 @@ import NQRule from '../NQRule';
 
 import './Rule.less';
 
+const SELECT_PLACEHOLDER = {
+    name: 'Select...',
+    value: 'Select...',
+    disabled: true,
+};
+
 class Rule extends React.PureComponent {
     constructor(props) {
         super(props);
@@ -19,8 +25,22 @@ class Rule extends React.PureComponent {
         this.state = {
             loading: true,
             loadingError: false,
-            data: [],
+            selectList: [],
+            selectedValue: SELECT_PLACEHOLDER,
         };
+    }
+
+    static getDerivedStateFromProps(props) {
+        const isRule = props.data instanceof NQRule;
+        const isAtom = props.data instanceof NQAtom;
+        const isGroup = props.data instanceof NQGroup;
+        const isObject = props.data instanceof NQObject;
+        if (isRule && !isAtom && !isGroup && !isObject) {
+            return {
+                selectedValue: SELECT_PLACEHOLDER,
+            };
+        }
+        return null;
     }
 
     componentDidMount() {
@@ -29,7 +49,13 @@ class Rule extends React.PureComponent {
         if (result instanceof Promise) {
             result
                 .then(data => this.setState({
-                    data,
+                    selectList: [
+                        SELECT_PLACEHOLDER,
+                        ...data.map(item => ({
+                            ...item,
+                            value: item.baseRi,
+                        })),
+                    ],
                     loading: false,
                 }))
                 .catch((err) => {
@@ -41,7 +67,7 @@ class Rule extends React.PureComponent {
                 });
         } else {
             this.setState({
-                data: result,
+                selectList: result,
                 loading: false,
             });
         }
@@ -64,6 +90,9 @@ class Rule extends React.PureComponent {
 
     handleChange = (item) => {
         const { onChange } = this.props;
+        this.setState({
+            selectedValue: item,
+        });
         if (item.type === predicateTypes.ATOM) {
             onChange(new NQAtom({
                 $id: item.$id,
@@ -90,7 +119,7 @@ class Rule extends React.PureComponent {
     };
 
     render() {
-        const { level } = this.props;
+        const { level, parentGroup } = this.props;
         const disabled = this.state.loading || this.state.loadingError;
         return (
             <div
@@ -105,16 +134,14 @@ class Rule extends React.PureComponent {
                     onDelete={this.onDelete}
                     disabled={disabled}
                     level={level}
+                    parentGroup={parentGroup}
                 >
                     {this.state.loading ? <Icon name='spinner' /> : null}
                     <Select
                         onChange={this.handleChange}
-                        placeholder='Select...'
+                        value={this.state.selectedValue}
                         disabled={disabled}
-                        list={this.state.data.map(item => ({
-                            ...item,
-                            value: item.baseRi,
-                        }))}
+                        list={this.state.selectList}
                     />
                 </RuleButtons>
                 {this.props.children}

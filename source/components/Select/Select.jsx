@@ -44,7 +44,7 @@ const Select = (props) => {
             {list.map(item => (
                 <option
                     value={item.value}
-                    disabled={!item.value}
+                    disabled={!item.value || item.disabled}
                     key={`${item.value} - ${item.name}`}
                 >
                     {item.name}
@@ -57,6 +57,7 @@ const Select = (props) => {
 const valueProp = PropTypes.shape({
     value: PropTypes.string,
     name: PropTypes.string,
+    disabled: PropTypes.bool,
 });
 
 Select.propTypes = {
