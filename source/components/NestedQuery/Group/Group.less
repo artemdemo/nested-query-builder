@@ -1,8 +1,23 @@
 .group {
-    padding: 7px 0 3px 7px;
+    padding: 0 0 3px 7px;
     border-left: 1px solid #d3d3d3;
     position: relative;
+
+    &::after {
+        content: '';
+        width: 5px;
+        height: 1px;
+        border-bottom: 1px solid #d3d3d3;
+        position: absolute;
+        left: 0;
+        bottom: 0;
+    }
 }
+
+.group + .group {
+    margin-top: 5px;
+}
+
     .group_empty {
         display: none;
     }

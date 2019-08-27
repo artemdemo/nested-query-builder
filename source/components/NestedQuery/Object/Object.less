@@ -1,3 +1,11 @@
 .object {
     display: inline-block;
+
+    .group_one-child {
+        border: none;
+
+        &::after {
+            display: none;
+        }
+    }
 }
