@@ -72,10 +72,10 @@ class NestedQuery extends React.PureComponent {
         this.updateQuery(updatePredicate(
             this.state.query,
             predicate,
-            {
+            new NQAtom({
                 value: data.value,
                 operator: data.operator.value,
-            },
+            }),
         ));
     };
 

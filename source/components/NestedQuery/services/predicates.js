@@ -34,7 +34,9 @@ export const updatePredicate = (query, oldPredicate, newPredicate) => {
                 oldPredicate.data,
             );
         } catch (e) {
-            console.warn(query);
+            // eslint-disable-next-line no-console
+            console.log('newPredicate:');
+            console.warn(newPredicate);
             throw new Error(e);
         }
     }
