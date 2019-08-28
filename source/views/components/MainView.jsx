@@ -1,13 +1,18 @@
 import React, { useState } from 'react';
 import _get from 'lodash/get';
+import events, { eventNames } from '../../services/events';
 import NestedQuery from '../../components/NestedQuery/NestedQuery';
 import { loadPredicates } from '../../model/predicates/loadPredicates';
 
 const MainView = () => {
     const [query, setQuery] = useState(null);
+    events.on(eventNames.SET_QUERY, (query) => {
+        setQuery(query);
+    });
     return (
         <React.Fragment>
             <NestedQuery
+                query={query}
                 onRequestRuleData={(parentPredicate) => {
                     const baseRi = _get(parentPredicate, 'data.baseRi', null);
                     return loadPredicates(baseRi);
