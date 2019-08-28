@@ -4,7 +4,36 @@ import Container from '../../components/Container/Container';
 import Button from '../../components/Button/Button';
 import MainMenu from '../../components/MainMenu/MainMenu';
 
-const customQuery = {};
+const customQuery = {
+    operator: 'AND',
+    predicate_type: 'PredicateGroup',
+    predicates: [
+        {
+            predicate_type: 'PredicateAtom',
+            value: 'test',
+            operator: 'eq',
+        },
+        {
+            predicate_type: 'PredicateObject',
+            predicate: {
+                operator: 'AND',
+                predicate_type: 'PredicateGroup',
+                predicates: [
+                    {
+                        predicate_type: 'PredicateAtom',
+                        value: '1',
+                        operator: 'eq',
+                    },
+                    {
+                        predicate_type: 'PredicateAtom',
+                        value: '2',
+                        operator: 'eq',
+                    },
+                ],
+            },
+        },
+    ],
+};
 
 const AppView = (props) => {
     return (
