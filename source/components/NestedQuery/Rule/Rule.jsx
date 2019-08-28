@@ -88,6 +88,13 @@ class Rule extends React.PureComponent {
         onDelete(data);
     };
 
+    /**
+     *
+     * @param item {object}
+     * @param name {string}
+     * @param value {string}
+     * @param baseRi {string}
+     */
     handleChange = (item) => {
         const { onChange } = this.props;
         this.setState({
@@ -96,6 +103,8 @@ class Rule extends React.PureComponent {
         if (item.type === predicateTypes.ATOM) {
             onChange(new NQAtom({
                 [$ID]: item[$ID],
+                name: item.name,
+                baseRi: item.baseRi,
             }, item));
         } else if (item.type === predicateTypes.GROUP) {
             onChange(new NQGroup({
@@ -107,6 +116,8 @@ class Rule extends React.PureComponent {
         } else if (item.type === predicateTypes.OBJECT) {
             onChange(new NQObject({
                 [$ID]: item[$ID],
+                name: item.name,
+                baseRi: item.baseRi,
                 // `object` could have only one predicate.
                 // The easiest solution is to have group placed there by default.
                 predicate: new NQGroup({

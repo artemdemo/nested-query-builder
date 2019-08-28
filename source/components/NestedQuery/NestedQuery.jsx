@@ -68,11 +68,25 @@ class NestedQuery extends React.PureComponent {
         }));
     };
 
+    /**
+     *
+     * @param predicate {NQAtom}
+     * @param predicate.data {object} - original selected object
+     * @param predicate.data.name {string}
+     * @param predicate.data.baseRi {string}
+     * @param data {object}
+     * @param data.operator {object}
+     * @param data.operator.name {string}
+     * @param data.operator.value {string}
+     * @param data.value {string}
+     */
     handleChangeAtom = (predicate, data) => {
         this.updateQuery(updatePredicate(
             this.state.query,
             predicate,
             new NQAtom({
+                name: predicate.data.name,
+                baseRi: predicate.data.baseRi,
                 value: data.value,
                 operator: data.operator.value,
             }),

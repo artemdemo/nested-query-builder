@@ -6,12 +6,16 @@ class NQObject extends NQRule {
      * @param props {object}
      * @param props[$ID] {string}
      * @param props.predicate {object}
+     * @param props.name {string}
+     * @param props.baseRi {string}
      * @param data {*}
      */
     constructor(props, data = null) {
         super(props, data);
         this.predicate_type = predicateTypes.OBJECT;
         this.predicate = props.predicate;
+        this.name = props.name;
+        this.baseRi = props.baseRi;
     }
 }
 
