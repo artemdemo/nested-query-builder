@@ -10,22 +10,30 @@ const customQuery = {
     predicates: [
         {
             predicate_type: 'PredicateAtom',
+            name: 'Atom',
+            baseRi: '254fb029-b4ed-40d0-a8af-36893a6eb8cb',
             value: 'test',
             operator: 'eq',
         },
         {
             predicate_type: 'PredicateObject',
+            name: 'Bacon',
+            baseRi: 'ce4e2227-a762-4463-b2e5-103d4e7bc9d4',
             predicate: {
                 operator: 'AND',
                 predicate_type: 'PredicateGroup',
                 predicates: [
                     {
                         predicate_type: 'PredicateAtom',
+                        name: 'Ham',
+                        baseRi: 'e8f68267-d174-4686-845c-73080801e3ab',
                         value: '1',
                         operator: 'eq',
                     },
                     {
                         predicate_type: 'PredicateAtom',
+                        name: 'Cheese',
+                        baseRi: '12eafbda-209f-4c89-b82a-d131dbaefcf6',
                         value: '2',
                         operator: 'eq',
                     },
