@@ -1,5 +1,5 @@
 import _without from 'lodash/without';
-import NQRule from '../NQRule';
+import NQRule, { $ID } from '../NQRule';
 import NQAtom from '../NQAtom';
 import NQObject from '../NQObject';
 import NQGroup from '../NQGroup';
@@ -27,9 +27,9 @@ export const updatePredicate = (query, oldPredicate, newPredicate) => {
                 Object.assign(
                     oldPredicate,
                     newPredicate,
-                    // `$id` will be used as a key, therefore each object should maintain previous `$id` value.
+                    // $ID will be used as a key, therefore each object should maintain previous $ID value.
                     // This way React will not override it.
-                    oldPredicate.$id ? { $id: oldPredicate.$id } : null,
+                    oldPredicate[$ID] ? { [$ID]: oldPredicate[$ID] } : null,
                 ),
                 oldPredicate.data,
             );

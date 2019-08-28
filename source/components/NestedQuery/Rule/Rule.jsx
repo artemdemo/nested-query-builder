@@ -8,7 +8,7 @@ import { predicateTypes } from '../constants';
 import NQAtom from '../NQAtom';
 import NQGroup from '../NQGroup';
 import NQObject from '../NQObject';
-import NQRule from '../NQRule';
+import NQRule, { $ID } from '../NQRule';
 
 import './Rule.less';
 
@@ -95,18 +95,18 @@ class Rule extends React.PureComponent {
         });
         if (item.type === predicateTypes.ATOM) {
             onChange(new NQAtom({
-                $id: item.$id,
+                [$ID]: item[$ID],
             }, item));
         } else if (item.type === predicateTypes.GROUP) {
             onChange(new NQGroup({
-                $id: item.$id,
+                [$ID]: item[$ID],
                 // By default I'm adding general `NQRule`.
                 // It will be placeholder for the next selection.
                 predicates: [new NQRule({})],
             }, item));
         } else if (item.type === predicateTypes.OBJECT) {
             onChange(new NQObject({
-                $id: item.$id,
+                [$ID]: item[$ID],
                 // `object` could have only one predicate.
                 // The easiest solution is to have group placed there by default.
                 predicate: new NQGroup({

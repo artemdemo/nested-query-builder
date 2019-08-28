@@ -5,7 +5,7 @@ import Button from '../Button/Button';
 import Rule from './Rule/Rule';
 import Group from './Group/Group';
 import Object from './Object/Object';
-import NQRule from './NQRule';
+import NQRule, { $ID } from './NQRule';
 import NQGroup from './NQGroup';
 import NQObject from './NQObject';
 import NQAtom from './NQAtom';
@@ -101,7 +101,7 @@ class NestedQuery extends React.PureComponent {
     renderRuleContent(itemPredicate, level) {
         if (itemPredicate instanceof NQObject) {
             return (
-                <Object key={itemPredicate.$id}>
+                <Object key={itemPredicate[$ID]}>
                     {this.renderPredicate(
                         itemPredicate.predicate,
                         itemPredicate,
@@ -116,7 +116,7 @@ class NestedQuery extends React.PureComponent {
                 <Atom
                     data={itemPredicate}
                     onChange={this.handleChangeAtom}
-                    key={itemPredicate.$id}
+                    key={itemPredicate[$ID]}
                 />
             );
         }
@@ -148,7 +148,7 @@ class NestedQuery extends React.PureComponent {
                     return onRequestRuleData(parent);
                 }}
                 level={level}
-                key={itemPredicate.$id}
+                key={itemPredicate[$ID]}
             >
                 {this.renderRuleContent(itemPredicate, level)}
             </Rule>
@@ -158,7 +158,7 @@ class NestedQuery extends React.PureComponent {
                 <Group
                     data={itemPredicate}
                     onOperatorChange={this.handleOperatorChange}
-                    key={itemPredicate.$id}
+                    key={itemPredicate[$ID]}
                 >
                     {itemPredicate.predicates
                         .map(item => this.renderPredicate(
