@@ -13,7 +13,7 @@ const customQuery = {
             name: 'Atom',
             baseRi: '254fb029-b4ed-40d0-a8af-36893a6eb8cb',
             value: 'test',
-            operator: 'eq',
+            operator: 'neq',
         },
         {
             predicate_type: 'PredicateObject',
@@ -28,7 +28,7 @@ const customQuery = {
                         name: 'Ham',
                         baseRi: 'e8f68267-d174-4686-845c-73080801e3ab',
                         value: '1',
-                        operator: 'eq',
+                        operator: 'neq',
                     },
                     {
                         predicate_type: 'PredicateAtom',

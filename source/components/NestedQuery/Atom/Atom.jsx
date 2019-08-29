@@ -42,6 +42,7 @@ class Atom extends React.PureComponent {
     };
 
     render() {
+        const { data } = this.props;
         return (
             <div className='predicate-atom'>
                 <Select
@@ -50,7 +51,7 @@ class Atom extends React.PureComponent {
                     onChange={this.onChangeOperator}
                 />
                 <Input
-                    value={this.state.value}
+                    value={data.value || ''}
                     onChange={this.onChangeValue}
                 />
             </div>

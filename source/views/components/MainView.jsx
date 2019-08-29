@@ -6,13 +6,14 @@ import { loadPredicates } from '../../model/predicates/loadPredicates';
 
 const MainView = () => {
     const [query, setQuery] = useState(null);
-    events.on(eventNames.SET_QUERY, (query) => {
-        setQuery(query);
+    const [rawQuery, setRawQuery] = useState(null);
+    events.on(eventNames.SET_QUERY, (rawQuery) => {
+        setRawQuery(rawQuery);
     });
     return (
         <React.Fragment>
             <NestedQuery
-                query={query}
+                query={rawQuery}
                 onRequestRuleData={(parentPredicate) => {
                     const baseRi = _get(parentPredicate, 'data.baseRi', null);
                     return loadPredicates(baseRi);

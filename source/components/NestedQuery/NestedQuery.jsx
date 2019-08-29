@@ -10,7 +10,12 @@ import NQGroup from './NQGroup';
 import NQObject from './NQObject';
 import NQAtom from './NQAtom';
 import Atom from './Atom/Atom';
-import { updatePredicate, removePredicate, addToParent } from './services/predicates';
+import {
+    updatePredicate,
+    removePredicate,
+    addToParent,
+    wrapQueryObject,
+} from './services/predicates';
 import { operatorTypes } from './constants';
 
 class NestedQuery extends React.PureComponent {
@@ -18,8 +23,19 @@ class NestedQuery extends React.PureComponent {
         super(props);
 
         this.state = {
+            rawQuery: null,
             query: new NQGroup({}),
         };
+    }
+
+    static getDerivedStateFromProps(props, state) {
+        if (props.query !== state.rawQuery) {
+            return {
+                rawQuery: props.query,
+                query: wrapQueryObject(props.query),
+            };
+        }
+        return null;
     }
 
     onAddRule = (parent) => {

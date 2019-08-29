@@ -1,4 +1,5 @@
 import _without from 'lodash/without';
+import { predicateTypes } from '../constants';
 import NQRule, { $ID } from '../NQRule';
 import NQAtom from '../NQAtom';
 import NQObject from '../NQObject';
@@ -172,4 +173,31 @@ export const addToParent = (parent, child) => {
         }, parent.data);
     }
     return newPredicate;
+};
+
+/**
+ * Receive query as a simple object and wrap it into NQ objects.
+ * @param query {object}
+ * @param query.predicate_type {string}
+ * @param query.predicate {?object}
+ * @param query.predicates {?array}
+ */
+export const wrapQueryObject = (query) => {
+    if (query.predicate_type === predicateTypes.ATOM) {
+        return new NQAtom(query);
+    }
+    if (query.predicate_type === predicateTypes.OBJECT) {
+        return new NQObject({
+            ...query,
+            predicate: wrapQueryObject(query.predicate),
+        });
+    }
+    if (query.predicate_type === predicateTypes.GROUP) {
+        return new NQGroup({
+            ...query,
+            predicates: query.predicates.map(item => wrapQueryObject(item)),
+        });
+    }
+    console.error(query);
+    throw new Error('Unknown query type. See the object above.');
 };
