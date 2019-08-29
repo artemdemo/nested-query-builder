@@ -79,6 +79,7 @@ class Atom extends React.PureComponent {
                     isLoading={this.state.loading}
                 >
                     <Select
+                        className='mr-1'
                         list={this.state.operators}
                         value={this.state.operator}
                         onChange={this.onChangeOperator}

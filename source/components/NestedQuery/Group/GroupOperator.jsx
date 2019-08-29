@@ -8,7 +8,7 @@ import './GroupOperator.less';
 const GroupOperator = (props) => {
     const { data, onClick } = props;
     return (
-        <div
+        <button
             onClick={() => {
                 onClick(data);
             }}
@@ -18,7 +18,7 @@ const GroupOperator = (props) => {
             })}
         >
             {data.operator}
-        </div>
+        </button>
     );
 };
 
