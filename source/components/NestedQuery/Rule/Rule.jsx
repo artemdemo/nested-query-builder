@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
 import Select from '../../Select/Select';
-import Icon from '../../Icon/Icon';
+import Loading from '../../Loading/Loading';
 import RuleButtons from '../RuleButtons/RuleButtons';
 import { predicateTypes } from '../constants';
 import NQAtom from '../NQAtom';
@@ -193,8 +193,9 @@ class Rule extends React.PureComponent {
                     level={level}
                     parentGroup={parentGroup}
                 >
-                    {this.state.loading ? <Icon name='spinner' /> : null}
-                    {this.renderSelect()}
+                    <Loading isLoading={this.state.loading}>
+                        {this.renderSelect()}
+                    </Loading>
                 </RuleButtons>
                 {this.props.children}
             </div>

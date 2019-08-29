@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
-import Icon from '../../Icon/Icon';
+import Loading from '../../Loading/Loading';
 import Select from '../../Select/Select';
 import Input from '../../Input/Input';
 import NQAtom from '../NQAtom';
@@ -74,13 +74,17 @@ class Atom extends React.PureComponent {
                     'border border-danger rounded-lg': this.state.loadingError,
                 })}
             >
-                {this.state.loading ? <Icon name='spinner' /> : null}
-                <Select
-                    list={this.state.operators}
-                    value={this.state.operator}
-                    onChange={this.onChangeOperator}
-                    disabled={disabled}
-                />
+                <Loading
+                    className='predicate-atom'
+                    isLoading={this.state.loading}
+                >
+                    <Select
+                        list={this.state.operators}
+                        value={this.state.operator}
+                        onChange={this.onChangeOperator}
+                        disabled={disabled}
+                    />
+                </Loading>
                 <Input
                     value={data.value || ''}
                     onChange={this.onChangeValue}

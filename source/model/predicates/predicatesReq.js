@@ -70,7 +70,7 @@ export const loadPredicates = (baseRi = null) => new Promise((resolve, reject) =
         } else {
             reject(new Error(`No data for the given baseRi ${baseRi}`));
         }
-    }, 200);
+    }, 300);
 });
 
 const operators = [
@@ -82,5 +82,5 @@ export const loadAtomOperators = (baseRi = null) => new Promise((resolve, reject
     // Here I'm mocking response from the server.
     setTimeout(() => {
         resolve(operators);
-    }, 200);
+    }, 300);
 });
