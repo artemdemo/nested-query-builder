@@ -25,6 +25,7 @@ class Rule extends React.PureComponent {
         this.state = {
             loading: false,
             loadingError: false,
+            viewName: '',
             selectList: [],
             selectedValue: SELECT_PLACEHOLDER,
         };
@@ -44,33 +45,17 @@ class Rule extends React.PureComponent {
     }
 
     componentDidMount() {
-        const { onRequestData, parent } = this.props;
-        const result = onRequestData(parent);
-        if (result instanceof Promise) {
-            this.setState({ loading: true });
-            result
-                .then(data => this.setState({
-                    selectList: [
-                        SELECT_PLACEHOLDER,
-                        ...data.map(item => ({
-                            ...item,
-                            value: item.baseRi,
-                        })),
-                    ],
-                    loading: false,
-                }))
-                .catch((err) => {
-                    this.setState({
-                        loading: false,
-                        loadingError: true,
-                    });
-                    console.error(err);
+        const { data } = this.props;
+        const isNQObject = data instanceof NQObject;
+        const isNQAtom = data instanceof NQAtom;
+        if (isNQObject || isNQAtom) {
+            if (data.name) {
+                this.setState({
+                    viewName: data.name,
                 });
+            }
         } else {
-            this.setState({
-                selectList: result,
-                loading: false,
-            });
+            this.requestData();
         }
     }
 
@@ -88,6 +73,42 @@ class Rule extends React.PureComponent {
         const { data, onDelete } = this.props;
         onDelete(data);
     };
+
+    requestData() {
+        const { onRequestData, parent, data } = this.props;
+        const result = onRequestData(parent);
+        if (result instanceof Promise) {
+            this.setState({ loading: true });
+            result
+                .then((options) => {
+                    const selectList = [
+                        SELECT_PLACEHOLDER,
+                        ...options.map(item => ({
+                            ...item,
+                            value: item.baseRi,
+                        })),
+                    ];
+                    const selectedValue = selectList.find(item => item.baseRi === data.baseRi);
+                    this.setState({
+                        selectList,
+                        selectedValue: selectedValue || SELECT_PLACEHOLDER,
+                        loading: false,
+                    });
+                })
+                .catch((err) => {
+                    this.setState({
+                        loading: false,
+                        loadingError: true,
+                    });
+                    console.error(err);
+                });
+        } else {
+            this.setState({
+                selectList: result,
+                loading: false,
+            });
+        }
+    }
 
     /**
      *
@@ -130,6 +151,30 @@ class Rule extends React.PureComponent {
         }
     };
 
+    renderSelect() {
+        if (this.state.selectList.length === 0) {
+            return (
+                <button
+                    onClick={() => {
+                        this.requestData();
+                    }}
+                    className='form-control'
+                >
+                    {this.state.viewName}
+                </button>
+            );
+        }
+        const disabled = this.state.loading || this.state.loadingError;
+        return (
+            <Select
+                onChange={this.handleChange}
+                value={this.state.selectedValue}
+                disabled={disabled}
+                list={this.state.selectList}
+            />
+        );
+    }
+
     render() {
         const { level, parentGroup } = this.props;
         const disabled = this.state.loading || this.state.loadingError;
@@ -149,12 +194,7 @@ class Rule extends React.PureComponent {
                     parentGroup={parentGroup}
                 >
                     {this.state.loading ? <Icon name='spinner' /> : null}
-                    <Select
-                        onChange={this.handleChange}
-                        value={this.state.selectedValue}
-                        disabled={disabled}
-                        list={this.state.selectList}
-                    />
+                    {this.renderSelect()}
                 </RuleButtons>
                 {this.props.children}
             </div>
