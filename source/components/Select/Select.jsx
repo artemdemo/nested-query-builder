@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
+import _get from 'lodash/get';
 
 import './Select.less';
 
@@ -35,7 +36,7 @@ const Select = (props) => {
                 'form-control-sm': small,
             })}
             defaultValue={placeholder && !value ? PLACEHOLDER_VALUE : undefined}
-            value={selectedValue && selectedValue.value}
+            value={_get(selectedValue, 'value', '')}
             onChange={onChange && onChangeValue}
             disabled={disabled}
             id={id}

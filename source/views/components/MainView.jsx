@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import _get from 'lodash/get';
 import events, { eventNames } from '../../services/events';
 import NestedQuery from '../../components/NestedQuery/NestedQuery';
-import { loadPredicates } from '../../model/predicates/predicatesReq';
+import { loadPredicates, loadAtomOperators } from '../../model/predicates/predicatesReq';
 
 const MainView = () => {
     const [query, setQuery] = useState(null);
@@ -17,6 +17,9 @@ const MainView = () => {
                 onRequestRuleData={(parentPredicate) => {
                     const baseRi = _get(parentPredicate, 'data.baseRi', null);
                     return loadPredicates(baseRi);
+                }}
+                onRequestAtomOperators={(atom) => {
+                    return loadAtomOperators();
                 }}
                 onChange={query => setQuery(query)}
             />

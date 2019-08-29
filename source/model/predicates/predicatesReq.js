@@ -72,3 +72,15 @@ export const loadPredicates = (baseRi = null) => new Promise((resolve, reject) =
         }
     }, 200);
 });
+
+const operators = [
+    {name: 'Equal', value: 'eq'},
+    {name: 'Not Equal', value: 'neq'},
+];
+
+export const loadAtomOperators = (baseRi = null) => new Promise((resolve, reject) => {
+    // Here I'm mocking response from the server.
+    setTimeout(() => {
+        resolve(operators);
+    }, 200);
+});

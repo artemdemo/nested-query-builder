@@ -23,7 +23,7 @@ class Rule extends React.PureComponent {
         super(props);
 
         this.state = {
-            loading: true,
+            loading: false,
             loadingError: false,
             selectList: [],
             selectedValue: SELECT_PLACEHOLDER,
@@ -47,6 +47,7 @@ class Rule extends React.PureComponent {
         const { onRequestData, parent } = this.props;
         const result = onRequestData(parent);
         if (result instanceof Promise) {
+            this.setState({ loading: true });
             result
                 .then(data => this.setState({
                     selectList: [

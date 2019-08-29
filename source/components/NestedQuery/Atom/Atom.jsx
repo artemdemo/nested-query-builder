@@ -6,19 +6,40 @@ import NQAtom from '../NQAtom';
 
 import './Atom.less';
 
-const operators = [
-    {name: 'Equal', value: 'eq'},
-    {name: 'Not Equal', value: 'neq'},
-];
-
 class Atom extends React.PureComponent {
     constructor(props) {
         super(props);
 
         this.state = {
-            operator: operators[0],
+            operator: null,
+            operators: [],
             value: '',
+            loading: false,
+            loadingError: false,
         };
+    }
+
+    componentDidMount() {
+        const { onRequestOperators, data } = this.props;
+        const result = onRequestOperators(data);
+        if (result instanceof Promise) {
+            this.setState({ loading: true });
+            result
+                .then(operators => this.setState({
+                    operators,
+                    operator: operators[0],
+                    loading: false,
+                }))
+                .catch((err) => {
+                    this.setState({
+                        loading: false,
+                        loadingError: true,
+                    });
+                    console.error(err);
+                });
+        } else {
+            this.setState({ operators: result });
+        }
     }
 
     onChangeOperator = (operator) => {
@@ -46,7 +67,7 @@ class Atom extends React.PureComponent {
         return (
             <div className='predicate-atom'>
                 <Select
-                    list={operators}
+                    list={this.state.operators}
                     value={this.state.operator}
                     onChange={this.onChangeOperator}
                 />
@@ -62,6 +83,7 @@ class Atom extends React.PureComponent {
 Atom.propTypes = {
     data: PropTypes.instanceOf(NQAtom).isRequired,
     onChange: PropTypes.func.isRequired,
+    onRequestOperators: PropTypes.func.isRequired,
 };
 
 export default Atom;
