@@ -1,5 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import classnames from 'classnames';
+import Icon from '../../Icon/Icon';
 import Select from '../../Select/Select';
 import Input from '../../Input/Input';
 import NQAtom from '../NQAtom';
@@ -64,16 +66,25 @@ class Atom extends React.PureComponent {
 
     render() {
         const { data } = this.props;
+        const disabled = this.state.loading || this.state.loadingError;
         return (
-            <div className='predicate-atom'>
+            <div
+                className={classnames({
+                    'predicate-atom': true,
+                    'border border-danger rounded-lg': this.state.loadingError,
+                })}
+            >
+                {this.state.loading ? <Icon name='spinner' /> : null}
                 <Select
                     list={this.state.operators}
                     value={this.state.operator}
                     onChange={this.onChangeOperator}
+                    disabled={disabled}
                 />
                 <Input
                     value={data.value || ''}
                     onChange={this.onChangeValue}
+                    disabled={disabled}
                 />
             </div>
         );
