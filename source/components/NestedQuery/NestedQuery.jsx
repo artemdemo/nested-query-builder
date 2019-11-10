@@ -23,6 +23,7 @@ class NestedQuery extends React.PureComponent {
         super(props);
 
         this.state = {
+            // eslint-disable-next-line react/no-unused-state
             rawQuery: null,
             query: new NQGroup({}),
         };
@@ -228,6 +229,7 @@ class NestedQuery extends React.PureComponent {
 }
 
 NestedQuery.propTypes = {
+    // eslint-disable-next-line react/no-unused-prop-types
     query: PropTypes.shape({}),
     onChange: PropTypes.func,
     onRequestRuleData: PropTypes.func.isRequired,
