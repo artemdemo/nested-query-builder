@@ -27,11 +27,14 @@ class Atom extends React.PureComponent {
         if (result instanceof Promise) {
             this.setState({ loading: true });
             result
-                .then(operators => this.setState({
-                    operators,
-                    operator: operators[0],
-                    loading: false,
-                }))
+                .then((operators) => {
+                    const operator = operators.find(item => item.value === data.operator);
+                    this.setState({
+                        operators,
+                        operator: operator || operators[0],
+                        loading: false,
+                    });
+                })
                 .catch((err) => {
                     this.setState({
                         loading: false,
