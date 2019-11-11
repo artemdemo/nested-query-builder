@@ -1,9 +1,17 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`<MainView> Simple render 1`] = `
-<div
-  data-mock="NestedQuery"
->
-  {}
-</div>
+Array [
+  <div
+    data-mock="NestedQuery"
+  >
+    {
+  "query": null
+}
+  </div>,
+  <hr />,
+  <pre>
+    null
+  </pre>,
+]
 `;

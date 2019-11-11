@@ -5,8 +5,27 @@ exports[`<AppView> Render with children 1`] = `
   className="container"
 >
   <div
-    data-mock="MainMenu"
-  />
+    className="row"
+  >
+    <div
+      className="col"
+    >
+      <div
+        data-mock="MainMenu"
+      />
+    </div>
+    <div
+      className="col mt-3"
+    >
+      <button
+        className="btn btn-light"
+        onClick={[Function]}
+        type="submit"
+      >
+        Set query
+      </button>
+    </div>
+  </div>
   <hr />
   Children
 </div>
@@ -17,8 +36,27 @@ exports[`<AppView> Simple render 1`] = `
   className="container"
 >
   <div
-    data-mock="MainMenu"
-  />
+    className="row"
+  >
+    <div
+      className="col"
+    >
+      <div
+        data-mock="MainMenu"
+      />
+    </div>
+    <div
+      className="col mt-3"
+    >
+      <button
+        className="btn btn-light"
+        onClick={[Function]}
+        type="submit"
+      >
+        Set query
+      </button>
+    </div>
+  </div>
   <hr />
 </div>
 `;

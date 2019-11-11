@@ -1,4 +1,6 @@
 import NQAtom from '../NQAtom';
+import NQRule from '../NQRule';
+import { predicateTypes } from '../constants';
 
 jest.mock('uuid/v4');
 
@@ -18,7 +20,9 @@ describe('NQAtom', () => {
             operator: 'some operator',
         };
         const atom = new NQAtom(props);
+        expect(atom).toBeInstanceOf(NQRule);
         expect(atom.data).toBe(undefined);
+        expect(atom.predicate_type).toBe(predicateTypes.ATOM);
         expect(atom.name).toBe(props.name);
         expect(atom.baseRi).toBe(props.baseRi);
         expect(atom.value).toBe(props.value);
@@ -30,5 +34,10 @@ describe('NQAtom', () => {
         const data = {};
         const atom = new NQAtom({}, data);
         expect(atom.data).toBe(data);
+        expect(atom.name).toBe(undefined);
+        expect(atom.baseRi).toBe(undefined);
+        expect(atom.value).toBe(undefined);
+        expect(atom.operator).toBe(undefined);
+        expect(atom._$id).toBe(uuid);
     });
 });
