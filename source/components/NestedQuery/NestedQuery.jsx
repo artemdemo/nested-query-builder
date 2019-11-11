@@ -93,7 +93,7 @@ class NestedQuery extends React.PureComponent {
      * @param predicate {NQAtom}
      * @param predicate.data {object} - original selected object
      * @param predicate.name {string}
-     * @param predicate.baseRi {string}
+     * @param predicate.baseRi {string} - resource identifier (arbitrary id, provided by the user)
      * @param data {object}
      * @param data.operator {object}
      * @param data.operator.name {string}

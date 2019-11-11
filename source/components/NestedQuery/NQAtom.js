@@ -6,7 +6,7 @@ class NQAtom extends NQRule {
      * @param props {object}
      * @param props[$ID] {string}
      * @param props.name {string}
-     * @param props.baseRi {string}
+     * @param props.baseRi {string} - resource identifier (arbitrary id, provided by the user)
      * @param props.operator {string}
      * @param props.value {string}
      * @param data {*}

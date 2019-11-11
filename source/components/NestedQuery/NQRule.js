@@ -2,7 +2,7 @@ import uuid from 'uuid/v4';
 import _get from 'lodash/get';
 
 // $ID will be used as inner unique key for rendering.
-// So react will not unmount components even if object from data model has been chnaged.
+// So react will not unmount components even if object from data model has been changed.
 export const $ID = '_$id';
 
 class NQRule {

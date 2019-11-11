@@ -7,7 +7,7 @@ class NQObject extends NQRule {
      * @param props[$ID] {string}
      * @param props.predicate {object}
      * @param props.name {string}
-     * @param props.baseRi {string}
+     * @param props.baseRi {string} - resource identifier (arbitrary id, provided by the user)
      * @param data {*}
      */
     constructor(props, data = null) {

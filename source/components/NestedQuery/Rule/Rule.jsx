@@ -113,9 +113,10 @@ class Rule extends React.PureComponent {
     /**
      *
      * @param item {object}
-     * @param name {string}
-     * @param value {string}
-     * @param baseRi {string}
+     * @param item.name {string}
+     * @param item.value {string}
+     * @param item.type {string}
+     * @param item.baseRi {string} - resource identifier (arbitrary id, provided by the user)
      */
     handleChange = (item) => {
         const { onChange } = this.props;
