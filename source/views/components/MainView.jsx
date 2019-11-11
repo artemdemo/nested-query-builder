@@ -19,7 +19,7 @@ const MainView = () => {
                     return loadPredicates(baseRi);
                 }}
                 onRequestAtomOperators={(atom) => {
-                    return loadAtomOperators();
+                    return loadAtomOperators(atom);
                 }}
                 onChange={query => setQuery(query)}
             />
