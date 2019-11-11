@@ -31,9 +31,12 @@ class NestedQuery extends React.PureComponent {
 
     static getDerivedStateFromProps(props, state) {
         if (props.query !== state.rawQuery) {
+            const query = wrapQueryObject(props.query);
+            const { onChange } = props;
+            onChange && onChange(query);
             return {
                 rawQuery: props.query,
-                query: wrapQueryObject(props.query),
+                query,
             };
         }
         return null;

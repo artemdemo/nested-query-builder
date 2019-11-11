@@ -21,7 +21,9 @@ const MainView = () => {
                 onRequestAtomOperators={(atom) => {
                     return loadAtomOperators(atom);
                 }}
-                onChange={query => setQuery(query)}
+                onChange={(query) => {
+                    setQuery(query);
+                }}
             />
             <hr />
             <pre>
