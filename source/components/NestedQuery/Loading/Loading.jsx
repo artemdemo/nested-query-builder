@@ -1,14 +1,17 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
-import Icon from '../Icon/Icon';
 
+/**
+ * Component that renders loading info (Loading...).
+ * Will render its children when loading is `false`
+ */
 const Loading = (props) => {
     const { isLoading, className } = props;
     if (isLoading) {
         return (
             <div className={classnames('form-control pl-3 pr-3', className)}>
-                <Icon name='spinner' />
+                Loading...
             </div>
         );
     }

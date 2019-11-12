@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import classnames from 'classnames';
 import Select from '../../Select/Select';
-import Loading from '../../Loading/Loading';
+import Loading from '../Loading/Loading';
 import RuleButtons from '../RuleButtons/RuleButtons';
 import { predicateTypes } from '../constants';
 import NQAtom from '../NQAtom';
