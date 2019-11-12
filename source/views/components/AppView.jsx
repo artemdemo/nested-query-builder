@@ -53,7 +53,15 @@ const AppView = (props) => {
                 <div className='col mt-3'>
                     <Button
                         onClick={() => {
-                            events.emit(eventNames.SET_QUERY, customQuery);
+                            events.emit(
+                                eventNames.SET_QUERY,
+                                // In order to prevent circular update `NestedQuery` will not replace query,
+                                // if it is the same object as provided before.
+                                // In order to replace query every time - it should be different object.
+                                {
+                                    ...customQuery,
+                                },
+                            );
                         }}
                     >
                         Set query
