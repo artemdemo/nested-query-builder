@@ -1,0 +1,43 @@
+import NQGroup from '../NQGroup';
+import NQRule from '../NQRule';
+import { predicateTypes, operatorTypes } from '../constants';
+
+jest.mock('uuid/v4');
+
+const uuidMock = require('uuid/v4');
+const uuid = 'mock-uuid';
+
+describe('NQGroup', () => {
+    beforeAll(() => {
+        uuidMock.mockImplementation(() => uuid);
+    });
+
+    it('should define with props', () => {
+        const props = {
+            operator: operatorTypes.OR,
+        };
+        const group = new NQGroup(props);
+        expect(group).toBeInstanceOf(NQRule);
+        expect(group.data).toBe(undefined);
+        expect(group.predicate_type).toBe(predicateTypes.GROUP);
+        expect(group.operator).toBe(props.operator);
+        expect(group.predicates).toEqual([]);
+        expect(group._$id).toBe(uuid);
+    });
+
+    it('should define with data', () => {
+        const data = {};
+        const group = new NQGroup({}, data);
+        expect(group.data).toBe(data);
+        expect(group.operator).toBe(operatorTypes.AND);
+        expect(group._$id).toBe(uuid);
+    });
+
+    it('should define with $id', () => {
+        const props = {
+            _$id: 'custom-123',
+        };
+        const group = new NQGroup(props);
+        expect(group._$id).toBe(props._$id);
+    });
+});
