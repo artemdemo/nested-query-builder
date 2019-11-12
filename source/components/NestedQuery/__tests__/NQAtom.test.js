@@ -40,4 +40,12 @@ describe('NQAtom', () => {
         expect(atom.operator).toBe(undefined);
         expect(atom._$id).toBe(uuid);
     });
+
+    it('should define with $id', () => {
+        const props = {
+            _$id: 'custom-123',
+        };
+        const atom = new NQAtom(props);
+        expect(atom._$id).toBe(props._$id);
+    });
 });
