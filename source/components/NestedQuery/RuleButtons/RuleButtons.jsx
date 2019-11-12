@@ -2,9 +2,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import _get from 'lodash/get';
 import Icon from '../../Icon/Icon';
+import NQGroup from '../NQGroup';
 
 import './RuleButtons.less';
-import NQGroup from '../NQGroup';
 
 class RuleButtons extends React.PureComponent {
     renderButtons() {
