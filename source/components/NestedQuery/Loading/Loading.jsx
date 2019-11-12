@@ -4,7 +4,7 @@ import classnames from 'classnames';
 
 /**
  * Component that renders loading info (Loading...).
- * Will render its children when loading is `false`
+ * Will render its children when loading is `false`.
  */
 const Loading = (props) => {
     const { isLoading, className } = props;
@@ -15,7 +15,7 @@ const Loading = (props) => {
             </div>
         );
     }
-    return props.children;
+    return !React.Children.count(props.children) ? null : props.children;
 };
 
 Loading.propTypes = {

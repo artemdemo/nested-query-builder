@@ -1,0 +1,15 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Loading default render 1`] = `null`;
+
+exports[`Loading should render with children 1`] = `"Some content"`;
+
+exports[`Loading should render with className 1`] = `null`;
+
+exports[`Loading should render without children 1`] = `
+<div
+  className="form-control pl-3 pr-3"
+>
+  Loading...
+</div>
+`;
