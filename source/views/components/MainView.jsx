@@ -15,6 +15,8 @@ const MainView = () => {
             <NestedQuery
                 query={rawQuery}
                 onRequestRuleData={(parentPredicate) => {
+                    // Notice, that this function is accepting `parentPredicate`.
+                    // It's data about _parent_ element, not actually Selector of the child element.
                     console.log('onRequestRuleData', parentPredicate);
                     const baseRi = _get(parentPredicate, 'baseRi', null);
                     return loadPredicates(baseRi);
@@ -26,6 +28,9 @@ const MainView = () => {
                 }}
                 onChange={(query) => {
                     setQuery(query);
+                }}
+                validateAtomValue={(atom) => {
+                    console.log('validateAtomValue', atom);
                 }}
             />
             <hr />

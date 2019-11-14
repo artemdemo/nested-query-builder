@@ -234,6 +234,7 @@ NestedQuery.propTypes = {
     // eslint-disable-next-line react/no-unused-prop-types
     query: PropTypes.shape({}),
     onChange: PropTypes.func,
+    validateAtomValue: PropTypes.func,
     onRequestRuleData: PropTypes.func.isRequired,
     onRequestAtomOperators: PropTypes.func.isRequired,
 };
@@ -241,6 +242,7 @@ NestedQuery.propTypes = {
 NestedQuery.defaultProps = {
     query: {},
     onChange: null,
+    validateAtomValue: null,
 };
 
 export default NestedQuery;
