@@ -96,8 +96,7 @@ class NestedQuery extends React.PureComponent {
      * @param predicate.baseRi {string} - resource identifier (arbitrary id, provided by the user)
      * @param data {object}
      * @param data.operator {object}
-     * @param data.operator.name {string}
-     * @param data.operator.value {string}
+     * @param data.operator {string}
      * @param data.value {string}
      */
     handleChangeAtom = (predicate, data) => {
@@ -108,7 +107,7 @@ class NestedQuery extends React.PureComponent {
                 name: predicate.name,
                 baseRi: predicate.baseRi,
                 value: data.value,
-                operator: data.operator.value,
+                operator: data.operator,
             }),
         ));
     };

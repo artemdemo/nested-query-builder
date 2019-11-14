@@ -1,7 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Input from '../../Input/Input';
+import _get from 'lodash/get';
 import AtomOperator from './AtomOperator';
+import AtomInput from './AtomInput';
 import NQAtom from '../NQAtom';
 
 import './Atom.less';
@@ -21,9 +22,9 @@ class Atom extends React.PureComponent {
         }, this.updateParent);
     };
 
-    onChangeValue = (e) => {
+    onChangeValue = (value) => {
         this.setState({
-            value: e.target.value,
+            value,
         }, this.updateParent);
     };
 
@@ -31,7 +32,7 @@ class Atom extends React.PureComponent {
         const { onChange, data } = this.props;
         onChange(data, {
             value: this.state.value,
-            operator: this.state.operator,
+            operator: _get(this.state, 'operator.value', data.operator),
         });
     };
 
@@ -49,8 +50,8 @@ class Atom extends React.PureComponent {
                     onChange={this.onChangeOperator}
                     onRequestOperators={this.requestOperators}
                 />
-                <Input
-                    value={data.value || ''}
+                <AtomInput
+                    data={data}
                     onChange={this.onChangeValue}
                 />
             </div>
