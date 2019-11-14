@@ -19,30 +19,13 @@ const SELECT_PLACEHOLDER = {
 };
 
 class Rule extends React.PureComponent {
-    constructor(props) {
-        super(props);
-
-        this.state = {
-            loading: false,
-            loadingError: false,
-            viewName: '',
-            selectList: [],
-            selectedValue: SELECT_PLACEHOLDER,
-        };
-    }
-
-    static getDerivedStateFromProps(props) {
-        const isRule = props.data instanceof NQRule;
-        const isAtom = props.data instanceof NQAtom;
-        const isGroup = props.data instanceof NQGroup;
-        const isObject = props.data instanceof NQObject;
-        if (isRule && !isAtom && !isGroup && !isObject) {
-            return {
-                selectedValue: SELECT_PLACEHOLDER,
-            };
-        }
-        return null;
-    }
+    state = {
+        loading: false,
+        loadingError: false,
+        viewName: '',
+        selectList: [],
+        selectedValue: SELECT_PLACEHOLDER,
+    };
 
     componentDidMount() {
         const { data } = this.props;
