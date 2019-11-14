@@ -15,10 +15,12 @@ const MainView = () => {
             <NestedQuery
                 query={rawQuery}
                 onRequestRuleData={(parentPredicate) => {
+                    console.log('onRequestRuleData', parentPredicate);
                     const baseRi = _get(parentPredicate, 'baseRi', null);
                     return loadPredicates(baseRi);
                 }}
                 onRequestAtomOperators={(atom) => {
+                    console.log('onRequestAtomOperators');
                     const baseRi = _get(atom, 'baseRi', null);
                     return loadAtomOperators(baseRi);
                 }}
