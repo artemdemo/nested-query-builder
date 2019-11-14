@@ -14,6 +14,7 @@ class Atom extends React.PureComponent {
     state = {
         operator: null,
         value: '',
+        valueError: false,
     };
 
     onChangeOperator = (operator) => {
@@ -23,8 +24,11 @@ class Atom extends React.PureComponent {
     };
 
     onChangeValue = (value) => {
+        const { validateValue, data } = this.props;
+        const valid = validateValue(data);
         this.setState({
             value,
+            valueError: !!valid,
         }, this.updateParent);
     };
 
@@ -33,6 +37,7 @@ class Atom extends React.PureComponent {
         onChange(data, {
             value: this.state.value,
             operator: _get(this.state, 'operator.value', data.operator),
+            valid: this.state.valueError,
         });
     };
 
@@ -63,6 +68,11 @@ Atom.propTypes = {
     data: PropTypes.instanceOf(NQAtom).isRequired,
     onChange: PropTypes.func.isRequired,
     onRequestOperators: PropTypes.func.isRequired,
+    validateValue: PropTypes.func,
+};
+
+Atom.defaultProps = {
+    validateValue: null,
 };
 
 export default Atom;

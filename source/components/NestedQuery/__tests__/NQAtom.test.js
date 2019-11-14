@@ -18,6 +18,7 @@ describe('NQAtom', () => {
             baseRi: '123-u',
             value: 'some value',
             operator: 'some operator',
+            valid: true,
         };
         const atom = new NQAtom(props);
         expect(atom).toBeInstanceOf(NQRule);
@@ -27,6 +28,7 @@ describe('NQAtom', () => {
         expect(atom.baseRi).toBe(props.baseRi);
         expect(atom.value).toBe(props.value);
         expect(atom.operator).toBe(props.operator);
+        expect(atom.valid).toBe(props.valid);
         expect(atom._$id).toBe(uuid);
     });
 
@@ -38,6 +40,7 @@ describe('NQAtom', () => {
         expect(atom.baseRi).toBe(undefined);
         expect(atom.value).toBe(undefined);
         expect(atom.operator).toBe(undefined);
+        expect(atom.valid).toBe(true);
         expect(atom._$id).toBe(uuid);
     });
 
@@ -47,5 +50,13 @@ describe('NQAtom', () => {
         };
         const atom = new NQAtom(props);
         expect(atom._$id).toBe(props._$id);
+    });
+
+    it('should define valid=false', () => {
+        const props = {
+            valid: false,
+        };
+        const atom = new NQAtom(props);
+        expect(atom.valid).toBe(props.valid);
     });
 });

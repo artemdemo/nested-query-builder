@@ -1,3 +1,4 @@
+import _isUndefined from 'lodash/isUndefined';
 import { predicateTypes } from './constants';
 import NQRule from './NQRule';
 
@@ -9,6 +10,7 @@ class NQAtom extends NQRule {
      * @param props.baseRi {string} - resource identifier (arbitrary id, provided by the user)
      * @param props.operator {string}
      * @param props.value {string}
+     * @param props.valid {boolean} - determine whether atom value is valid or not, default is `true`
      * @param data {*}
      */
     constructor(props, data = null) {
@@ -18,6 +20,11 @@ class NQAtom extends NQRule {
         this.baseRi = props.baseRi;
         this.value = props.value;
         this.operator = props.operator;
+        if (_isUndefined(props.valid)) {
+            this.valid = true;
+        } else {
+            this.valid = props.valid;
+        }
     }
 }
 
