@@ -1,0 +1,15 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Object default render 1`] = `
+<div
+  className="object"
+/>
+`;
+
+exports[`Object should render with children 1`] = `
+<div
+  className="object"
+>
+  Some content
+</div>
+`;
