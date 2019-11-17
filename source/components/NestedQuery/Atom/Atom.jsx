@@ -25,10 +25,10 @@ class Atom extends React.PureComponent {
 
     onChangeValue = (value) => {
         const { validateValue, data } = this.props;
-        const valid = validateValue(data);
+        const isValid = validateValue(value, data);
         this.setState({
             value,
-            valueError: !!valid,
+            valueError: !isValid,
         }, this.updateParent);
     };
 
@@ -37,7 +37,7 @@ class Atom extends React.PureComponent {
         onChange(data, {
             value: this.state.value,
             operator: _get(this.state, 'operator.value', data.operator),
-            valid: this.state.valueError,
+            valid: !this.state.valueError,
         });
     };
 

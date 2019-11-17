@@ -98,6 +98,7 @@ class NestedQuery extends React.PureComponent {
      * @param data.operator {object}
      * @param data.operator {string}
      * @param data.value {string}
+     * @param data.valid {boolean}
      */
     handleChangeAtom = (predicate, data) => {
         this.updateQuery(updatePredicate(
@@ -108,8 +109,22 @@ class NestedQuery extends React.PureComponent {
                 baseRi: predicate.baseRi,
                 value: data.value,
                 operator: data.operator,
+                valid: data.valid,
             }),
         ));
+    };
+
+    /**
+     * Handle atom value validation
+     * @param value {string} - atom value
+     * @param prevAtomObject {NQAtom} - previous atom object (before value change)
+     * @returns {boolean}
+     *      `true` - if value is valid
+     *      `false` - if value is not valid
+     */
+    handleAtomValidation = (value, prevAtomObject) => {
+        // console.log('handleAtomValidation', value, prevAtomObject);
+        return true;
     };
 
     handleOperatorChange = (group) => {
@@ -151,6 +166,7 @@ class NestedQuery extends React.PureComponent {
                 <Atom
                     data={itemPredicate}
                     onChange={this.handleChangeAtom}
+                    validateValue={this.handleAtomValidation}
                     onRequestOperators={(atom) => {
                         return onRequestAtomOperators(atom);
                     }}
