@@ -123,8 +123,8 @@ class NestedQuery extends React.PureComponent {
      *      `false` - if value is not valid
      */
     handleAtomValidation = (value, prevAtomObject) => {
-        // console.log('handleAtomValidation', value, prevAtomObject);
-        return true;
+        const { validateAtomValue } = this.props;
+        return validateAtomValue(value, prevAtomObject);
     };
 
     handleOperatorChange = (group) => {

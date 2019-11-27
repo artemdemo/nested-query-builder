@@ -29,8 +29,9 @@ const MainView = () => {
                 onChange={(query) => {
                     setQuery(query);
                 }}
-                validateAtomValue={(atom) => {
-                    console.log('validateAtomValue', atom);
+                validateAtomValue={(value, prevAtomObject) => {
+                    console.log('validateAtomValue', value, prevAtomObject);
+                    return false;
                 }}
             />
             <hr />

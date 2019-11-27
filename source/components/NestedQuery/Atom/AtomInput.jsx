@@ -15,11 +15,12 @@ class AtomInput extends React.PureComponent {
     };
 
     render() {
-        const { data } = this.props;
+        const { data, valid } = this.props;
         return (
             <Input
                 value={data.value || ''}
                 onChange={this.handleChange}
+                valid={valid}
             />
         );
     }
@@ -28,8 +29,11 @@ class AtomInput extends React.PureComponent {
 AtomInput.propTypes = {
     data: PropTypes.instanceOf(NQAtom).isRequired,
     onChange: PropTypes.func.isRequired,
+    valid: PropTypes.bool,
 };
 
-AtomInput.defaultProps = {};
+AtomInput.defaultProps = {
+    valid: true,
+};
 
 export default AtomInput;
