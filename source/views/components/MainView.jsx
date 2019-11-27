@@ -23,11 +23,6 @@ const MainView = () => {
                     console.log('loadedPredicates', loadedPredicates);
                     return loadedPredicates;
                 }}
-                onRequestAtomOperators={(parentPredicate, atom) => {
-                    console.log('onRequestAtomOperators', parentPredicate, atom);
-                    const baseRi = _get(atom, 'baseRi', null);
-                    return loadAtomOperators(baseRi);
-                }}
                 onChange={(query) => {
                     setQuery(query);
                 }}

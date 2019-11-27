@@ -161,15 +161,11 @@ class NestedQuery extends React.PureComponent {
             );
         }
         if (itemPredicate instanceof NQAtom) {
-            const { onRequestAtomOperators } = this.props;
             return (
                 <Atom
                     data={itemPredicate}
                     onChange={this.handleChangeAtom}
                     validateValue={this.handleAtomValidation}
-                    onRequestOperators={(atom) => {
-                        return onRequestAtomOperators(parentPredicate, atom);
-                    }}
                     key={itemPredicate[$ID]}
                 />
             );
@@ -252,7 +248,6 @@ NestedQuery.propTypes = {
     onChange: PropTypes.func,
     validateAtomValue: PropTypes.func,
     onRequestRuleData: PropTypes.func.isRequired,
-    onRequestAtomOperators: PropTypes.func.isRequired,
 };
 
 NestedQuery.defaultProps = {

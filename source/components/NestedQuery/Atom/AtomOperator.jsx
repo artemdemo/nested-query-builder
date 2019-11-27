@@ -1,8 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import _get from 'lodash/get';
-import Loading from '../Loading/Loading';
 import Select from '../../Select/Select';
+import NQAtom from '../NQAtom';
 
 import './AtomOperator.less';
 
@@ -27,21 +26,20 @@ class AtomOperator extends React.PureComponent {
     state = {
         operator: null,
         operators: [],
-        value: '',
-        loading: false,
-        loadingError: false,
     };
 
     componentDidMount() {
-        const { operatorName } = this.props;
+        const { operator, data: originalData } = this.props.data;
 
-        if (!operatorName) {
-            // If `operatorName` is undefined, then it means that Atom was just added.
-            // In this case operators should be requested in order not to stop user interaction.
-            this.requestOperators();
+        if (!operator) {
+            const operators = originalData.comparisons.map(name => new Operator(name, name));
+            this.setState({
+                operator: operators[0],
+                operators,
+            });
         } else {
             this.setState({
-                operator: new Operator(operatorName, operatorName),
+                operator: new Operator(operator, operator),
             });
         }
     }
@@ -55,78 +53,23 @@ class AtomOperator extends React.PureComponent {
         });
     };
 
-    requestOperators() {
-        const { onRequestOperators, operatorName } = this.props;
-        const result = onRequestOperators();
-        if (result instanceof Promise) {
-            this.setState({ loading: true });
-            result
-                .then((dataList) => {
-                    const operators = dataList.map(data => Operator.fromObject(data));
-                    const operator = operators.find(item => item.value === operatorName);
-                    this.setState({
-                        operators,
-                        operator: operator || operators[0],
-                        loading: false,
-                    });
-                })
-                .catch((err) => {
-                    this.setState({
-                        loading: false,
-                        loadingError: true,
-                    });
-                    console.error(err);
-                });
-        } else {
-            this.setState({ operators: result });
-        }
-    }
-
-    renderSelect() {
-        if (this.state.operators.length === 0) {
-            return (
-                <button
-                    onClick={() => {
-                        this.requestOperators();
-                    }}
-                    className='mr-1 atom-operator-placeholder form-control'
-                >
-                    {_get(this.state, 'operator.name', '')}
-                </button>
-            );
-        }
-        const disabled = this.state.loading || this.state.loadingError;
+    render() {
         return (
             <Select
                 className='mr-1'
                 list={this.state.operators}
                 value={this.state.operator}
                 onChange={this.onChangeOperator}
-                disabled={disabled}
             />
-        );
-    }
-
-    render() {
-        return (
-            <Loading
-                className='predicate-atom'
-                isLoading={this.state.loading}
-            >
-                {this.renderSelect()}
-            </Loading>
         );
     }
 }
 
 AtomOperator.propTypes = {
-    operatorName: PropTypes.string,
+    data: PropTypes.instanceOf(NQAtom).isRequired,
     onChange: PropTypes.func.isRequired,
-    onRequestOperators: PropTypes.func.isRequired,
 };
 
-AtomOperator.defaultProps = {
-    operatorName: null,
-};
+AtomOperator.defaultProps = {};
 
 export default AtomOperator;

@@ -40,19 +40,13 @@ class Atom extends React.PureComponent {
         });
     };
 
-    requestOperators = () => {
-        const { data, onRequestOperators } = this.props;
-        return onRequestOperators(data);
-    };
-
     render() {
         const { data } = this.props;
         return (
             <div className='predicate-atom'>
                 <AtomOperator
-                    operatorName={data.operator}
+                    data={data}
                     onChange={this.onChangeOperator}
-                    onRequestOperators={this.requestOperators}
                 />
                 <AtomInput
                     data={data}
@@ -67,7 +61,6 @@ class Atom extends React.PureComponent {
 Atom.propTypes = {
     data: PropTypes.instanceOf(NQAtom).isRequired,
     onChange: PropTypes.func.isRequired,
-    onRequestOperators: PropTypes.func.isRequired,
     validateValue: PropTypes.func,
 };
 
