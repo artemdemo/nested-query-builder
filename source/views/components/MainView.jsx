@@ -19,10 +19,12 @@ const MainView = () => {
                     // It's data about _parent_ element, not actually Selector of the child element.
                     console.log('onRequestRuleData', parentPredicate);
                     const baseRi = _get(parentPredicate, 'baseRi', null);
-                    return loadPredicates(baseRi);
+                    const loadedPredicates = loadPredicates(baseRi);
+                    console.log('loadedPredicates', loadedPredicates);
+                    return loadedPredicates;
                 }}
-                onRequestAtomOperators={(atom) => {
-                    console.log('onRequestAtomOperators');
+                onRequestAtomOperators={(parentPredicate, atom) => {
+                    console.log('onRequestAtomOperators', parentPredicate, atom);
                     const baseRi = _get(atom, 'baseRi', null);
                     return loadAtomOperators(baseRi);
                 }}

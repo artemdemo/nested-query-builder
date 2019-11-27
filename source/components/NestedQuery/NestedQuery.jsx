@@ -147,7 +147,7 @@ class NestedQuery extends React.PureComponent {
         });
     };
 
-    renderRuleContent(itemPredicate, level) {
+    renderRuleContent(parentPredicate, itemPredicate, level) {
         if (itemPredicate instanceof NQObject) {
             return (
                 <Object key={itemPredicate[$ID]}>
@@ -168,7 +168,7 @@ class NestedQuery extends React.PureComponent {
                     onChange={this.handleChangeAtom}
                     validateValue={this.handleAtomValidation}
                     onRequestOperators={(atom) => {
-                        return onRequestAtomOperators(atom);
+                        return onRequestAtomOperators(parentPredicate, atom);
                     }}
                     key={itemPredicate[$ID]}
                 />
@@ -204,7 +204,7 @@ class NestedQuery extends React.PureComponent {
                 level={level}
                 key={itemPredicate[$ID]}
             >
-                {this.renderRuleContent(itemPredicate, level)}
+                {this.renderRuleContent(parentPredicate, itemPredicate, level)}
             </Rule>
         );
         if (itemPredicate instanceof NQGroup) {
