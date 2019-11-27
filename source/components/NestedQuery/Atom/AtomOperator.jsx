@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import _get from 'lodash/get';
 import Select from '../../Select/Select';
 import NQAtom from '../NQAtom';
 
@@ -24,20 +25,35 @@ class Operator {
  */
 class AtomOperator extends React.PureComponent {
     state = {
+        prevData: null,
         operator: null,
         operators: [],
     };
 
-    componentDidMount() {
-        const { operator, data: originalData } = this.props.data;
-
-        if (!operator) {
-            const operators = originalData.comparisons.map(name => new Operator(name, name));
-            this.setState({
-                operator: operators[0],
+    static getDerivedStateFromProps(props, state) {
+        if (props.data !== state.prevData) {
+            const { operator: operatorName } = props.data;
+            const comparisons = _get(props.data, 'data.comparisons', []);
+            const operators = comparisons.map(name => new Operator(name, name));
+            const operator = (() => {
+                if (operatorName && operators.length > 0) {
+                    return operators.find(item => item.name === operatorName);
+                }
+                return new Operator(operatorName, operatorName);
+            })();
+            return {
                 operators,
-            });
-        } else {
+                operator,
+                prevData: props.data,
+            };
+        }
+        return null;
+    }
+
+    componentDidMount() {
+        const { operator } = this.props.data;
+
+        if (operator) {
             this.setState({
                 operator: new Operator(operator, operator),
             });
@@ -54,6 +70,15 @@ class AtomOperator extends React.PureComponent {
     };
 
     render() {
+        if (this.state.operators.length === 0) {
+            return (
+                <span
+                    className='mr-1 atom-operator-placeholder form-control'
+                >
+                    {_get(this.state, 'operator.name', '')}
+                </span>
+            );
+        }
         return (
             <Select
                 className='mr-1'

@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import _get from 'lodash/get';
 import Loading from '../Loading/Loading';
 import NQObject from '../NQObject';
 import NQAtom from '../NQAtom';
@@ -46,15 +47,24 @@ class RuleSelector extends React.PureComponent {
      * @param item.value {string}
      * @param item.type {string}
      * @param item.baseRi {string} - resource identifier (arbitrary id, provided by the user)
+     * @param keepValueOp {boolean} - keep value and operator, don't reset them.
+     *                                Usually both of them should be reseted, when Rule is changed.
+     *                                But not when we update Atom after receiving data from the server.
      */
-    handleChange = (item) => {
+    handleChange = (item, keepValueOp = false) => {
         const { onChange } = this.props;
         this.setState({
             selectedValue: item,
         });
         const data = {
             [$ID]: item[$ID],
+            value: undefined,
+            operator: undefined,
         };
+        if (keepValueOp) {
+            data.value = _get(this.props, 'data.value', undefined);
+            data.operator = _get(this.props, 'data.operator', undefined);
+        }
         if (item.type === predicateTypes.ATOM) {
             onChange(new NQAtom({
                 ...data,
@@ -98,12 +108,20 @@ class RuleSelector extends React.PureComponent {
                             value: item.baseRi,
                         })),
                     ];
-                    const selectedValue = selectList.find(item => item.baseRi === data.baseRi);
                     this.setState({
                         selectList,
-                        selectedValue: selectedValue || SELECT_PLACEHOLDER,
                         loading: false,
                     });
+                    const selectedValue = selectList.find(item => item.baseRi === data.baseRi);
+                    if (selectedValue) {
+                        // Here I'm calling `handleChange`,
+                        // this way NQAtom will be wrapped including also original data.
+                        this.handleChange(selectedValue, true);
+                    } else {
+                        this.setState({
+                            selectedValue: SELECT_PLACEHOLDER,
+                        });
+                    }
                 })
                 .catch((err) => {
                     this.setState({
