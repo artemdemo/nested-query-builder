@@ -4,10 +4,53 @@ import { dataProp } from './Rule/ruleProps';
 import NQGroup from './NQGroup';
 import NQObject from './NQObject';
 import Rule from './Rule/Rule';
-import {$ID} from './NQRule';
+import { $ID } from './NQRule';
 import Group from './Group/Group';
+import Object from './Object/Object';
+import NQAtom from './NQAtom';
+import Atom from './Atom/Atom';
 
 class Predicate extends React.PureComponent {
+    ruleContent(parentPredicate, itemPredicate, level) {
+        const {
+            onAddRule,
+            onAddGroup,
+            onDelete,
+            onQueryChange,
+            onOperatorChange,
+            onRequestRuleData,
+        } = this.props;
+
+        if (itemPredicate instanceof NQObject) {
+            return (
+                <Object key={itemPredicate[$ID]}>
+                    <Predicate
+                        itemPredicate={itemPredicate.predicate}
+                        parentPredicate={itemPredicate}
+                        level={level}
+                        onAddRule={onAddRule}
+                        onAddGroup={onAddGroup}
+                        onDelete={onDelete}
+                        onQueryChange={onQueryChange}
+                        onOperatorChange={onOperatorChange}
+                        onRequestRuleData={onRequestRuleData}
+                    />
+                </Object>
+            );
+        }
+        if (itemPredicate instanceof NQAtom) {
+            return (
+                <Atom
+                    data={itemPredicate}
+                    onChange={this.handleChangeAtom}
+                    validateValue={this.handleAtomValidation}
+                    key={itemPredicate[$ID]}
+                />
+            );
+        }
+        return null;
+    }
+
     render() {
         const {
             itemPredicate,
@@ -20,7 +63,6 @@ class Predicate extends React.PureComponent {
             onRequestRuleData,
             onQueryChange,
             onOperatorChange,
-            ruleContent,
         } = this.props;
 
         if (!itemPredicate) {
@@ -43,7 +85,7 @@ class Predicate extends React.PureComponent {
                 level={level}
                 key={itemPredicate[$ID]}
             >
-                {ruleContent(parentPredicate, itemPredicate, level)}
+                {this.ruleContent(parentPredicate, itemPredicate, level)}
             </Rule>
         );
         if (itemPredicate instanceof NQGroup) {
@@ -63,12 +105,9 @@ class Predicate extends React.PureComponent {
                                 onAddRule={onAddRule}
                                 onAddGroup={onAddGroup}
                                 onDelete={onDelete}
-                                onQueryChange={(item) => {
-                                    onQueryChange(itemPredicate, item);
-                                }}
+                                onQueryChange={onQueryChange}
                                 onOperatorChange={onOperatorChange}
                                 onRequestRuleData={onRequestRuleData}
-                                ruleContent={ruleContent}
                             />
                         ))}
                 </Group>
@@ -89,7 +128,6 @@ Predicate.propTypes = {
     onAddRule: PropTypes.func.isRequired,
     onAddGroup: PropTypes.func.isRequired,
     onDelete: PropTypes.func.isRequired,
-    ruleContent: PropTypes.func.isRequired,
     onQueryChange: PropTypes.func.isRequired,
     onOperatorChange: PropTypes.func.isRequired,
     onRequestRuleData: PropTypes.func.isRequired,

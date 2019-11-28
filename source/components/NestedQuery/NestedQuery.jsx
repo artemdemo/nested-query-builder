@@ -3,12 +3,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import _get from 'lodash/get';
 import Button from '../Button/Button';
-import Object from './Object/Object';
-import NQRule, { $ID } from './NQRule';
+import NQRule from './NQRule';
 import NQGroup from './NQGroup';
-import NQObject from './NQObject';
 import NQAtom from './NQAtom';
-import Atom from './Atom/Atom';
 import Predicate from './Predicate';
 import {
     updatePredicate,
@@ -181,40 +178,6 @@ class NestedQuery extends React.PureComponent {
         });
     };
 
-    renderRuleContent = (parentPredicate, itemPredicate, level) => {
-        const { onRequestRuleData } = this.props;
-
-        if (itemPredicate instanceof NQObject) {
-            return (
-                <Object key={itemPredicate[$ID]}>
-                    <Predicate
-                        itemPredicate={itemPredicate.predicate}
-                        parentPredicate={itemPredicate}
-                        level={level}
-                        onAddRule={this.onAddRule}
-                        onAddGroup={this.onAddGroup}
-                        onDelete={this.onDelete}
-                        onQueryChange={this.handleQueryChange}
-                        onOperatorChange={this.handleOperatorChange}
-                        onRequestRuleData={onRequestRuleData}
-                        ruleContent={this.renderRuleContent}
-                    />
-                </Object>
-            );
-        }
-        if (itemPredicate instanceof NQAtom) {
-            return (
-                <Atom
-                    data={itemPredicate}
-                    onChange={this.handleChangeAtom}
-                    validateValue={this.handleAtomValidation}
-                    key={itemPredicate[$ID]}
-                />
-            );
-        }
-        return null;
-    };
-
     render() {
         const { onRequestRuleData } = this.props;
         return (
@@ -228,7 +191,6 @@ class NestedQuery extends React.PureComponent {
                     onQueryChange={this.handleQueryChange}
                     onOperatorChange={this.handleOperatorChange}
                     onRequestRuleData={onRequestRuleData}
-                    ruleContent={this.renderRuleContent}
                 />
                 <Button
                     onClick={this.addRule}
