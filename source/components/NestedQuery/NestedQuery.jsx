@@ -43,17 +43,32 @@ class NestedQuery extends React.PureComponent {
         return null;
     }
 
-    onAddRule = (parent) => {
-        const newPredicate = addToParent(
-            parent,
-            new NQRule({}),
-        );
-        if (newPredicate) {
-            this.updateQuery(updatePredicate(
-                this.state.query,
-                parent,
-                newPredicate,
-            ));
+    /**
+     * Add child to the given directParent
+     * @param directParent {NQGroup|NQGroup|null} - direct parent, that should receive child
+     */
+    onAddRule = (directParent) => {
+        if (!directParent) {
+            // The only case when there is no parent is when there is only one rule.
+            // I just need to convert it to NQGroup.
+            this.updateQuery(new NQGroup({
+                predicates: [
+                    this.state.query,
+                    new NQRule({}),
+                ],
+            }));
+        } else {
+            const newPredicate = addToParent(
+                directParent,
+                new NQRule({}),
+            );
+            if (newPredicate) {
+                this.updateQuery(updatePredicate(
+                    this.state.query,
+                    directParent,
+                    newPredicate,
+                ));
+            }
         }
     };
 
