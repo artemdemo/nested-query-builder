@@ -71,13 +71,22 @@ export const updatePredicate = (query, oldPredicate, newPredicate) => {
 };
 
 /**
- * Run and remove given predicate.
- * This function will also replace NQGroup or NQGroup with predicate if it was last of their list of childes.
- * @param query {NQObject|NQGroup|NQRule}
- * @param predicate {NQObject|NQRule}
- * @returns {NQGroup|NQObject|*}
+ * Check whether given variable is empty NQGroup.
+ * (List of predicates is empty)
+ * @param predicate {*}
+ * @returns {boolean}
  */
-const removePredicateRunner = (query, predicate) => {
+const isEmptyGroup = (predicate) => {
+    return predicate instanceof NQGroup && predicate.predicates.length === 0;
+};
+
+/**
+ * Remove predicate from the given query
+ * @param query {NQObject|NQGroup|NQRule} - original query object
+ * @param predicate {NQObject|NQRule} - predicate that need to be deleted
+ * @returns {NQRule|NQGroup}
+ */
+export const removePredicate = (query, predicate) => {
     if (query instanceof NQGroup) {
         if (query.predicates.includes(predicate)) {
             const predicates = _without(query.predicates, predicate);
@@ -91,7 +100,9 @@ const removePredicateRunner = (query, predicate) => {
         }
         return new NQGroup({
             ...query,
-            predicates: query.predicates.map(item => removePredicateRunner(item, predicate)),
+            predicates: query.predicates
+                .map(item => removePredicate(item, predicate))
+                .filter(item => !isEmptyGroup(item)),
         }, query.data);
     }
 
@@ -99,7 +110,7 @@ const removePredicateRunner = (query, predicate) => {
         if (query.predicate instanceof NQGroup) {
             return new NQObject({
                 ...query,
-                predicate: removePredicateRunner(query.predicate, predicate),
+                predicate: removePredicate(query.predicate, predicate),
             }, query.data);
         } else if (query.predicate === predicate) {
             query.predicate = new NQRule({});
@@ -107,65 +118,6 @@ const removePredicateRunner = (query, predicate) => {
     }
 
     return query;
-};
-
-const listEmptyPredicates = (query) => {
-    if (query instanceof NQGroup) {
-        if (query.predicates.length === 0) {
-            listEmptyPredicates.emptyPredicates.push(query);
-        } else {
-            query.predicates.forEach(item => listEmptyPredicates(item));
-        }
-    }
-
-    if (query instanceof NQObject && query.predicate instanceof NQGroup) {
-        if (query.predicate.predicates.length === 0) {
-            listEmptyPredicates.emptyPredicates.push(query);
-        } else {
-            query.predicate.predicates.forEach(item => listEmptyPredicates(item));
-        }
-    }
-};
-// I will store here empty predicates (group or object).
-// I'm using this approach since `listEmptyPredicates` will be used recursively
-// and I need variable in closure to store data.
-// BUT, I'll need manually empty it in order to use again.
-listEmptyPredicates.emptyPredicates = [];
-
-/**
- * Remove predicate from the given query
- * @param query {NQObject|NQGroup|NQRule} - original query object
- * @param predicate {NQObject|NQRule} - predicate that need to be deleted
- * @returns {NQRule|NQGroup}
- */
-export const removePredicate = (query, predicate) => {
-    let resultQuery = removePredicateRunner(query, predicate);
-    listEmptyPredicates.emptyPredicates = [];
-    listEmptyPredicates(resultQuery);
-    const { emptyPredicates } = listEmptyPredicates;
-
-    // Now I need to replace empty object with NQRule and remove empty groups.
-    // I will not replace the root query, since root query should stay group no matter what.
-    // If there is root group in the list, then list will be of length 1.
-    // Therefore I only need to check that there are predicates in the list
-    // and the first one is not root query.
-    if (emptyPredicates.length > 0 && emptyPredicates[0] !== query) {
-        emptyPredicates.forEach((predicate) => {
-            if (predicate instanceof NQObject) {
-                // Clearing data, otherwise it will pass to new NQRule
-                predicate.data = null;
-                resultQuery = updatePredicate(resultQuery, predicate, new NQRule({}));
-            } else if (predicate instanceof NQGroup) {
-                // I can't delete empty group in previous run of `removePredicateRunner`
-                // because user can only delete atom and recursion will not allow to remove 2 objects.
-                // (after deleting last atom in the group I still will have empty group)
-                // Therefore I need GC
-                resultQuery = removePredicateRunner(resultQuery, predicate);
-            }
-        });
-    }
-
-    return resultQuery;
 };
 
 export const addToParent = (parent, child) => {
