@@ -154,7 +154,7 @@ export const addToParent = (parent, child) => {
         const childPredicate = (() => {
             // If there is defined child predicate in the object and we want to add another one,
             // then we need to wrap it in a group
-            if (parent.predicate) {
+            if (parent.predicate instanceof NQGroup) {
                 return new NQGroup({
                     ...parent.predicate,
                     predicates: [
@@ -163,8 +163,14 @@ export const addToParent = (parent, child) => {
                     ],
                 });
             }
-            // If there is only one child predicate, then it shouldn't be wrapped in a group
-            return child;
+            // In case `parent.predicate` is not a group, and we adding another child,
+            // then we need to wrap both of them in a group.
+            return new NQGroup({
+                predicates: [
+                    parent.predicate,
+                    child,
+                ],
+            });
         })();
         newPredicate = new NQObject({
             ...parent,

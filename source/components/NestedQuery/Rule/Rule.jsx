@@ -11,8 +11,8 @@ import './Rule.less';
 
 class Rule extends React.PureComponent {
     onAddRule = () => {
-        const { parentGroup, onAddRule } = this.props;
-        onAddRule(parentGroup);
+        const { parent, parentGroup, onAddRule } = this.props;
+        onAddRule(parentGroup || parent);
     };
 
     onAddGroup = () => {

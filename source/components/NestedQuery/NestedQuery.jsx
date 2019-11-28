@@ -170,7 +170,7 @@ class NestedQuery extends React.PureComponent {
                     {this.renderPredicate(
                         itemPredicate.predicate,
                         itemPredicate,
-                        itemPredicate.predicate,
+                        null,
                         level,
                     )}
                 </Object>
