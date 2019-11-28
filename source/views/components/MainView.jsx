@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import _get from 'lodash/get';
 import events, { eventNames } from '../../services/events';
 import NestedQuery from '../../components/NestedQuery/NestedQuery';
+import { clearQuery } from '../../components/NestedQuery/services/predicates';
 import { loadPredicates } from '../../model/predicates/predicatesReq';
 
 const MainView = () => {
@@ -18,11 +19,10 @@ const MainView = () => {
                     // Notice, that this function is accepting `parentPredicate`.
                     // It's data about _parent_ element, not actually Selector of the child element.
                     const baseRi = _get(parentPredicate, 'baseRi', null);
-                    const loadedPredicates = loadPredicates(baseRi);
-                    return loadedPredicates;
+                    return loadPredicates(baseRi);
                 }}
                 onChange={(query) => {
-                    setQuery(query);
+                    setQuery(clearQuery(query));
                 }}
                 validateAtomValue={(value, prevAtomObject) => {
                     return false;

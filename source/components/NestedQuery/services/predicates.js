@@ -1,4 +1,5 @@
 import _without from 'lodash/without';
+import _omit from 'lodash/omit';
 import { predicateTypes } from '../constants';
 import NQRule, { $ID } from '../NQRule';
 import NQAtom from '../NQAtom';
@@ -185,4 +186,24 @@ export const wrapQueryObject = (query) => {
     }
     console.error(query);
     throw new Error('Unknown query type. See the object above.');
+};
+
+/**
+ * Clear custom properties from the query.
+ * @param query {NQGroup|NQRule}
+ * @return {object}
+ */
+export const clearQuery = (query) => {
+    const omittedProps = ['_$id', 'data'];
+    if (query instanceof NQObject) {
+        const clearedObj = _omit(query, omittedProps);
+        clearedObj.predicate = clearQuery(clearedObj.predicate);
+        return clearedObj;
+    }
+    if (query instanceof NQGroup) {
+        const clearedGroup = _omit(query, omittedProps);
+        clearedGroup.predicates = clearedGroup.predicates.map(clearQuery);
+        return clearedGroup;
+    }
+    return _omit(query, omittedProps);
 };
