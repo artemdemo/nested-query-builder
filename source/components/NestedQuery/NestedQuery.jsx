@@ -3,14 +3,13 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import _get from 'lodash/get';
 import Button from '../Button/Button';
-import Rule from './Rule/Rule';
-import Group from './Group/Group';
 import Object from './Object/Object';
 import NQRule, { $ID } from './NQRule';
 import NQGroup from './NQGroup';
 import NQObject from './NQObject';
 import NQAtom from './NQAtom';
 import Atom from './Atom/Atom';
+import Predicate from './Predicate';
 import {
     updatePredicate,
     removePredicate,
@@ -169,6 +168,10 @@ class NestedQuery extends React.PureComponent {
         ));
     };
 
+    handleQueryChange = (itemPredicate, item) => {
+        this.updateQuery(updatePredicate(this.state.query, itemPredicate, item));
+    };
+
     updateQuery = (query) => {
         const { onChange } = this.props;
         this.setState({
@@ -178,16 +181,24 @@ class NestedQuery extends React.PureComponent {
         });
     };
 
-    renderRuleContent(parentPredicate, itemPredicate, level) {
+    renderRuleContent = (parentPredicate, itemPredicate, level) => {
+        const { onRequestRuleData } = this.props;
+
         if (itemPredicate instanceof NQObject) {
             return (
                 <Object key={itemPredicate[$ID]}>
-                    {this.renderPredicate(
-                        itemPredicate.predicate,
-                        itemPredicate,
-                        null,
-                        level,
-                    )}
+                    <Predicate
+                        itemPredicate={itemPredicate.predicate}
+                        parentPredicate={itemPredicate}
+                        level={level}
+                        onAddRule={this.onAddRule}
+                        onAddGroup={this.onAddGroup}
+                        onDelete={this.onDelete}
+                        onQueryChange={this.handleQueryChange}
+                        onOperatorChange={this.handleOperatorChange}
+                        onRequestRuleData={onRequestRuleData}
+                        ruleContent={this.renderRuleContent}
+                    />
                 </Object>
             );
         }
@@ -202,70 +213,23 @@ class NestedQuery extends React.PureComponent {
             );
         }
         return null;
-    }
-
-    /**
-     * Render predicate
-     * @param itemPredicate {object} - predicate to render
-     * @param parentPredicate {object} - parent predicate (object or group). Will be used to fetch data
-     * @param parentGroup {object} - parent group. Siblings will be added there
-     * @param level {number}
-     * @return {*}
-     */
-    renderPredicate(itemPredicate, parentPredicate = null, parentGroup = null, level = 0) {
-        if (!itemPredicate) {
-            return null;
-        }
-        const { onRequestRuleData } = this.props;
-        const ruleEl = (
-            <Rule
-                data={itemPredicate}
-                parent={parentPredicate}
-                parentGroup={parentGroup}
-                onAddRule={this.onAddRule}
-                onAddGroup={this.onAddGroup}
-                onDelete={this.onDelete}
-                onChange={(item) => {
-                    this.updateQuery(updatePredicate(this.state.query, itemPredicate, item));
-                }}
-                onRequestData={(parent) => {
-                    return onRequestRuleData(parent);
-                }}
-                level={level}
-                key={itemPredicate[$ID]}
-            >
-                {this.renderRuleContent(parentPredicate, itemPredicate, level)}
-            </Rule>
-        );
-        if (itemPredicate instanceof NQGroup) {
-            return (
-                <Group
-                    data={itemPredicate}
-                    onOperatorChange={this.handleOperatorChange}
-                    key={itemPredicate[$ID]}
-                >
-                    {itemPredicate.predicates
-                        .map(item => this.renderPredicate(
-                            item,
-                            parentPredicate instanceof NQObject ? parentPredicate : itemPredicate,
-                            itemPredicate,
-                            level + 1,
-                        ))}
-                </Group>
-            );
-        }
-        return ruleEl;
-    }
+    };
 
     render() {
+        const { onRequestRuleData } = this.props;
         return (
             <div>
-                {this.renderPredicate(
-                    this.state.query,
-                    null,
-                    null,
-                    -1,
-                )}
+                <Predicate
+                    itemPredicate={this.state.query}
+                    level={-1}
+                    onAddRule={this.onAddRule}
+                    onAddGroup={this.onAddGroup}
+                    onDelete={this.onDelete}
+                    onQueryChange={this.handleQueryChange}
+                    onOperatorChange={this.handleOperatorChange}
+                    onRequestRuleData={onRequestRuleData}
+                    ruleContent={this.renderRuleContent}
+                />
                 <Button
                     onClick={this.addRule}
                 >
