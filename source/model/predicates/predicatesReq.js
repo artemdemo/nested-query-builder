@@ -68,7 +68,6 @@ const childPredicates = {
 };
 
 export const loadPredicates = (baseRi = null) => new Promise((resolve, reject) => {
-    console.log('loadPredicates', baseRi);
     // Here I'm mocking response from the server.
     setTimeout(() => {
         if (!baseRi) {
@@ -78,18 +77,5 @@ export const loadPredicates = (baseRi = null) => new Promise((resolve, reject) =
         } else {
             reject(new Error(`No data for the given baseRi ${baseRi}`));
         }
-    }, 300);
-});
-
-const operators = [
-    {name: 'Equal', value: 'eq'},
-    {name: 'Not Equal', value: 'neq'},
-];
-
-export const loadAtomOperators = (baseRi = null) => new Promise((resolve, reject) => {
-    console.log('loadAtomOperators', baseRi);
-    // Here I'm mocking response from the server.
-    setTimeout(() => {
-        resolve(operators);
     }, 300);
 });

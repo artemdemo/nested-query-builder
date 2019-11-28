@@ -1,6 +1,7 @@
 /* eslint-disable react/prefer-stateless-function */
 import React from 'react';
 import PropTypes from 'prop-types';
+import _get from 'lodash/get';
 import Button from '../Button/Button';
 import Rule from './Rule/Rule';
 import Group from './Group/Group';
@@ -25,7 +26,7 @@ class NestedQuery extends React.PureComponent {
         this.state = {
             // eslint-disable-next-line react/no-unused-state
             rawQuery: null,
-            query: new NQGroup({}),
+            query: null,
         };
     }
 
@@ -42,17 +43,32 @@ class NestedQuery extends React.PureComponent {
         return null;
     }
 
-    onAddRule = (parent) => {
-        const newPredicate = addToParent(
-            parent,
-            new NQRule({}),
-        );
-        if (newPredicate) {
-            this.updateQuery(updatePredicate(
-                this.state.query,
-                parent,
-                newPredicate,
-            ));
+    /**
+     * Add child to the given directParent
+     * @param directParent {NQGroup|NQGroup|null} - direct parent, that should receive child
+     */
+    onAddRule = (directParent) => {
+        if (!directParent) {
+            // The only case when there is no parent is when there is only one rule.
+            // I just need to convert it to NQGroup.
+            this.updateQuery(new NQGroup({
+                predicates: [
+                    this.state.query,
+                    new NQRule({}),
+                ],
+            }));
+        } else {
+            const newPredicate = addToParent(
+                directParent,
+                new NQRule({}),
+            );
+            if (newPredicate) {
+                this.updateQuery(updatePredicate(
+                    this.state.query,
+                    directParent,
+                    newPredicate,
+                ));
+            }
         }
     };
 
@@ -79,13 +95,28 @@ class NestedQuery extends React.PureComponent {
     };
 
     addRule = () => {
-        this.updateQuery(new NQGroup({
-            ...this.state.query,
-            predicates: [
-                ...this.state.query.predicates,
-                new NQRule({}),
-            ],
-        }));
+        // If there is only one rule, it shouldn't be wrapped in NQGroup (server requirements)
+        if (!this.state.query) {
+            this.updateQuery(new NQRule({}));
+        } else if (this.state.query instanceof NQGroup === false) {
+            // When we add additional rule, then we need to wrap it in the group
+            this.updateQuery(new NQGroup({
+                predicates: [
+                    this.state.query,
+                    new NQRule({}),
+                ],
+            }));
+        } else {
+            // Next time we add rule, we should base it on existing `query`.
+            // This way we'll keep previously defined id for the group.
+            this.updateQuery(new NQGroup({
+                ...this.state.query,
+                predicates: [
+                    ..._get(this.state, 'query.predicates', []),
+                    new NQRule({}),
+                ],
+            }));
+        }
     };
 
     /**
@@ -154,7 +185,7 @@ class NestedQuery extends React.PureComponent {
                     {this.renderPredicate(
                         itemPredicate.predicate,
                         itemPredicate,
-                        itemPredicate.predicate,
+                        null,
                         level,
                     )}
                 </Object>
@@ -182,6 +213,9 @@ class NestedQuery extends React.PureComponent {
      * @return {*}
      */
     renderPredicate(itemPredicate, parentPredicate = null, parentGroup = null, level = 0) {
+        if (!itemPredicate) {
+            return null;
+        }
         const { onRequestRuleData } = this.props;
         const ruleEl = (
             <Rule

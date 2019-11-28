@@ -84,12 +84,9 @@ class RuleSelector extends React.PureComponent {
                 name: item.name,
                 baseRi: item.baseRi,
                 // `object` could have only one predicate.
-                // The easiest solution is to have group placed there by default.
-                predicate: new NQGroup({
-                    // By default I'm adding general `NQRule`.
-                    // It will be placeholder for the next selection.
-                    predicates: [new NQRule({})],
-                }),
+                // By default I'm adding general `NQRule`.
+                // If we'll need more rules, then root rule should be replaced with group.
+                predicate: new NQRule({}),
             }, item));
         }
     };
