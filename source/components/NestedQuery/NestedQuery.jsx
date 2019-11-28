@@ -116,7 +116,7 @@ class NestedQuery extends React.PureComponent {
     };
 
     /**
-     *
+     * Handle atom value change
      * @param predicate {NQAtom}
      * @param predicate.data {object} - original selected object
      * @param predicate.name {string}
