@@ -70,10 +70,20 @@ export const updatePredicate = (query, oldPredicate, newPredicate) => {
     return query;
 };
 
+/**
+ * Run and remove given predicate.
+ * This function will also replace NQGroup or NQGroup with predicate if it was last of their list of childes.
+ * @param query {NQObject|NQGroup|NQRule}
+ * @param predicate {NQObject|NQRule}
+ * @returns {NQGroup|NQObject|*}
+ */
 const removePredicateRunner = (query, predicate) => {
     if (query instanceof NQGroup) {
         if (query.predicates.includes(predicate)) {
             const predicates = _without(query.predicates, predicate);
+            if (predicates.length === 1) {
+                return predicates[0];
+            }
             return new NQGroup({
                 ...query,
                 predicates,
@@ -81,15 +91,19 @@ const removePredicateRunner = (query, predicate) => {
         }
         return new NQGroup({
             ...query,
-            predicates: query.predicates.map(item => removePredicateRunner(item, predicate, true)),
+            predicates: query.predicates.map(item => removePredicateRunner(item, predicate)),
         }, query.data);
     }
 
-    if (query instanceof NQObject && query.predicate instanceof NQGroup) {
-        return new NQObject({
-            ...query,
-            predicate: removePredicateRunner(query.predicate, predicate),
-        }, query.data);
+    if (query instanceof NQObject) {
+        if (query.predicate instanceof NQGroup) {
+            return new NQObject({
+                ...query,
+                predicate: removePredicateRunner(query.predicate, predicate),
+            }, query.data);
+        } else if (query.predicate === predicate) {
+            query.predicate = new NQRule({});
+        }
     }
 
     return query;
@@ -118,6 +132,12 @@ const listEmptyPredicates = (query) => {
 // BUT, I'll need manually empty it in order to use again.
 listEmptyPredicates.emptyPredicates = [];
 
+/**
+ * Remove predicate from the given query
+ * @param query {NQObject|NQGroup|NQRule} - original query object
+ * @param predicate {NQObject|NQRule} - predicate that need to be deleted
+ * @returns {NQRule|NQGroup}
+ */
 export const removePredicate = (query, predicate) => {
     let resultQuery = removePredicateRunner(query, predicate);
     listEmptyPredicates.emptyPredicates = [];
