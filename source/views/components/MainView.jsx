@@ -8,6 +8,7 @@ import { loadPredicates } from '../../model/predicates/predicatesReq';
 const MainView = () => {
     const [query, setQuery] = useState(null);
     const [rawQuery, setRawQuery] = useState(null);
+    const [shouldClearQuery, setShouldClearQuery] = useState(true);
     events.on(eventNames.SET_QUERY, (rawQuery) => {
         setRawQuery(rawQuery);
     });
@@ -22,15 +23,28 @@ const MainView = () => {
                     return loadPredicates(baseRi);
                 }}
                 onChange={(query) => {
-                    setQuery(clearQuery(query));
+                    setQuery(query);
                 }}
                 validateAtomValue={(value, prevAtomObject) => {
                     return false;
                 }}
             />
             <hr />
+            <div className='form-group form-check'>
+                <input
+                    type='checkbox'
+                    className='form-check-input'
+                    id='clearQuery'
+                    checked={shouldClearQuery}
+                    onChange={() => {
+                        setShouldClearQuery(!shouldClearQuery);
+                    }}
+                />
+                <label className='form-check-label' htmlFor='clearQuery'>Clear query</label>
+            </div>
+            <hr />
             <pre>
-                {JSON.stringify(query, null, 2)}
+                {JSON.stringify(shouldClearQuery ? clearQuery(query) : query, null, 2)}
             </pre>
         </React.Fragment>
     );
