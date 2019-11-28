@@ -151,17 +151,24 @@ export const removePredicate = (query, predicate) => {
 export const addToParent = (parent, child) => {
     let newPredicate = null;
     if (parent instanceof NQObject) {
+        const childPredicate = (() => {
+            // If there is defined child predicate in the object and we want to add another one,
+            // then we need to wrap it in a group
+            if (parent.predicate) {
+                return new NQGroup({
+                    ...parent.predicate,
+                    predicates: [
+                        ...parent.predicate.predicates,
+                        child,
+                    ],
+                });
+            }
+            // If there is only one child predicate, then it shouldn't be wrapped in a group
+            return child;
+        })();
         newPredicate = new NQObject({
             ...parent,
-            // Here I'm assuming that `predicate` property of NQObject is a group.
-            // It's true in current implementation, but not necessary true in the general case.
-            predicate: new NQGroup({
-                ...parent.predicate,
-                predicates: [
-                    ...parent.predicate.predicates,
-                    child,
-                ],
-            }),
+            predicate: childPredicate,
         }, parent.data);
     } else if (parent instanceof NQGroup) {
         newPredicate = new NQGroup({
