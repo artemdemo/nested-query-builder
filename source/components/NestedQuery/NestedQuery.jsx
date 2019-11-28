@@ -191,6 +191,8 @@ class NestedQuery extends React.PureComponent {
                     onQueryChange={this.handleQueryChange}
                     onOperatorChange={this.handleOperatorChange}
                     onRequestRuleData={onRequestRuleData}
+                    onAtomChange={this.handleChangeAtom}
+                    onAtomValidation={this.handleAtomValidation}
                 />
                 <Button
                     onClick={this.addRule}

@@ -19,6 +19,8 @@ class Predicate extends React.PureComponent {
             onQueryChange,
             onOperatorChange,
             onRequestRuleData,
+            onAtomChange,
+            onAtomValidation,
         } = this.props;
 
         if (itemPredicate instanceof NQObject) {
@@ -31,6 +33,8 @@ class Predicate extends React.PureComponent {
                         onAddRule={onAddRule}
                         onAddGroup={onAddGroup}
                         onDelete={onDelete}
+                        onAtomChange={onAtomChange}
+                        onAtomValidation={onAtomValidation}
                         onQueryChange={onQueryChange}
                         onOperatorChange={onOperatorChange}
                         onRequestRuleData={onRequestRuleData}
@@ -42,8 +46,8 @@ class Predicate extends React.PureComponent {
             return (
                 <Atom
                     data={itemPredicate}
-                    onChange={this.handleChangeAtom}
-                    validateValue={this.handleAtomValidation}
+                    onChange={onAtomChange}
+                    validateValue={onAtomValidation}
                     key={itemPredicate[$ID]}
                 />
             );
@@ -63,6 +67,8 @@ class Predicate extends React.PureComponent {
             onRequestRuleData,
             onQueryChange,
             onOperatorChange,
+            onAtomChange,
+            onAtomValidation,
         } = this.props;
 
         if (!itemPredicate) {
@@ -105,9 +111,12 @@ class Predicate extends React.PureComponent {
                                 onAddRule={onAddRule}
                                 onAddGroup={onAddGroup}
                                 onDelete={onDelete}
+                                onAtomChange={onAtomChange}
+                                onAtomValidation={onAtomValidation}
                                 onQueryChange={onQueryChange}
                                 onOperatorChange={onOperatorChange}
                                 onRequestRuleData={onRequestRuleData}
+                                key={item._$id}
                             />
                         ))}
                 </Group>
@@ -128,6 +137,8 @@ Predicate.propTypes = {
     onAddRule: PropTypes.func.isRequired,
     onAddGroup: PropTypes.func.isRequired,
     onDelete: PropTypes.func.isRequired,
+    onAtomChange: PropTypes.func.isRequired,
+    onAtomValidation: PropTypes.func.isRequired,
     onQueryChange: PropTypes.func.isRequired,
     onOperatorChange: PropTypes.func.isRequired,
     onRequestRuleData: PropTypes.func.isRequired,
