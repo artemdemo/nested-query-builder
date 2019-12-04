@@ -11,7 +11,7 @@ import NQAtom from '../NQAtom';
 import Atom from '../Atom/Atom';
 
 class Predicate extends React.PureComponent {
-    ruleContent(parentPredicate, itemPredicate, level) {
+    ruleContent(parentPredicate, itemPredicate) {
         const {
             onAddRule,
             onAddGroup,
@@ -29,7 +29,6 @@ class Predicate extends React.PureComponent {
                     <Predicate
                         itemPredicate={itemPredicate.predicate}
                         parentPredicate={itemPredicate}
-                        level={level}
                         onAddRule={onAddRule}
                         onAddGroup={onAddGroup}
                         onDelete={onDelete}
@@ -60,7 +59,6 @@ class Predicate extends React.PureComponent {
             itemPredicate,
             parentPredicate,
             parentGroup,
-            level,
             onAddRule,
             onAddGroup,
             onDelete,
@@ -88,10 +86,9 @@ class Predicate extends React.PureComponent {
                 onRequestData={(parent) => {
                     return onRequestRuleData(parent);
                 }}
-                level={level}
                 key={itemPredicate[$ID]}
             >
-                {this.ruleContent(parentPredicate, itemPredicate, level)}
+                {this.ruleContent(parentPredicate, itemPredicate)}
             </Rule>
         );
         if (itemPredicate instanceof NQGroup) {
@@ -107,7 +104,6 @@ class Predicate extends React.PureComponent {
                                 itemPredicate={item}
                                 parentPredicate={parentPredicate instanceof NQObject ? parentPredicate : itemPredicate}
                                 parentGroup={itemPredicate}
-                                level={level + 1}
                                 onAddRule={onAddRule}
                                 onAddGroup={onAddGroup}
                                 onDelete={onDelete}
@@ -133,7 +129,6 @@ Predicate.propTypes = {
         PropTypes.instanceOf(NQObject),
     ]),
     parentGroup: PropTypes.instanceOf(NQGroup),
-    level: PropTypes.number,
     onAddRule: PropTypes.func.isRequired,
     onAddGroup: PropTypes.func.isRequired,
     onDelete: PropTypes.func.isRequired,
@@ -148,7 +143,6 @@ Predicate.defaultProps = {
     itemPredicate: null,
     parentPredicate: null,
     parentGroup: null,
-    level: 0,
 };
 
 export default Predicate;

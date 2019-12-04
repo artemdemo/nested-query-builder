@@ -3,18 +3,50 @@ import PropTypes from 'prop-types';
 import _get from 'lodash/get';
 import Icon from '../../Icon/Icon';
 import NQGroup from '../NQGroup';
+import NQObject from '../NQObject';
 
 import './RuleButtons.less';
 
 class RuleButtons extends React.PureComponent {
+    renderDeleteButton() {
+        const {
+            parent,
+            onDelete,
+        } = this.props;
+        const parentPredicatesAmount = (() => {
+            if (parent instanceof NQObject && parent.predicate) {
+                // `parent.predicate` will be instance of `NQGroup`,
+                // only if there are more then 2 predicates
+                if (parent.predicate instanceof NQGroup) {
+                    return _get(parent, 'predicate.predicates.length', 0);
+                }
+                // therefore if there is `predicate` and it's not `NQGroup`,
+                // then amount will be equal to 1.
+                return 1;
+            }
+            return _get(parent, 'predicates.length', 0);
+        })();
+
+        // User not allowed to remove last predicate in the root.
+        if (parentPredicatesAmount > 1) {
+            return (
+                <button
+                    className='rule-buttons__btn'
+                    onClick={onDelete}
+                    type='button'
+                >
+                    <Icon name='trash-o' />
+                </button>
+            );
+        }
+        return null;
+    }
+
     renderButtons() {
         const {
             disabled,
             onAddRule,
             onAddGroup,
-            onDelete,
-            parentGroup,
-            level,
         } = this.props;
         if (!disabled) {
             return (
@@ -33,15 +65,7 @@ class RuleButtons extends React.PureComponent {
                     >
                         <Icon name='object-group' />
                     </button>
-                    <button
-                        className='rule-buttons__btn'
-                        onClick={onDelete}
-                        // User not allowed to remove last predicate in the root.
-                        disabled={level === 0 && _get(parentGroup, 'predicates.length', 0) === 1}
-                        type='button'
-                    >
-                        <Icon name='trash-o' />
-                    </button>
+                    {this.renderDeleteButton()}
                 </React.Fragment>
             );
         }
@@ -65,8 +89,10 @@ RuleButtons.propTypes = {
     onAddRule: PropTypes.func,
     onAddGroup: PropTypes.func,
     onDelete: PropTypes.func,
-    level: PropTypes.number,
-    parentGroup: PropTypes.instanceOf(NQGroup),
+    parent: PropTypes.oneOfType([
+        PropTypes.instanceOf(NQGroup),
+        PropTypes.instanceOf(NQObject),
+    ]),
 };
 
 RuleButtons.defaultProps = {
@@ -74,8 +100,7 @@ RuleButtons.defaultProps = {
     onAddRule: undefined,
     onAddGroup: undefined,
     onDelete: undefined,
-    level: 0,
-    parentGroup: null,
+    parent: null,
 };
 
 export default RuleButtons;

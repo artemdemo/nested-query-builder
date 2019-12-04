@@ -184,7 +184,6 @@ class NestedQuery extends React.PureComponent {
             <div>
                 <Predicate
                     itemPredicate={this.state.query}
-                    level={-1}
                     onAddRule={this.onAddRule}
                     onAddGroup={this.onAddGroup}
                     onDelete={this.onDelete}

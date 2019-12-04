@@ -35,7 +35,7 @@ class Rule extends React.PureComponent {
     };
 
     render() {
-        const { level, parentGroup, data } = this.props;
+        const { parent, data } = this.props;
         return (
             <div className='predicate-rule'>
                 <div>
@@ -43,8 +43,7 @@ class Rule extends React.PureComponent {
                         onAddRule={this.onAddRule}
                         onAddGroup={this.onAddGroup}
                         onDelete={this.onDelete}
-                        level={level}
-                        parentGroup={parentGroup}
+                        parent={parent}
                     >
                         <RuleSelector
                             data={data}
@@ -70,7 +69,6 @@ Rule.propTypes = {
     // Parent group.
     // I need it in order to add siblings in the same group.
     parentGroup: PropTypes.instanceOf(NQGroup),
-    level: PropTypes.number,
     onChange: PropTypes.func,
     onAddRule: PropTypes.func.isRequired,
     onAddGroup: PropTypes.func.isRequired,
@@ -81,7 +79,6 @@ Rule.propTypes = {
 Rule.defaultProps = {
     parent: null,
     parentGroup: null,
-    level: 0,
     onChange: null,
 };
 
