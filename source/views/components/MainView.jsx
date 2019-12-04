@@ -14,6 +14,8 @@ class MainView extends React.PureComponent {
         queryIsValid: true,
     };
 
+    nestedQueryRef = React.createRef();
+
     componentDidMount() {
         events.on(eventNames.SET_QUERY, (rawQuery) => {
             this.setState({ rawQuery });
@@ -43,9 +45,16 @@ class MainView extends React.PureComponent {
                         }
                         return true;
                     }}
+                    ref={this.nestedQueryRef}
                 />
                 <br />
-                <Button>
+                <Button
+                    onClick={() => {
+                        this.setState({
+                            queryIsValid: this.nestedQueryRef.current.validate(),
+                        });
+                    }}
+                >
                     Validate query
                 </Button>
                 <hr />

@@ -13,6 +13,7 @@ import {
     addToParent,
     wrapQueryObject,
 } from './services/predicates';
+import validateGroups from './services/validateGroups';
 import { operatorTypes } from './constants';
 
 class NestedQuery extends React.PureComponent {
@@ -101,7 +102,11 @@ class NestedQuery extends React.PureComponent {
      * @public
      * @return {boolean}
      */
-    validate = () => {};
+    validate = () => {
+        const validationGroupsResults = validateGroups(this.state.query);
+        this.updateQuery(validationGroupsResults.query);
+        return validationGroupsResults.isValid;
+    };
 
     addRule = () => {
         // If there is only one rule, it shouldn't be wrapped in NQGroup (server requirements)
