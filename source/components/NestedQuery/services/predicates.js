@@ -6,6 +6,14 @@ import NQAtom from '../NQAtom';
 import NQObject from '../NQObject';
 import NQGroup from '../NQGroup';
 
+/**
+ * Receive query and replaces oldPredicate with newPredicate.
+ * The result is updated query object, that should replace the previous one.
+ * @param query {NQAtom|NQObject|NQGroup}
+ * @param oldPredicate {NQAtom|NQObject|NQGroup|NQRule}
+ * @param newPredicate {NQAtom|NQObject|NQGroup|NQRule}
+ * @return {NQAtom|NQGroup}
+ */
 export const updatePredicate = (query, oldPredicate, newPredicate) => {
     if (query === oldPredicate) {
         const Predicate = (() => {
@@ -121,6 +129,13 @@ export const removePredicate = (query, predicate) => {
     return query;
 };
 
+/**
+ * Add given child object to the parent.
+ * Will return new parent predicate, that should be placed instead of the former.
+ * @param parent {NQObject|NQGroup}
+ * @param child {*}
+ * @return {NQObject|NQGroup|null}
+ */
 export const addToParent = (parent, child) => {
     let newPredicate = null;
     if (parent instanceof NQObject) {
