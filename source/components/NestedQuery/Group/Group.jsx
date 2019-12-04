@@ -25,7 +25,7 @@ const Group = (props) => {
                     'group-content': data.predicates.length > 1,
                 })}
             >
-                {this.props.children}
+                {props.children}
             </div>
         </div>
     );

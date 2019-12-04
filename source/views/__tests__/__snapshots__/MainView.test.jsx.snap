@@ -10,8 +10,26 @@ Array [
 }
   </div>,
   <hr />,
+  <div
+    className="form-group form-check"
+  >
+    <input
+      checked={true}
+      className="form-check-input"
+      id="clearQuery"
+      onChange={[Function]}
+      type="checkbox"
+    />
+    <label
+      className="form-check-label"
+      htmlFor="clearQuery"
+    >
+      Clear query
+    </label>
+  </div>,
+  <hr />,
   <pre>
-    null
+    {}
   </pre>,
 ]
 `;

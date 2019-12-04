@@ -1,0 +1,105 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Group default render 1`] = `
+<div
+  className="group group_empty"
+>
+  <div
+    data-mock="GroupOperator"
+  >
+    {
+  "data": {
+    "operator": "AND",
+    "predicate_type": "PredicateGroup",
+    "predicates": []
+  }
+}
+  </div>
+  <div
+    className=""
+  />
+</div>
+`;
+
+exports[`Group should render with 1 predicate 1`] = `
+<div
+  className="group"
+>
+  <div
+    data-mock="GroupOperator"
+  >
+    {
+  "data": {
+    "operator": "AND",
+    "predicate_type": "PredicateGroup",
+    "predicates": [
+      {
+        "predicate_type": "PredicateAtom",
+        "valid": true
+      }
+    ]
+  }
+}
+  </div>
+  <div
+    className=""
+  >
+    some child
+  </div>
+</div>
+`;
+
+exports[`Group should render with 2 predicates 1`] = `
+<div
+  className="group group_more-then-one-child"
+>
+  <div
+    data-mock="GroupOperator"
+  >
+    {
+  "data": {
+    "operator": "AND",
+    "predicate_type": "PredicateGroup",
+    "predicates": [
+      {
+        "predicate_type": "PredicateAtom",
+        "valid": true
+      },
+      {
+        "predicate_type": "PredicateAtom",
+        "valid": true
+      }
+    ]
+  }
+}
+  </div>
+  <div
+    className="group-content"
+  >
+    some child
+  </div>
+</div>
+`;
+
+exports[`Group should render with children 1`] = `
+<div
+  className="group group_empty"
+>
+  <div
+    data-mock="GroupOperator"
+  >
+    {
+  "data": {
+    "operator": "AND",
+    "predicate_type": "PredicateGroup",
+    "predicates": []
+  }
+}
+  </div>
+  <div
+    className=""
+  >
+    some child
+  </div>
+</div>
+`;

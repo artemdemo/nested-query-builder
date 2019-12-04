@@ -1,0 +1,28 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`GroupOperator default render 1`] = `
+<button
+  className="group-operator group-operator_empty"
+  onClick={[Function]}
+>
+  AND
+</button>
+`;
+
+exports[`GroupOperator should render with 1 predicate 1`] = `
+<button
+  className="group-operator group-operator_empty"
+  onClick={[Function]}
+>
+  AND
+</button>
+`;
+
+exports[`GroupOperator should render with 2 predicates 1`] = `
+<button
+  className="group-operator"
+  onClick={[Function]}
+>
+  AND
+</button>
+`;
