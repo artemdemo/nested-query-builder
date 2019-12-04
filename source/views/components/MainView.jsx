@@ -35,7 +35,13 @@ class MainView extends React.PureComponent {
                         this.setState({ query });
                     }}
                     validateAtomValue={(value, prevAtomObject) => {
-                        return false;
+                        const max = _get(prevAtomObject, 'data.max', null);
+                        const min = _get(prevAtomObject, 'data.min', null);
+                        if (max !== null && min !== null) {
+                            const numValue = parseFloat(value);
+                            return numValue <= max && numValue >= min;
+                        }
+                        return true;
                     }}
                 />
                 <br />
