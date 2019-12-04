@@ -20,11 +20,7 @@ class NQAtom extends NQRule {
         this.baseRi = props.baseRi;
         this.value = props.value;
         this.operator = props.operator;
-        if (_isUndefined(props.valid)) {
-            this.valid = true;
-        } else {
-            this.valid = props.valid;
-        }
+        this.valid = _isUndefined(props.valid) ? true : props.valid;
     }
 }
 

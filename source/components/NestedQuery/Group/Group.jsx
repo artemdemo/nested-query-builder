@@ -14,6 +14,7 @@ const Group = (props) => {
                 group: true,
                 group_empty: data.predicates.length === 0,
                 'group_more-then-one-child': data.predicates.length > 1,
+                group_error: !data.valid,
             })}
         >
             <GroupOperator

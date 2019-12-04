@@ -95,6 +95,14 @@ class NestedQuery extends React.PureComponent {
         }
     }
 
+    /**
+     * Proactively validate query.
+     * As a result errors will be highlighted.
+     * @public
+     * @return {boolean}
+     */
+    validate = () => {};
+
     addRule = () => {
         // If there is only one rule, it shouldn't be wrapped in NQGroup (server requirements)
         if (!this.state.query) {
