@@ -171,6 +171,11 @@ export const addToParent = (parent, child) => {
                 ...parent.predicates,
                 child,
             ],
+            // If user validated query and some group had only 1 rule, then `valid` will be `false`.
+            // Here I can safely change it to `true`, since we're adding child to existing group,
+            // and each group is created with 1 child by default.
+            // Even if user delete the only child, it will be deleted with parent group.
+            valid: true,
         }, parent.data);
     }
     return newPredicate;
