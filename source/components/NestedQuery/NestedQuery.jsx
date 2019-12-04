@@ -6,7 +6,7 @@ import Button from '../Button/Button';
 import NQRule from './NQRule';
 import NQGroup from './NQGroup';
 import NQAtom from './NQAtom';
-import Predicate from './Predicate';
+import Predicate from './Predicate/Predicate';
 import {
     updatePredicate,
     removePredicate,

@@ -6,32 +6,30 @@ import NQGroup from '../NQGroup';
 
 import './Group.less';
 
-class Group extends React.PureComponent {
-    render() {
-        const { data, onOperatorChange } = this.props;
-        return (
+const Group = (props) => {
+    const { data, onOperatorChange } = props;
+    return (
+        <div
+            className={classnames({
+                group: true,
+                group_empty: data.predicates.length === 0,
+                'group_more-then-one-child': data.predicates.length > 1,
+            })}
+        >
+            <GroupOperator
+                onClick={onOperatorChange}
+                data={data}
+            />
             <div
                 className={classnames({
-                    group: true,
-                    group_empty: data.predicates.length === 0,
-                    'group_more-then-one-child': data.predicates.length > 1,
+                    'group-content': data.predicates.length > 1,
                 })}
             >
-                <GroupOperator
-                    onClick={onOperatorChange}
-                    data={data}
-                />
-                <div
-                    className={classnames({
-                        'group-content': data.predicates.length > 1,
-                    })}
-                >
-                    {this.props.children}
-                </div>
+                {this.props.children}
             </div>
-        );
-    }
-}
+        </div>
+    );
+};
 
 Group.propTypes = {
     data: PropTypes.instanceOf(NQGroup).isRequired,
