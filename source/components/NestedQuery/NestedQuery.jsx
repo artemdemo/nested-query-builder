@@ -37,22 +37,53 @@ class NestedQuery extends React.PureComponent {
 
     /**
      * Add child to the given directParent
-     * @param directParent {NQGroup|NQGroup|null} - direct parent, that should receive child
+     * @param directParent {NQGroup|NQObject|null} - direct parent, that should receive child
      */
     onAddRule = (directParent) => {
+        this.addEntry(
+            directParent,
+            new NQRule({}),
+        );
+    };
+
+    /**
+     * Add group to the given directParent
+     * @param directParent {NQGroup|NQObject|null} - direct parent, that should receive child
+     */
+    onAddGroup = (directParent) => {
+        this.addEntry(
+            directParent,
+            new NQGroup({
+                predicates: [
+                    new NQRule({}),
+                ],
+            }),
+        );
+    };
+
+    onDelete = (predicate) => {
+        this.updateQuery(removePredicate(this.state.query, predicate));
+    };
+
+    /**
+     * Add child entry to the given directParent
+     * @param directParent {NQGroup|NQObject|null} - direct parent, that should receive child
+     * @param entry {NQGroup|NQRule}
+     */
+    addEntry(directParent, entry) {
         if (!directParent) {
             // The only case when there is no parent is when there is only one rule.
             // I just need to convert it to NQGroup.
             this.updateQuery(new NQGroup({
                 predicates: [
                     this.state.query,
-                    new NQRule({}),
+                    entry,
                 ],
             }));
         } else {
             const newPredicate = addToParent(
                 directParent,
-                new NQRule({}),
+                entry,
             );
             if (newPredicate) {
                 this.updateQuery(updatePredicate(
@@ -62,48 +93,7 @@ class NestedQuery extends React.PureComponent {
                 ));
             }
         }
-    };
-
-    /**
-     * Add group to the given directParent
-     * @param directParent {NQGroup|NQGroup|null} - direct parent, that should receive child
-     */
-    onAddGroup = (directParent) => {
-        if (!directParent) {
-            // The only case when there is no parent is when there is only one rule.
-            // I just need to convert it to NQGroup.
-            this.updateQuery(new NQGroup({
-                predicates: [
-                    this.state.query,
-                    new NQGroup({
-                        predicates: [
-                            new NQRule({}),
-                        ],
-                    }),
-                ],
-            }));
-        } else {
-            const newPredicate = addToParent(
-                parent,
-                new NQGroup({
-                    predicates: [
-                        new NQRule({}),
-                    ],
-                }),
-            );
-            if (newPredicate) {
-                this.updateQuery(updatePredicate(
-                    this.state.query,
-                    parent,
-                    newPredicate,
-                ));
-            }
-        }
-    };
-
-    onDelete = (predicate) => {
-        this.updateQuery(removePredicate(this.state.query, predicate));
-    };
+    }
 
     addRule = () => {
         // If there is only one rule, it shouldn't be wrapped in NQGroup (server requirements)
