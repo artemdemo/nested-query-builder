@@ -16,15 +16,11 @@ import {
 import { operatorTypes } from './constants';
 
 class NestedQuery extends React.PureComponent {
-    constructor(props) {
-        super(props);
-
-        this.state = {
-            // eslint-disable-next-line react/no-unused-state
-            rawQuery: null,
-            query: null,
-        };
-    }
+    state = {
+        // eslint-disable-next-line react/no-unused-state
+        rawQuery: null,
+        query: null,
+    };
 
     static getDerivedStateFromProps(props, state) {
         if (props.query !== state.rawQuery) {
