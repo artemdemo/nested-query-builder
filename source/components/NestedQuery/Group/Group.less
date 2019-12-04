@@ -3,6 +3,7 @@
     border-left: 1px solid #d3d3d3;
     position: relative;
     margin-bottom: 10px;
+    display: inline-block;
 
     &::after {
         content: '';
@@ -16,8 +17,13 @@
 }
 
 .group_error {
-    background: rgba(255, 0, 0, 0.5);
+    background: rgba(244, 67, 54, 0.3);
     border-radius: 0 5px 5px 0;
+    border-color: rgb(244, 67, 54);
+
+    &::after {
+        border-color: rgb(244, 67, 54);
+    }
 }
 
 .group + .group {
