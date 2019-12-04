@@ -183,6 +183,19 @@ class NestedQuery extends React.PureComponent {
         });
     };
 
+    renderAddButton() {
+        if (!this.state.query) {
+            return (
+                <Button
+                    onClick={this.addRule}
+                >
+                    Add Rule
+                </Button>
+            );
+        }
+        return null;
+    }
+
     render() {
         const { onRequestRuleData } = this.props;
         return (
@@ -198,11 +211,7 @@ class NestedQuery extends React.PureComponent {
                     onAtomChange={this.handleChangeAtom}
                     onAtomValidation={this.handleAtomValidation}
                 />
-                <Button
-                    onClick={this.addRule}
-                >
-                    Add Rule
-                </Button>
+                {this.renderAddButton()}
             </div>
         );
     }

@@ -24,7 +24,7 @@ class RuleButtons extends React.PureComponent {
                 // then amount will be equal to 1.
                 return 1;
             }
-            return 0;
+            return _get(parent, 'predicates.length', 0);
         })();
 
         // User not allowed to remove last predicate in the root.
