@@ -9,6 +9,14 @@ Array [
   "query": null
 }
   </div>,
+  <br />,
+  <button
+    className="btn btn-light"
+    onClick={[Function]}
+    type="submit"
+  >
+    Validate query
+  </button>,
   <hr />,
   <div
     className="form-group form-check"
@@ -28,6 +36,10 @@ Array [
     </label>
   </div>,
   <hr />,
+  <pre>
+    queryIsValid: 
+    true
+  </pre>,
   <pre>
     {}
   </pre>,
