@@ -44,6 +44,7 @@ class Rule extends React.PureComponent {
                         onAddGroup={this.onAddGroup}
                         onDelete={this.onDelete}
                         parent={parent}
+                        data={data}
                     >
                         <RuleSelector
                             data={data}
