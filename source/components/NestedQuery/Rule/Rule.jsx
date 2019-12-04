@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import classnames from 'classnames';
 import RuleButtons from '../RuleButtons/RuleButtons';
 import NQGroup from '../NQGroup';
 import NQObject from '../NQObject';
@@ -38,25 +37,22 @@ class Rule extends React.PureComponent {
     render() {
         const { level, parentGroup, data } = this.props;
         return (
-            <div
-                className={classnames({
-                    'predicate-rule': true,
-                    'border border-danger rounded-lg': false,
-                })}
-            >
-                <RuleButtons
-                    onAddRule={this.onAddRule}
-                    onAddGroup={this.onAddGroup}
-                    onDelete={this.onDelete}
-                    level={level}
-                    parentGroup={parentGroup}
-                >
-                    <RuleSelector
-                        data={data}
-                        onChange={this.handleChange}
-                        onRequestData={this.requestData}
-                    />
-                </RuleButtons>
+            <div className='predicate-rule'>
+                <div>
+                    <RuleButtons
+                        onAddRule={this.onAddRule}
+                        onAddGroup={this.onAddGroup}
+                        onDelete={this.onDelete}
+                        level={level}
+                        parentGroup={parentGroup}
+                    >
+                        <RuleSelector
+                            data={data}
+                            onChange={this.handleChange}
+                            onRequestData={this.requestData}
+                        />
+                    </RuleButtons>
+                </div>
                 {this.props.children}
             </div>
         );
