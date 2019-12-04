@@ -1,0 +1,175 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`RuleButtons default render 1`] = `
+<div
+  className="rule-buttons-container"
+>
+  <div
+    className="rule-buttons"
+  >
+    <button
+      className="rule-buttons__btn"
+      type="button"
+    >
+      <span
+        className="fa fa-plus-square-o"
+        style={null}
+      />
+    </button>
+    <button
+      className="rule-buttons__btn"
+      type="button"
+    >
+      <span
+        className="fa fa-object-group"
+        style={null}
+      />
+    </button>
+  </div>
+</div>
+`;
+
+exports[`RuleButtons should render delete button NQObject 1`] = `
+<div
+  className="rule-buttons-container"
+>
+  <div
+    className="rule-buttons"
+  >
+    <button
+      className="rule-buttons__btn"
+      type="button"
+    >
+      <span
+        className="fa fa-plus-square-o"
+        style={null}
+      />
+    </button>
+    <button
+      className="rule-buttons__btn"
+      type="button"
+    >
+      <span
+        className="fa fa-object-group"
+        style={null}
+      />
+    </button>
+    <button
+      className="rule-buttons__btn"
+      type="button"
+    >
+      <span
+        className="fa fa-trash-o"
+        style={null}
+      />
+    </button>
+  </div>
+</div>
+`;
+
+exports[`RuleButtons should render delete button with NQGroup 1`] = `
+<div
+  className="rule-buttons-container"
+>
+  <div
+    className="rule-buttons"
+  >
+    <button
+      className="rule-buttons__btn"
+      type="button"
+    >
+      <span
+        className="fa fa-plus-square-o"
+        style={null}
+      />
+    </button>
+    <button
+      className="rule-buttons__btn"
+      type="button"
+    >
+      <span
+        className="fa fa-object-group"
+        style={null}
+      />
+    </button>
+    <button
+      className="rule-buttons__btn"
+      type="button"
+    >
+      <span
+        className="fa fa-trash-o"
+        style={null}
+      />
+    </button>
+  </div>
+</div>
+`;
+
+exports[`RuleButtons should render delete button without NQGroup 1`] = `
+<div
+  className="rule-buttons-container"
+>
+  <div
+    className="rule-buttons"
+  >
+    <button
+      className="rule-buttons__btn"
+      type="button"
+    >
+      <span
+        className="fa fa-plus-square-o"
+        style={null}
+      />
+    </button>
+    <button
+      className="rule-buttons__btn"
+      type="button"
+    >
+      <span
+        className="fa fa-object-group"
+        style={null}
+      />
+    </button>
+  </div>
+</div>
+`;
+
+exports[`RuleButtons should render disabled 1`] = `
+<div
+  className="rule-buttons-container"
+>
+  <div
+    className="rule-buttons"
+  />
+</div>
+`;
+
+exports[`RuleButtons should render with children 1`] = `
+<div
+  className="rule-buttons-container"
+>
+  some children
+  <div
+    className="rule-buttons"
+  >
+    <button
+      className="rule-buttons__btn"
+      type="button"
+    >
+      <span
+        className="fa fa-plus-square-o"
+        style={null}
+      />
+    </button>
+    <button
+      className="rule-buttons__btn"
+      type="button"
+    >
+      <span
+        className="fa fa-object-group"
+        style={null}
+      />
+    </button>
+  </div>
+</div>
+`;

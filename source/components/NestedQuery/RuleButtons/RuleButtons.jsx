@@ -14,7 +14,7 @@ class RuleButtons extends React.PureComponent {
             onDelete,
         } = this.props;
         const parentPredicatesAmount = (() => {
-            if (parent instanceof NQObject && parent.predicate) {
+            if (parent instanceof NQObject) {
                 // `parent.predicate` will be instance of `NQGroup`,
                 // only if there are more then 2 predicates
                 if (parent.predicate instanceof NQGroup) {
@@ -24,7 +24,7 @@ class RuleButtons extends React.PureComponent {
                 // then amount will be equal to 1.
                 return 1;
             }
-            return _get(parent, 'predicates.length', 0);
+            return 0;
         })();
 
         // User not allowed to remove last predicate in the root.
