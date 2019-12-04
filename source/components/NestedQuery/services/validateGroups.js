@@ -23,11 +23,11 @@ export const validateGroupsRunner = (query) => {
         });
     }
 
-    if (query instanceof NQObject) {
-        if (query.predicate instanceof NQGroup ||
-            query.predicate instanceof NQObject) {
-            return validateGroupsRunner(query.predicate);
-        }
+    if (query instanceof NQObject && query.predicate instanceof NQGroup) {
+        return new NQObject({
+            ...query,
+            predicate: validateGroupsRunner(query.predicate),
+        });
     }
 
     return query;
