@@ -11,7 +11,8 @@ exports[`Group default render 1`] = `
   "data": {
     "operator": "AND",
     "predicate_type": "PredicateGroup",
-    "predicates": []
+    "predicates": [],
+    "valid": true
   }
 }
   </div>
@@ -37,7 +38,8 @@ exports[`Group should render with 1 predicate 1`] = `
         "predicate_type": "PredicateAtom",
         "valid": true
       }
-    ]
+    ],
+    "valid": true
   }
 }
   </div>
@@ -69,7 +71,8 @@ exports[`Group should render with 2 predicates 1`] = `
         "predicate_type": "PredicateAtom",
         "valid": true
       }
-    ]
+    ],
+    "valid": true
   }
 }
   </div>
@@ -92,7 +95,8 @@ exports[`Group should render with children 1`] = `
   "data": {
     "operator": "AND",
     "predicate_type": "PredicateGroup",
-    "predicates": []
+    "predicates": [],
+    "valid": true
   }
 }
   </div>

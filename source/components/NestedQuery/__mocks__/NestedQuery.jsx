@@ -1,9 +1,13 @@
 import React from 'react';
 
-const NestedQuery = props => (
-    <div data-mock='NestedQuery'>
-        {JSON.stringify(props, null, 2)}
-    </div>
-);
+class NestedQuery extends React.PureComponent {
+    render() {
+        return (
+            <div data-mock='NestedQuery'>
+                {JSON.stringify(this.props, null, 2)}
+            </div>
+        );
+    }
+}
 
 export default NestedQuery;
