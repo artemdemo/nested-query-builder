@@ -7,11 +7,9 @@ import NQRule from './NQRule';
 import NQGroup from './NQGroup';
 import NQAtom from './NQAtom';
 import Predicate from './Predicate/Predicate';
-import {
-    updatePredicate,
-    removePredicate,
-    wrapQueryObject,
-} from './services/predicates';
+import removePredicate from './services/removePredicate';
+import wrapQueryObject from './services/wrapQueryObject';
+import updatePredicate from './services/updatePredicate';
 import validateGroups from './services/validateGroups';
 import addToParent from './services/addToParent';
 import { operatorTypes } from './constants';

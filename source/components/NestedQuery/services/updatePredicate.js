@@ -1,9 +1,7 @@
-import _without from 'lodash/without';
-import { predicateTypes } from '../constants';
-import NQRule, { $ID } from '../NQRule';
 import NQAtom from '../NQAtom';
 import NQObject from '../NQObject';
 import NQGroup from '../NQGroup';
+import NQRule, { $ID } from '../NQRule';
 
 /**
  * Receive query and replaces oldPredicate with newPredicate.
@@ -13,7 +11,7 @@ import NQGroup from '../NQGroup';
  * @param newPredicate {NQAtom|NQObject|NQGroup|NQRule}
  * @return {NQAtom|NQGroup}
  */
-export const updatePredicate = (query, oldPredicate, newPredicate) => {
+const updatePredicate = (query, oldPredicate, newPredicate) => {
     if (query === oldPredicate) {
         const Predicate = (() => {
             switch (true) {
@@ -78,79 +76,4 @@ export const updatePredicate = (query, oldPredicate, newPredicate) => {
     return query;
 };
 
-/**
- * Check whether given variable is empty NQGroup.
- * (List of predicates is empty)
- * @param predicate {*}
- * @returns {boolean}
- */
-const isEmptyGroup = (predicate) => {
-    return predicate instanceof NQGroup && predicate.predicates.length === 0;
-};
-
-/**
- * Remove predicate from the given query
- * @param query {NQObject|NQGroup|NQRule} - original query object
- * @param predicate {NQObject|NQRule} - predicate that need to be deleted
- * @returns {NQRule|NQGroup}
- */
-export const removePredicate = (query, predicate) => {
-    if (query instanceof NQGroup) {
-        if (query.predicates.includes(predicate)) {
-            const predicates = _without(query.predicates, predicate);
-            if (predicates.length === 1) {
-                return predicates[0];
-            }
-            return new NQGroup({
-                ...query,
-                predicates,
-            }, query.data);
-        }
-        return new NQGroup({
-            ...query,
-            predicates: query.predicates
-                .map(item => removePredicate(item, predicate))
-                .filter(item => !isEmptyGroup(item)),
-        }, query.data);
-    }
-
-    if (query instanceof NQObject) {
-        if (query.predicate instanceof NQGroup) {
-            return new NQObject({
-                ...query,
-                predicate: removePredicate(query.predicate, predicate),
-            }, query.data);
-        } else if (query.predicate === predicate) {
-            query.predicate = new NQRule({});
-        }
-    }
-
-    return query;
-};
-
-/**
- * Receive query as a simple object and wrap it into NQ objects.
- * @param query {object}
- * @param query.predicate_type {string}
- * @param query.predicate {?object}
- * @param query.predicates {?array}
- */
-export const wrapQueryObject = (query) => {
-    if (query.predicate_type === predicateTypes.ATOM) {
-        return new NQAtom(query);
-    }
-    if (query.predicate_type === predicateTypes.OBJECT) {
-        return new NQObject({
-            ...query,
-            predicate: wrapQueryObject(query.predicate),
-        });
-    }
-    if (query.predicate_type === predicateTypes.GROUP) {
-        return new NQGroup({
-            ...query,
-            predicates: query.predicates.map(item => wrapQueryObject(item)),
-        });
-    }
-    console.error(query);
-    throw new Error('Unknown query type. See the object above.');
-};
+export default updatePredicate;
