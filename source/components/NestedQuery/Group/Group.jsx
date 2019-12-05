@@ -17,16 +17,23 @@ const Group = (props) => {
                 group_error: !data.valid,
             })}
         >
-            <GroupOperator
-                onClick={onOperatorChange}
-                data={data}
-            />
             <div
                 className={classnames({
-                    'group-content': data.predicates.length > 1,
+                    group__content: true,
+                    group__content_error: !data.valid,
                 })}
             >
-                {props.children}
+                <GroupOperator
+                    onClick={onOperatorChange}
+                    data={data}
+                />
+                <div
+                    className={classnames({
+                        'group-content': data.predicates.length > 1,
+                    })}
+                >
+                    {props.children}
+                </div>
             </div>
         </div>
     );
