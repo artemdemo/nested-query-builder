@@ -1,0 +1,29 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Atom default render 1`] = `
+<div
+  className="predicate-atom"
+>
+  <div
+    data-mock="AtomOperator"
+  >
+    {
+  "data": {
+    "predicate_type": "PredicateAtom",
+    "valid": true
+  }
+}
+  </div>
+  <div
+    data-mock="AtomInput"
+  >
+    {
+  "data": {
+    "predicate_type": "PredicateAtom",
+    "valid": true
+  },
+  "valid": true
+}
+  </div>
+</div>
+`;

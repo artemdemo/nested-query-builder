@@ -1,0 +1,10 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`AtomInput default render 1`] = `
+<input
+  className="form-control input"
+  disabled={false}
+  onChange={[Function]}
+  value=""
+/>
+`;
