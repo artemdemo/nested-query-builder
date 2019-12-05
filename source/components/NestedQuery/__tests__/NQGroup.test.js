@@ -1,5 +1,5 @@
 import NQGroup from '../NQGroup';
-import NQRule from '../NQRule';
+import NQBaseRule from '../NQBaseRule';
 import { predicateTypes, operatorTypes } from '../constants';
 
 jest.mock('uuid/v4');
@@ -17,7 +17,8 @@ describe('NQGroup', () => {
             operator: operatorTypes.OR,
         };
         const group = new NQGroup(props);
-        expect(group).toBeInstanceOf(NQRule);
+        expect(group).toBeInstanceOf(NQBaseRule);
+        expect(group).toBeInstanceOf(NQGroup);
         expect(group.data).toBe(undefined);
         expect(group.predicate_type).toBe(predicateTypes.GROUP);
         expect(group.operator).toBe(props.operator);

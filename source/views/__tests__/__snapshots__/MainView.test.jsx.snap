@@ -11,11 +11,30 @@ Array [
   </div>,
   <br />,
   <button
-    className="btn btn-light"
+    className="button btn btn-light"
+    disabled={false}
     onClick={[Function]}
     type="submit"
   >
     Validate query
+  </button>,
+  " ",
+  <button
+    className="button btn btn-light"
+    disabled={true}
+    onClick={[Function]}
+    type="submit"
+  >
+    Save current query
+  </button>,
+  " ",
+  <button
+    className="button btn btn-light"
+    disabled={true}
+    onClick={[Function]}
+    type="submit"
+  >
+    Set saved query
   </button>,
   <hr />,
   <div

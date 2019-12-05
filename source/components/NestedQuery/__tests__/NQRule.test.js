@@ -1,4 +1,5 @@
 import NQRule from '../NQRule';
+import NQBaseRule from '../NQBaseRule';
 
 jest.mock('uuid/v4');
 
@@ -11,7 +12,9 @@ describe('NQRule', () => {
     });
 
     it('should define without data', () => {
-        const rule = new NQRule(null);
+        const rule = new NQRule({});
+        expect(rule).toBeInstanceOf(NQRule);
+        expect(rule).toBeInstanceOf(NQBaseRule);
         expect(rule.data).toBe(undefined);
         expect(rule._$id).toBe(uuid);
     });
