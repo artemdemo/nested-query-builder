@@ -1,7 +1,8 @@
-import _isString from 'lodash/isString';
+import _get from 'lodash/get';
 import NQGroup from '../NQGroup';
 import NQObject from '../NQObject';
 import NQRule from '../NQRule';
+import NQAtom from '../NQAtom';
 
 /**
  * Validate groups in the given query.
@@ -16,13 +17,13 @@ export const validationRunner = (query) => {
             return new NQGroup({
                 ...query,
                 valid: false,
-            });
+            }, query.data);
         }
         return new NQGroup({
             ...query,
             predicates: query.predicates.map(validationRunner),
             valid: true,
-        });
+        }, query.data);
     }
 
     // If there is a NQRule it invalidates the whole query.
@@ -37,11 +38,21 @@ export const validationRunner = (query) => {
         });
     }
 
+    // This is general check, only validates whether NQAtom is empty.
+    // The exact value validation should be done by `validateAtomValue` of `NestedQuery`.
+    if (query instanceof NQAtom && _get(query, 'value', '') === '') {
+        validationRunner.isValid = false;
+        return new NQAtom({
+            ...query,
+            valid: false,
+        }, query.data);
+    }
+
     if (query instanceof NQObject && query.predicate instanceof NQGroup) {
         return new NQObject({
             ...query,
             predicate: validationRunner(query.predicate),
-        });
+        }, query.data);
     }
 
     return query;
