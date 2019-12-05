@@ -27,6 +27,10 @@ class Rule extends React.PureComponent {
         onDelete(data);
     };
 
+    /**
+     * Handle atom change
+     * @param item {NQAtom|NQGroup|NQObject}
+     */
     handleChange = (item) => {
         const { onChange } = this.props;
         onChange(item);

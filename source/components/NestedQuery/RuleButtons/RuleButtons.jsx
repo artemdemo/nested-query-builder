@@ -13,7 +13,7 @@ class RuleButtons extends React.PureComponent {
             onDelete,
         } = this.props;
 
-        // User not allowed to remove last predicate in the root.
+        // User is not allowed to remove last predicate in the root.
         if (parent) {
             return (
                 <button

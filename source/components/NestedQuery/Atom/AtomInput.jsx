@@ -3,11 +3,7 @@ import PropTypes from 'prop-types';
 import Input from '../../Input/Input';
 import NQAtom from '../NQAtom';
 
-/**
- * AtomInput component handling different types of input:
- * - Input
- * - Select
- */
+
 class AtomInput extends React.PureComponent {
     handleChange = (e) => {
         const { onChange } = this.props;

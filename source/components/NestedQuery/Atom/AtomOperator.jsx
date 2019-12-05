@@ -10,10 +10,22 @@ import './AtomOperator.less';
  * Object wrapper for Operator data object
  */
 class Operator {
+    /**
+     * Create `Operator` from an object.
+     * @param data {object}
+     * @param data.name {string}
+     * @param data.value {string}
+     * @return {Operator}
+     */
     static fromObject(data) {
         return new Operator(data.name, data.value);
     }
 
+    /**
+     * Constructor
+     * @param name {string}
+     * @param value {string}
+     */
     constructor(name, value) {
         this.name = name;
         this.value = value;

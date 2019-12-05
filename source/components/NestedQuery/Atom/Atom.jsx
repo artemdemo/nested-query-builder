@@ -17,12 +17,20 @@ class Atom extends React.PureComponent {
         isValid: true,
     };
 
+    /**
+     * Handle operator change
+     * @param operator {Operator}
+     */
     onChangeOperator = (operator) => {
         this.setState({
             operator,
         }, this.updateParent);
     };
 
+    /**
+     * Handle value change
+     * @param value {string}
+     */
     onChangeValue = (value) => {
         const { validateValue, data } = this.props;
         this.setState({
