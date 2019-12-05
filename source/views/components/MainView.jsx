@@ -80,7 +80,7 @@ class MainView extends React.PureComponent {
                     }}
                     disabled={!this.state.canUseSavedQuery}
                 >
-                    Set saved query
+                    Load saved query
                 </Button>
             </React.Fragment>
         );

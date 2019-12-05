@@ -1,5 +1,5 @@
 import NQObject from '../NQObject';
-import NQRule from '../NQRule';
+import NQBaseRule from '../NQBaseRule';
 import { predicateTypes } from '../constants';
 
 jest.mock('uuid/v4');
@@ -19,7 +19,8 @@ describe('NQObject', () => {
             predicate: {},
         };
         const object = new NQObject(props);
-        expect(object).toBeInstanceOf(NQRule);
+        expect(object).toBeInstanceOf(NQObject);
+        expect(object).toBeInstanceOf(NQBaseRule);
         expect(object.data).toBe(undefined);
         expect(object.predicate_type).toBe(predicateTypes.OBJECT);
         expect(object.name).toBe(props.name);

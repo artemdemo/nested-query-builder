@@ -1,5 +1,5 @@
 import NQAtom from '../NQAtom';
-import NQRule from '../NQRule';
+import NQBaseRule from '../NQBaseRule';
 import { predicateTypes } from '../constants';
 
 jest.mock('uuid/v4');
@@ -21,7 +21,8 @@ describe('NQAtom', () => {
             valid: true,
         };
         const atom = new NQAtom(props);
-        expect(atom).toBeInstanceOf(NQRule);
+        expect(atom).toBeInstanceOf(NQAtom);
+        expect(atom).toBeInstanceOf(NQBaseRule);
         expect(atom.data).toBe(undefined);
         expect(atom.predicate_type).toBe(predicateTypes.ATOM);
         expect(atom.name).toBe(props.name);
