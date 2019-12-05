@@ -17,6 +17,10 @@ const SELECT_PLACEHOLDER = {
 };
 
 class RuleSelector extends React.PureComponent {
+    // Reference to the data object.
+    // See `componentWillUnmount` for more explanation.
+    static refDataMap = new WeakMap();
+
     state = {
         loading: false,
         loadingError: false,
@@ -29,7 +33,13 @@ class RuleSelector extends React.PureComponent {
         const { data } = this.props;
         const isNQObject = data instanceof NQObject;
         const isNQAtom = data instanceof NQAtom;
-        if (isNQObject || isNQAtom) {
+        if (RuleSelector.refDataMap.has(data)) {
+            this.setState({
+                selectList: RuleSelector.refDataMap.get(data),
+                selectedValue: data.data,
+            });
+            RuleSelector.refDataMap.delete(data);
+        } else if (isNQObject || isNQAtom) {
             if (data.name) {
                 this.setState({
                     viewName: data.name,
@@ -37,6 +47,19 @@ class RuleSelector extends React.PureComponent {
             }
         } else {
             this.requestData();
+        }
+    }
+
+    componentWillUnmount() {
+        const { data } = this.props;
+        // I'll save reference only if data is meaningful - user selected something.
+        if (data.data) {
+            // Here I'm saving reference to the original data object with list of options.
+            // I need it to solve issue related to NQObject.predicate :
+            // When there is only one child, it shouldn't be wrapped in NQGroup,
+            // but if we're adding an addition child, then we need to wrap it in NQGroup.
+            // It causes remounting of the Rules and I need to save data in the process.
+            RuleSelector.refDataMap.set(data, this.state.selectList);
         }
     }
 
