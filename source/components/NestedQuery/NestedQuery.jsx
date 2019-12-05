@@ -10,7 +10,7 @@ import Predicate from './Predicate/Predicate';
 import removePredicate from './services/removePredicate';
 import wrapQueryObject from './services/wrapQueryObject';
 import updatePredicate from './services/updatePredicate';
-import validateGroups from './services/validateGroups';
+import validateQuery from './services/validateQuery';
 import addToParent from './services/addToParent';
 import { operatorTypes } from './constants';
 
@@ -101,7 +101,7 @@ class NestedQuery extends React.PureComponent {
      * @return {boolean}
      */
     validate = () => {
-        const validationGroupsResults = validateGroups(this.state.query);
+        const validationGroupsResults = validateQuery(this.state.query);
         this.updateQuery(validationGroupsResults.query);
         return validationGroupsResults.isValid;
     };
