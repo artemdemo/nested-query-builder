@@ -1,7 +1,7 @@
 /* eslint-disable react/sort-comp */
 import React from 'react';
 import _get from 'lodash/get';
-import events, { eventNames } from '../../services/events';
+import emitter, { eventNames, emitQuery } from '../../services/events';
 import NestedQuery from '../../components/NestedQuery/NestedQuery';
 import Button from '../../components/Button/Button';
 import clearQuery from '../../components/NestedQuery/services/clearQuery';
@@ -9,20 +9,39 @@ import { loadPredicates } from '../../model/predicates/predicatesReq';
 
 const STORED_QUERY = 'STORED_QUERY';
 
+const loadSaveQuery = () => new Promise((resolve, reject) => {
+    const queryStr = localStorage.getItem(STORED_QUERY);
+    if (queryStr) {
+        try {
+            resolve(JSON.parse(queryStr));
+        } catch (e) {
+            console.error(e);
+            reject(e);
+        }
+    }
+});
+
 class MainView extends React.PureComponent {
     state = {
         query: null,
         rawQuery: null,
         shouldClearQuery: true,
         queryIsValid: true,
+        canUseSavedQuery: false,
     };
 
     nestedQueryRef = React.createRef();
 
     componentDidMount() {
-        events.on(eventNames.SET_QUERY, (rawQuery) => {
+        emitter.on(eventNames.SET_QUERY, (rawQuery) => {
             this.setState({ rawQuery });
         });
+        loadSaveQuery()
+            .then(() => {
+                this.setState({
+                    canUseSavedQuery: true,
+                });
+            });
     }
 
     renderButtons() {
@@ -42,11 +61,26 @@ class MainView extends React.PureComponent {
                     onClick={() => {
                         if (this.nestedQueryRef.current.validate()) {
                             localStorage.setItem(STORED_QUERY, JSON.stringify(clearQuery(this.state.query)));
+                            this.setState({
+                                canUseSavedQuery: true,
+                            });
                         }
                     }}
                     disabled={!this.state.query}
                 >
                     Save current query
+                </Button>
+                {' '}
+                <Button
+                    onClick={() => {
+                        loadSaveQuery()
+                            .then((query) => {
+                                emitQuery(query);
+                            });
+                    }}
+                    disabled={!this.state.canUseSavedQuery}
+                >
+                    Set saved query
                 </Button>
             </React.Fragment>
         );

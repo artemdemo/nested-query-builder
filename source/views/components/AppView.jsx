@@ -1,5 +1,5 @@
 import React from 'react';
-import events, { eventNames } from '../../services/events';
+import { emitQuery } from '../../services/events';
 import Container from '../../components/Container/Container';
 import Button from '../../components/Button/Button';
 
@@ -47,15 +47,7 @@ const AppView = (props) => {
         <Container>
             <Button
                 onClick={() => {
-                    events.emit(
-                        eventNames.SET_QUERY,
-                        // In order to prevent circular update `NestedQuery` will not replace query,
-                        // if it is the same object as provided before.
-                        // In order to replace query every time - it should be different object.
-                        {
-                            ...customQuery,
-                        },
-                    );
+                    emitQuery(customQuery);
                 }}
             >
                 Set default query
