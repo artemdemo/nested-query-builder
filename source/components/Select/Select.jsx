@@ -8,7 +8,7 @@ import './Select.less';
 const PLACEHOLDER_VALUE = 'placeholder-12#$';
 
 const Select = (props) => {
-    const { className, id, placeholder, disabled, list, onChange, value, large, small } = props;
+    const { className, id, placeholder, disabled, list, onChange, value, error, large, small } = props;
     const onChangeValue = (e) => {
         onChange(list.find(item => item.value === e.target.value));
     };
@@ -31,6 +31,7 @@ const Select = (props) => {
         <select
             className={classnames(className, {
                 select: true,
+                'is-invalid': error,
                 'form-control': true,
                 'form-control-lg': large,
                 'form-control-sm': small,
@@ -71,6 +72,7 @@ Select.propTypes = {
     onChange: PropTypes.func,
     large: PropTypes.bool,
     small: PropTypes.bool,
+    error: PropTypes.bool,
 };
 
 Select.defaultProps = {
@@ -83,6 +85,7 @@ Select.defaultProps = {
     onChange: undefined,
     large: false,
     small: false,
+    error: false,
 };
 
 export default Select;

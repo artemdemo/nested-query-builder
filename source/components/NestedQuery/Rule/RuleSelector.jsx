@@ -173,12 +173,14 @@ class RuleSelector extends React.PureComponent {
             );
         }
         const disabled = this.state.loading || this.state.loadingError;
+        const { data } = this.props;
         return (
             <Select
                 onChange={this.handleChange}
                 value={this.state.selectedValue}
                 disabled={disabled}
                 list={this.state.selectList}
+                error={!data.valid && this.state.selectedValue === SELECT_PLACEHOLDER}
             />
         );
     }

@@ -64,6 +64,7 @@ class MainView extends React.PureComponent {
                         return loadPredicates(baseRi);
                     }}
                     onChange={(query) => {
+                        console.log(query);
                         this.setState({ query });
                     }}
                     validateAtomValue={(value, prevAtomObject) => {

@@ -25,7 +25,12 @@ export const validationRunner = (query) => {
         });
     }
 
+    // If there is a NQRule it invalidates the whole query.
+    // Because NQRule is a placeholder object for other types: NQAtom, NQObject.
+    // I'm not invalidating it by default, because user may change it after adding,
+    // and if I will mark it as error right away, it will make unpleasant UX.
     if (query instanceof NQRule) {
+        validationRunner.isValid = false;
         return new NQRule({
             ...query,
             valid: false,
