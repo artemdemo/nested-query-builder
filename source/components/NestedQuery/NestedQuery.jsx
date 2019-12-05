@@ -10,10 +10,10 @@ import Predicate from './Predicate/Predicate';
 import {
     updatePredicate,
     removePredicate,
-    addToParent,
     wrapQueryObject,
 } from './services/predicates';
 import validateGroups from './services/validateGroups';
+import addToParent from './services/addToParent';
 import { operatorTypes } from './constants';
 
 class NestedQuery extends React.PureComponent {
