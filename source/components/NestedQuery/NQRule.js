@@ -1,20 +1,17 @@
-import uuid from 'uuid/v4';
-import _get from 'lodash/get';
+import _isUndefined from 'lodash/isUndefined';
+import NQBaseRule from './NQBaseRule';
 
-// $ID will be used as inner unique key for rendering.
-// So react will not unmount components even if object from data model has been changed.
-export const $ID = '_$id';
-
-class NQRule {
+class NQRule extends NQBaseRule {
     /**
      * @param props {object}
      * @param props[$ID] {string}
+     * @param props.valid {boolean} - determine whether atom value is valid or not, default is `true`
      * @param data {*}
      */
     constructor(props, data = null) {
-        this[$ID] = _get(props, $ID, uuid());
-        if (data) {
-            this.data = data;
+        super(props, data);
+        if (_isUndefined(props.valid)) {
+            this.valid = props.valid;
         }
     }
 }

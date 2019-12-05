@@ -1,7 +1,7 @@
 import { predicateTypes } from './constants';
-import NQRule from './NQRule';
+import NQBaseRule from './NQBaseRule';
 
-class NQObject extends NQRule {
+class NQObject extends NQBaseRule {
     /**
      * @param props {object}
      * @param props[$ID] {string}

@@ -1,7 +1,8 @@
 import NQAtom from '../NQAtom';
 import NQObject from '../NQObject';
 import NQGroup from '../NQGroup';
-import NQRule, { $ID } from '../NQRule';
+import NQRule from '../NQRule';
+import { $ID } from '../NQBaseRule';
 
 /**
  * Receive query and replaces oldPredicate with newPredicate.

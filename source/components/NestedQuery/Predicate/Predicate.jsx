@@ -8,7 +8,7 @@ import Atom from '../Atom/Atom';
 import NQGroup from '../NQGroup';
 import NQObject from '../NQObject';
 import NQAtom from '../NQAtom';
-import { $ID } from '../NQRule';
+import { $ID } from '../NQBaseRule';
 
 class Predicate extends React.PureComponent {
     ruleContent(parentPredicate, itemPredicate) {

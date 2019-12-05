@@ -1,9 +1,9 @@
 import _get from 'lodash/get';
 import _isUndefined from 'lodash/isUndefined';
 import { predicateTypes, operatorTypes } from './constants';
-import NQRule from './NQRule';
+import NQBaseRule from './NQBaseRule';
 
-class NQGroup extends NQRule {
+class NQGroup extends NQBaseRule {
     /**
      * @param props {object}
      * @param props.operator {string}

@@ -1,8 +1,8 @@
 import _isUndefined from 'lodash/isUndefined';
 import { predicateTypes } from './constants';
-import NQRule from './NQRule';
+import NQBaseRule from './NQBaseRule';
 
-class NQAtom extends NQRule {
+class NQAtom extends NQBaseRule {
     /**
      * @param props {object}
      * @param props[$ID] {string}
