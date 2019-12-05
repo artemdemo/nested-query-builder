@@ -82,15 +82,18 @@ class RuleSelector extends React.PureComponent {
         });
         const data = {
             [$ID]: item[$ID],
-            value: undefined,
-            operator: undefined,
         };
-        if (keepValueOp) {
-            data.value = _get(this.props, 'data.value', undefined);
-            data.operator = _get(this.props, 'data.operator', undefined);
-        }
         if (item.type === predicateTypes.ATOM) {
+            if (keepValueOp) {
+                data.value = _get(this.props, 'data.value', undefined);
+                data.operator = _get(this.props, 'data.operator', undefined);
+            }
             onChange(new NQAtom({
+                // Default operator
+                operator: _get(item, 'comparisons[0]'),
+                // Default value
+                value: undefined,
+                // `data` will override `value` and `operator` (if these props are defined)
                 ...data,
                 name: item.name,
                 baseRi: item.baseRi,
