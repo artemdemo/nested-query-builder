@@ -1,14 +1,14 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { dataProp } from '../Rule/ruleProps';
-import NQGroup from '../NQGroup';
-import NQObject from '../NQObject';
 import Rule from '../Rule/Rule';
-import { $ID } from '../NQRule';
+import { dataProp } from '../Rule/ruleProps';
 import Group from '../Group/Group';
 import Object from '../Object/Object';
-import NQAtom from '../NQAtom';
 import Atom from '../Atom/Atom';
+import NQGroup from '../NQGroup';
+import NQObject from '../NQObject';
+import NQAtom from '../NQAtom';
+import { $ID } from '../NQRule';
 
 class Predicate extends React.PureComponent {
     ruleContent(parentPredicate, itemPredicate) {
