@@ -69,24 +69,23 @@ class RuleSelector extends React.PureComponent {
      * @param item.name {string}
      * @param item.value {string}
      * @param item.type {string}
-     * @param item.predicate {NQRule|NQGroup}
      * @param item.baseRi {string} - resource identifier (arbitrary id, provided by the user)
      * @param keepValueOp {boolean} - keep value and operator, don't reset them.
      *                                Usually both of them should be reseted, when Rule is changed.
      *                                But not when we update Atom after receiving data from the server.
      */
     handleChange = (item, keepValueOp = false) => {
-        const { onChange } = this.props;
+        const { onChange, data } = this.props;
         this.setState({
             selectedValue: item,
         });
-        const data = {
+        const defaultData = {
             [$ID]: item[$ID],
         };
         if (item.type === predicateTypes.ATOM) {
             if (keepValueOp) {
-                data.value = _get(this.props, 'data.value', undefined);
-                data.operator = _get(this.props, 'data.operator', undefined);
+                defaultData.value = _get(this.props, 'data.value', undefined);
+                defaultData.operator = _get(this.props, 'data.operator', undefined);
             }
             onChange(new NQAtom({
                 // Default operator
@@ -94,13 +93,14 @@ class RuleSelector extends React.PureComponent {
                 // Default value
                 value: undefined,
                 // `data` will override `value` and `operator` (if these props are defined)
-                ...data,
+                ...defaultData,
                 name: item.name,
                 baseRi: item.baseRi,
             }, item));
         } else if (item.type === predicateTypes.OBJECT) {
             onChange(new NQObject({
                 ...data,
+                ...defaultData,
                 name: item.name,
                 baseRi: item.baseRi,
                 // `object` could have only one predicate.
@@ -133,10 +133,7 @@ class RuleSelector extends React.PureComponent {
                     if (selectedValue) {
                         // Here I'm calling `handleChange`,
                         // this way NQAtom or NQObject will be wrapped including also original data.
-                        this.handleChange({
-                            ...data,
-                            ...selectedValue,
-                        }, true);
+                        this.handleChange(selectedValue, true);
                     } else {
                         this.setState({
                             selectedValue: SELECT_PLACEHOLDER,
