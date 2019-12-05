@@ -10,7 +10,7 @@ class NQRule extends NQBaseRule {
      */
     constructor(props, data = null) {
         super(props, data);
-        if (_isUndefined(props.valid)) {
+        if (_isUndefined(props.valid) === false) {
             this.valid = props.valid;
         }
     }
