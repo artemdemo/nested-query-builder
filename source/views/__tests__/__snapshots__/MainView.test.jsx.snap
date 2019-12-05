@@ -34,7 +34,7 @@ Array [
     onClick={[Function]}
     type="submit"
   >
-    Set saved query
+    Load saved query
   </button>,
   <hr />,
   <div
