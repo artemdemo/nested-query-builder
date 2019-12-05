@@ -7,12 +7,11 @@ import NQRule from './NQRule';
 import NQGroup from './NQGroup';
 import NQAtom from './NQAtom';
 import Predicate from './Predicate/Predicate';
-import {
-    updatePredicate,
-    removePredicate,
-    addToParent,
-    wrapQueryObject,
-} from './services/predicates';
+import removePredicate from './services/removePredicate';
+import wrapQueryObject from './services/wrapQueryObject';
+import updatePredicate from './services/updatePredicate';
+import validateGroups from './services/validateGroups';
+import addToParent from './services/addToParent';
 import { operatorTypes } from './constants';
 
 class NestedQuery extends React.PureComponent {
@@ -94,6 +93,18 @@ class NestedQuery extends React.PureComponent {
             }
         }
     }
+
+    /**
+     * Proactively validate query.
+     * As a result errors will be highlighted.
+     * @public
+     * @return {boolean}
+     */
+    validate = () => {
+        const validationGroupsResults = validateGroups(this.state.query);
+        this.updateQuery(validationGroupsResults.query);
+        return validationGroupsResults.isValid;
+    };
 
     addRule = () => {
         // If there is only one rule, it shouldn't be wrapped in NQGroup (server requirements)

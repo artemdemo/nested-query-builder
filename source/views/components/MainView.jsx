@@ -1,9 +1,10 @@
+/* eslint-disable react/sort-comp */
 import React from 'react';
 import _get from 'lodash/get';
 import events, { eventNames } from '../../services/events';
 import NestedQuery from '../../components/NestedQuery/NestedQuery';
 import Button from '../../components/Button/Button';
-import { clearQuery } from '../../components/NestedQuery/services/predicates';
+import clearQuery from '../../components/NestedQuery/services/clearQuery';
 import { loadPredicates } from '../../model/predicates/predicatesReq';
 
 class MainView extends React.PureComponent {
@@ -13,6 +14,8 @@ class MainView extends React.PureComponent {
         shouldClearQuery: true,
         queryIsValid: true,
     };
+
+    nestedQueryRef = React.createRef();
 
     componentDidMount() {
         events.on(eventNames.SET_QUERY, (rawQuery) => {
@@ -43,9 +46,16 @@ class MainView extends React.PureComponent {
                         }
                         return true;
                     }}
+                    ref={this.nestedQueryRef}
                 />
                 <br />
-                <Button>
+                <Button
+                    onClick={() => {
+                        this.setState({
+                            queryIsValid: this.nestedQueryRef.current.validate(),
+                        });
+                    }}
+                >
                     Validate query
                 </Button>
                 <hr />

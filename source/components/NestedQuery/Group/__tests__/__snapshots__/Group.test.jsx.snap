@@ -5,19 +5,24 @@ exports[`Group default render 1`] = `
   className="group group_empty"
 >
   <div
-    data-mock="GroupOperator"
+    className="group__content"
   >
-    {
+    <div
+      data-mock="GroupOperator"
+    >
+      {
   "data": {
     "operator": "AND",
     "predicate_type": "PredicateGroup",
-    "predicates": []
+    "predicates": [],
+    "valid": true
   }
 }
+    </div>
+    <div
+      className=""
+    />
   </div>
-  <div
-    className=""
-  />
 </div>
 `;
 
@@ -26,9 +31,12 @@ exports[`Group should render with 1 predicate 1`] = `
   className="group"
 >
   <div
-    data-mock="GroupOperator"
+    className="group__content"
   >
-    {
+    <div
+      data-mock="GroupOperator"
+    >
+      {
   "data": {
     "operator": "AND",
     "predicate_type": "PredicateGroup",
@@ -37,14 +45,16 @@ exports[`Group should render with 1 predicate 1`] = `
         "predicate_type": "PredicateAtom",
         "valid": true
       }
-    ]
+    ],
+    "valid": true
   }
 }
-  </div>
-  <div
-    className=""
-  >
-    some child
+    </div>
+    <div
+      className=""
+    >
+      some child
+    </div>
   </div>
 </div>
 `;
@@ -54,9 +64,12 @@ exports[`Group should render with 2 predicates 1`] = `
   className="group group_more-then-one-child"
 >
   <div
-    data-mock="GroupOperator"
+    className="group__content"
   >
-    {
+    <div
+      data-mock="GroupOperator"
+    >
+      {
   "data": {
     "operator": "AND",
     "predicate_type": "PredicateGroup",
@@ -69,14 +82,16 @@ exports[`Group should render with 2 predicates 1`] = `
         "predicate_type": "PredicateAtom",
         "valid": true
       }
-    ]
+    ],
+    "valid": true
   }
 }
-  </div>
-  <div
-    className="group-content"
-  >
-    some child
+    </div>
+    <div
+      className="group-content"
+    >
+      some child
+    </div>
   </div>
 </div>
 `;
@@ -86,20 +101,25 @@ exports[`Group should render with children 1`] = `
   className="group group_empty"
 >
   <div
-    data-mock="GroupOperator"
+    className="group__content"
   >
-    {
+    <div
+      data-mock="GroupOperator"
+    >
+      {
   "data": {
     "operator": "AND",
     "predicate_type": "PredicateGroup",
-    "predicates": []
+    "predicates": [],
+    "valid": true
   }
 }
-  </div>
-  <div
-    className=""
-  >
-    some child
+    </div>
+    <div
+      className=""
+    >
+      some child
+    </div>
   </div>
 </div>
 `;

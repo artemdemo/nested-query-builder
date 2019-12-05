@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import _get from 'lodash/get';
 import Icon from '../../Icon/Icon';
 import NQGroup from '../NQGroup';
 import NQObject from '../NQObject';

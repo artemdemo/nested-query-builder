@@ -15,8 +15,11 @@ class Rule extends React.PureComponent {
     };
 
     onAddGroup = () => {
-        const { parentGroup, onAddGroup } = this.props;
-        onAddGroup(parentGroup);
+        const { parentGroup, parent, onAddGroup } = this.props;
+        // If there is no `parentGroup`, then it means,
+        // that we're dealing with `NQObject`, that has one child.
+        // In this case I need to pass `parent` itself.
+        onAddGroup(parentGroup || parent);
     };
 
     onDelete = () => {

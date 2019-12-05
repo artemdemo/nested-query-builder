@@ -1,5 +1,4 @@
 .group {
-    padding: 0 0 3px 7px;
     border-left: 1px solid #d3d3d3;
     position: relative;
     margin-bottom: 10px;
@@ -14,6 +13,22 @@
         bottom: 0;
     }
 }
+    .group_error {
+        border-color: rgb(244, 67, 54);
+
+        &::after {
+            border-color: rgb(244, 67, 54);
+        }
+    }
+
+    .group__content {
+        padding: 5px 0 1px 7px;
+        display: inline-block;
+        border-radius: 0 5px 5px 0;
+    }
+        .group__content_error {
+            background: rgba(244, 67, 54, 0.3);
+        }
 
 .group + .group {
     margin-top: 5px;

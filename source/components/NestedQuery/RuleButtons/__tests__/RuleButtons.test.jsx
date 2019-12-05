@@ -32,51 +32,15 @@ describe('RuleButtons', () => {
         expect(tree).toMatchSnapshot();
     });
 
-    it('should render delete button NQObject', () => {
+    it('should render delete button', () => {
         const tree = renderer.create(
             <RuleButtons
                 parent={new NQObject({
-                    predicate: new NQGroup({
-                        predicates: [
-                            new NQAtom({}),
-                            new NQAtom({}),
-                        ],
-                    }),
+                    predicate: new NQAtom({}),
                 })}
             />,
         ).toJSON();
 
         expect(tree).toMatchSnapshot();
-    });
-
-    describe('should render delete button', () => {
-        it('with NQGroup', () => {
-            const tree = renderer.create(
-                <RuleButtons
-                    parent={new NQObject({
-                        predicate: new NQGroup({
-                            predicates: [
-                                new NQAtom({}),
-                                new NQAtom({}),
-                            ],
-                        }),
-                    })}
-                />,
-            ).toJSON();
-
-            expect(tree).toMatchSnapshot();
-        });
-
-        it('without NQGroup', () => {
-            const tree = renderer.create(
-                <RuleButtons
-                    parent={new NQObject({
-                        predicate: new NQAtom({}),
-                    })}
-                />,
-            ).toJSON();
-
-            expect(tree).toMatchSnapshot();
-        });
     });
 });
