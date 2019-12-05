@@ -20,6 +20,13 @@
             border-color: rgb(244, 67, 54);
         }
     }
+    .group_warning {
+        border-color: rgb(244, 153, 47);
+
+        &::after {
+            border-color: rgb(244, 153, 47);
+        }
+    }
 
     .group__content {
         padding: 5px 7px 1px 7px;
@@ -29,14 +36,13 @@
         .group__content_error {
             background: rgba(244, 67, 54, 0.3);
         }
+        .group__content_warning {
+            background: rgba(244, 153, 47, 0.3);
+        }
 
 .group + .group {
     margin-top: 5px;
 }
-
-    .group_empty {
-        display: none;
-    }
     .group_more-then-one-child {
         margin-left: 20px;
     }
