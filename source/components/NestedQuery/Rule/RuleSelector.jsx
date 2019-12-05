@@ -5,7 +5,6 @@ import Loading from '../Loading/Loading';
 import NQObject from '../NQObject';
 import NQAtom from '../NQAtom';
 import NQRule from '../NQRule';
-import NQGroup from '../NQGroup';
 import { $ID } from '../NQBaseRule';
 import Select from '../../Select/Select';
 import { predicateTypes } from '../constants';
@@ -70,6 +69,7 @@ class RuleSelector extends React.PureComponent {
      * @param item.name {string}
      * @param item.value {string}
      * @param item.type {string}
+     * @param item.predicate {NQRule|NQGroup}
      * @param item.baseRi {string} - resource identifier (arbitrary id, provided by the user)
      * @param keepValueOp {boolean} - keep value and operator, don't reset them.
      *                                Usually both of them should be reseted, when Rule is changed.
@@ -98,13 +98,6 @@ class RuleSelector extends React.PureComponent {
                 name: item.name,
                 baseRi: item.baseRi,
             }, item));
-        } else if (item.type === predicateTypes.GROUP) {
-            onChange(new NQGroup({
-                ...data,
-                // By default I'm adding general `NQRule`.
-                // It will be placeholder for the next selection.
-                predicates: [new NQRule({})],
-            }, item));
         } else if (item.type === predicateTypes.OBJECT) {
             onChange(new NQObject({
                 ...data,
@@ -113,7 +106,7 @@ class RuleSelector extends React.PureComponent {
                 // `object` could have only one predicate.
                 // By default I'm adding general `NQRule`.
                 // If we'll need more rules, then root rule should be replaced with group.
-                predicate: new NQRule({}),
+                predicate: item.predicate || new NQRule({}),
             }, item));
         }
     };
@@ -139,8 +132,11 @@ class RuleSelector extends React.PureComponent {
                     const selectedValue = selectList.find(item => item.baseRi === data.baseRi);
                     if (selectedValue) {
                         // Here I'm calling `handleChange`,
-                        // this way NQAtom will be wrapped including also original data.
-                        this.handleChange(selectedValue, true);
+                        // this way NQAtom or NQObject will be wrapped including also original data.
+                        this.handleChange({
+                            ...data,
+                            ...selectedValue,
+                        }, true);
                     } else {
                         this.setState({
                             selectedValue: SELECT_PLACEHOLDER,

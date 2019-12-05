@@ -1,0 +1,66 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`<MainView> Simple render 1`] = `
+Array [
+  <div
+    data-mock="NestedQuery"
+  >
+    {
+  "query": null
+}
+  </div>,
+  <br />,
+  <button
+    className="button btn btn-light"
+    disabled={false}
+    onClick={[Function]}
+    type="submit"
+  >
+    Validate query
+  </button>,
+  " ",
+  <button
+    className="button btn btn-light"
+    disabled={true}
+    onClick={[Function]}
+    type="submit"
+  >
+    Save current query
+  </button>,
+  " ",
+  <button
+    className="button btn btn-light"
+    disabled={true}
+    onClick={[Function]}
+    type="submit"
+  >
+    Load saved query
+  </button>,
+  <hr />,
+  <div
+    className="form-group form-check"
+  >
+    <input
+      checked={true}
+      className="form-check-input"
+      id="clearQuery"
+      onChange={[Function]}
+      type="checkbox"
+    />
+    <label
+      className="form-check-label"
+      htmlFor="clearQuery"
+    >
+      Clear query
+    </label>
+  </div>,
+  <hr />,
+  <pre>
+    queryIsValid: 
+    true
+  </pre>,
+  <pre>
+    {}
+  </pre>,
+]
+`;
