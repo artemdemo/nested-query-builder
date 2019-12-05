@@ -1,5 +1,4 @@
 import _without from 'lodash/without';
-import _omit from 'lodash/omit';
 import { predicateTypes } from '../constants';
 import NQRule, { $ID } from '../NQRule';
 import NQAtom from '../NQAtom';
