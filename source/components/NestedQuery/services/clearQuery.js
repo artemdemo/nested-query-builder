@@ -8,7 +8,7 @@ import NQGroup from '../NQGroup';
  * @return {object}
  */
 const clearQuery = (query) => {
-    const omittedProps = ['_$id', 'data'];
+    const omittedProps = ['_$id', 'data', 'valid'];
     if (query instanceof NQObject) {
         const clearedObj = _omit(query, omittedProps);
         clearedObj.predicate = clearQuery(clearedObj.predicate);

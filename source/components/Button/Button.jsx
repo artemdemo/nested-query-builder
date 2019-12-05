@@ -2,14 +2,17 @@ import React from 'react';
 import classnames from 'classnames';
 import PropTypes from 'prop-types';
 
+import './Button.less';
+
 /**
  * Buttons
  *
  * @link https://getbootstrap.com/docs/4.0/components/buttons/
  */
 const Button = (props) => {
-    const { type, className, lg, sm, primary, danger, block, onClick } = props;
+    const { type, className, lg, sm, primary, danger, block, disabled, onClick } = props;
     const buttonClass = classnames(className, {
+        button: true,
         btn: true,
         'btn-lg': lg,
         'btn-sm': sm,
@@ -23,6 +26,7 @@ const Button = (props) => {
             className={buttonClass}
             onClick={e => onClick && onClick(e)}
             type={type}
+            disabled={disabled}
         >
             {props.children}
         </button>
@@ -37,6 +41,7 @@ Button.propTypes = {
     primary: PropTypes.bool,
     danger: PropTypes.bool,
     block: PropTypes.bool,
+    disabled: PropTypes.bool,
     onClick: PropTypes.func,
 };
 
@@ -48,6 +53,7 @@ Button.defaultProps = {
     primary: false,
     danger: false,
     block: false,
+    disabled: false,
     onClick: null,
 };
 

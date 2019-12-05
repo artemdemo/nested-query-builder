@@ -7,6 +7,8 @@ import Button from '../../components/Button/Button';
 import clearQuery from '../../components/NestedQuery/services/clearQuery';
 import { loadPredicates } from '../../model/predicates/predicatesReq';
 
+const STORED_QUERY = 'STORED_QUERY';
+
 class MainView extends React.PureComponent {
     state = {
         query: null,
@@ -21,6 +23,33 @@ class MainView extends React.PureComponent {
         events.on(eventNames.SET_QUERY, (rawQuery) => {
             this.setState({ rawQuery });
         });
+    }
+
+    renderButtons() {
+        return (
+            <React.Fragment>
+                <Button
+                    onClick={() => {
+                        this.setState({
+                            queryIsValid: this.nestedQueryRef.current.validate(),
+                        });
+                    }}
+                >
+                    Validate query
+                </Button>
+                {' '}
+                <Button
+                    onClick={() => {
+                        if (this.nestedQueryRef.current.validate()) {
+                            localStorage.setItem(STORED_QUERY, JSON.stringify(clearQuery(this.state.query)));
+                        }
+                    }}
+                    disabled={!this.state.query}
+                >
+                    Save current query
+                </Button>
+            </React.Fragment>
+        );
     }
 
     render() {
@@ -49,15 +78,7 @@ class MainView extends React.PureComponent {
                     ref={this.nestedQueryRef}
                 />
                 <br />
-                <Button
-                    onClick={() => {
-                        this.setState({
-                            queryIsValid: this.nestedQueryRef.current.validate(),
-                        });
-                    }}
-                >
-                    Validate query
-                </Button>
+                {this.renderButtons()}
                 <hr />
                 <div className='form-group form-check'>
                     <input
