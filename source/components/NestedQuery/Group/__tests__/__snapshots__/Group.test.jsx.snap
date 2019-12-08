@@ -2,7 +2,7 @@
 
 exports[`Group default render 1`] = `
 <div
-  className="group group_empty"
+  className="group"
 >
   <div
     className="group__content"
@@ -28,10 +28,10 @@ exports[`Group default render 1`] = `
 
 exports[`Group should render with 1 predicate 1`] = `
 <div
-  className="group"
+  className="group group_warning"
 >
   <div
-    className="group__content"
+    className="group__content group__content_warning"
   >
     <div
       data-mock="GroupOperator"
@@ -98,7 +98,7 @@ exports[`Group should render with 2 predicates 1`] = `
 
 exports[`Group should render with children 1`] = `
 <div
-  className="group group_empty"
+  className="group"
 >
   <div
     className="group__content"
