@@ -4,7 +4,7 @@ import NQGroup from '../NQGroup';
 
 /**
  * Clear custom properties from the query.
- * @param query {NQGroup|NQRule}
+ * @param query {NQGroup|NQObject|NQRule}
  * @return {object}
  */
 const clearQuery = (query) => {
