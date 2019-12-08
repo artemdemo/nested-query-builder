@@ -12,7 +12,7 @@ const Group = (props) => {
         <div
             className={classnames({
                 group: true,
-                group_warning: data.predicates.length === 1,
+                group_warning: data.valid && data.predicates.length === 1,
                 'group_more-then-one-child': data.predicates.length > 1,
                 group_error: !data.valid,
             })}
@@ -21,7 +21,7 @@ const Group = (props) => {
                 className={classnames({
                     group__content: true,
                     group__content_error: !data.valid,
-                    group__content_warning: data.predicates.length === 1,
+                    group__content_warning: data.valid && data.predicates.length === 1,
                 })}
             >
                 <GroupOperator
