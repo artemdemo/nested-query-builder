@@ -4,7 +4,7 @@ import NQGroup from '../NQGroup';
 /**
  * Add given child object to the parent.
  * Will return new parent predicate, that should be placed instead of the former.
- * @param parent {NQObject|NQGroup}
+ * @param parent {NQObject|NQGroup|*}
  * @param child {*}
  * @return {NQObject|NQGroup|null}
  */
