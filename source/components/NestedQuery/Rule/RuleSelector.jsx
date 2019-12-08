@@ -107,10 +107,18 @@ class RuleSelector extends React.PureComponent {
                 ...defaultData,
                 name: item.name,
                 baseRi: item.baseRi,
-                // `object` could have only one predicate.
-                // By default I'm adding general `NQRule`.
-                // If we'll need more rules, then root rule should be replaced with group.
-                predicate: item.predicate || new NQRule({}),
+                predicate: (() => {
+                    // If there is no `data` in the object, then I assume that it's part of the predefined query.
+                    // (That has been loaded from the server)
+                    // In this case I want to keep predicate as is.
+                    if (!data.data) {
+                        return data.predicate;
+                    }
+                    // `object` could have only one predicate.
+                    // When adding new NQObject, it will by default have general `NQRule`.
+                    // If we'll need more rules, then root rule should be replaced with group.
+                    return item.predicate || new NQRule({});
+                })(),
             }, item));
         }
     };
