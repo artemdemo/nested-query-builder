@@ -17,20 +17,14 @@ describe('NQRule', () => {
         expect(rule).toBeInstanceOf(NQBaseRule);
         expect(rule.data).toBe(undefined);
         expect(rule._$id).toBe(uuid);
+        expect(rule.valid).toBe(true);
     });
 
-    it('should define with data', () => {
+    it('should define valid', () => {
         const data = {};
-        const rule = new NQRule({}, data);
-        expect(rule.data).toBe(data);
-        expect(rule._$id).toBe(uuid);
-    });
-
-    it('should define with $id', () => {
-        const props = {
-            _$id: 'custom-123',
-        };
-        const rule = new NQRule(props);
-        expect(rule._$id).toBe(props._$id);
+        const rule = new NQRule({
+            valid: false,
+        }, data);
+        expect(rule.valid).toBe(false);
     });
 });
