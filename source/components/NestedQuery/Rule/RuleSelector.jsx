@@ -111,7 +111,7 @@ class RuleSelector extends React.PureComponent {
                     // If there is no `data` in the object, then I assume that it's part of the predefined query.
                     // (That has been loaded from the server)
                     // In this case I want to keep predicate as is.
-                    if (!data.data) {
+                    if (!data.data && data.name) {
                         return data.predicate;
                     }
                     // `object` could have only one predicate.
