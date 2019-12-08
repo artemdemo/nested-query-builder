@@ -41,4 +41,12 @@ describe('NQGroup', () => {
         const group = new NQGroup(props);
         expect(group._$id).toBe(props._$id);
     });
+
+    it('should define valid', () => {
+        const props = {
+            valid: false,
+        };
+        const group = new NQGroup(props);
+        expect(group.valid).toBe(props.valid);
+    });
 });
