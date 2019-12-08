@@ -33,6 +33,10 @@ class RuleSelector extends React.PureComponent {
         const { data } = this.props;
         const isNQObject = data instanceof NQObject;
         const isNQAtom = data instanceof NQAtom;
+        // Component will be remounted when user add second child.
+        // In this case we're checking reference to saved data,
+        // and if there is one - we'll use it in component.
+        // See also `componentWillUnmount()` for more information.
         if (RuleSelector.refDataMap.has(data)) {
             this.setState({
                 selectList: RuleSelector.refDataMap.get(data),
@@ -57,7 +61,7 @@ class RuleSelector extends React.PureComponent {
             // Here I'm saving reference to the original data object with list of options.
             // I need it to solve issue related to NQObject.predicate :
             // When there is only one child, it shouldn't be wrapped in NQGroup,
-            // but if we're adding an addition child, then we need to wrap it in NQGroup.
+            // but if we're adding an additional child, then we need to wrap it in NQGroup.
             // It causes remounting of the Rules and I need to save data in the process.
             RuleSelector.refDataMap.set(data, this.state.selectList);
         }
