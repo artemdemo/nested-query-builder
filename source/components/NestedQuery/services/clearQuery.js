@@ -9,17 +9,16 @@ import NQGroup from '../NQGroup';
  */
 const clearQuery = (query) => {
     const omittedProps = ['_$id', 'data', 'valid'];
+    const clearedQuery = _omit(query, omittedProps);
     if (query instanceof NQObject) {
-        const clearedObj = _omit(query, omittedProps);
-        clearedObj.predicate = clearQuery(clearedObj.predicate);
-        return clearedObj;
+        clearedQuery.predicate = clearQuery(clearedQuery.predicate);
+        return clearedQuery;
     }
     if (query instanceof NQGroup) {
-        const clearedGroup = _omit(query, omittedProps);
-        clearedGroup.predicates = clearedGroup.predicates.map(clearQuery);
-        return clearedGroup;
+        clearedQuery.predicates = clearedQuery.predicates.map(clearQuery);
+        return clearedQuery;
     }
-    return _omit(query, omittedProps);
+    return clearedQuery;
 };
 
 export default clearQuery;
