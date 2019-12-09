@@ -17,7 +17,7 @@ export const isEmptyGroup = (predicate) => {
  * Remove predicate from the given query
  * @param query {NQObject|NQGroup|NQRule} - original query object
  * @param predicate {NQObject|NQRule} - predicate that need to be deleted
- * @returns {NQRule|NQGroup}
+ * @returns {NQRule|NQGroup|NQObject}
  */
 const removePredicate = (query, predicate) => {
     if (query instanceof NQGroup) {
