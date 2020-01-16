@@ -123,35 +123,38 @@ class RuleSelector extends React.PureComponent {
         }
     };
 
+    updateSelectList = (options) => {
+        const { data } = this.props;
+        const selectList = [
+            SELECT_PLACEHOLDER,
+            ...options.map(item => ({
+                ...item,
+                value: item.baseRi,
+            })),
+        ];
+        this.setState({
+            selectList,
+            loading: false,
+        });
+        const selectedValue = selectList.find(item => item.baseRi === data.baseRi);
+        if (selectedValue) {
+            // Here I'm calling `handleChange`,
+            // this way NQAtom or NQObject will be wrapped including also original data.
+            this.handleChange(selectedValue, true);
+        } else {
+            this.setState({
+                selectedValue: SELECT_PLACEHOLDER,
+            });
+        }
+    };
+
     requestData() {
-        const { onRequestData, data } = this.props;
+        const { onRequestData } = this.props;
         const result = onRequestData();
         if (result instanceof Promise) {
             this.setState({ loading: true });
             result
-                .then((options) => {
-                    const selectList = [
-                        SELECT_PLACEHOLDER,
-                        ...options.map(item => ({
-                            ...item,
-                            value: item.baseRi,
-                        })),
-                    ];
-                    this.setState({
-                        selectList,
-                        loading: false,
-                    });
-                    const selectedValue = selectList.find(item => item.baseRi === data.baseRi);
-                    if (selectedValue) {
-                        // Here I'm calling `handleChange`,
-                        // this way NQAtom or NQObject will be wrapped including also original data.
-                        this.handleChange(selectedValue, true);
-                    } else {
-                        this.setState({
-                            selectedValue: SELECT_PLACEHOLDER,
-                        });
-                    }
-                })
+                .then(this.updateSelectList)
                 .catch((err) => {
                     this.setState({
                         loading: false,
@@ -160,10 +163,10 @@ class RuleSelector extends React.PureComponent {
                     console.error(err);
                 });
         } else {
-            this.setState({
-                selectList: result,
-                loading: false,
-            });
+            // I'm wrapping update in promise anyway in order to gradually update query.
+            // Otherwise render will not be correct for nested queries.
+            // The problem is related to the fact, that I use a lot of objects by reference.
+            Promise.resolve(result).then(this.updateSelectList);
         }
     }
 
