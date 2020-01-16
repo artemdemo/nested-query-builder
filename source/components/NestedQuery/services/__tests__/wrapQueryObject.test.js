@@ -6,7 +6,19 @@ import wrapQueryObject from '../wrapQueryObject';
 
 jest.mock('uuid/v4');
 
+const originConsole = console;
+
 describe('wrapQueryObject', () => {
+    beforeAll(() => {
+        console = {
+            error: () => {},
+        };
+    });
+
+    afterAll(() => {
+        console = originConsole;
+    });
+
     it('should return NQAtom', () => {
         const props = {
             predicate_type: predicateTypes.ATOM,
