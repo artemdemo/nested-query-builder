@@ -7,10 +7,10 @@ import { $ID } from '../NQBaseRule';
 /**
  * Receive query and replaces oldPredicate with newPredicate.
  * The result is updated query object, that should replace the previous one.
- * @param query {NQAtom|NQObject|NQGroup}
+ * @param query {NQAtom|NQObject|NQGroup|NQRule}
  * @param oldPredicate {NQAtom|NQObject|NQGroup|NQRule}
  * @param newPredicate {NQAtom|NQObject|NQGroup|NQRule}
- * @return {NQAtom|NQGroup}
+ * @return {NQAtom|NQObject|NQGroup|NQRule}
  */
 const updatePredicate = (query, oldPredicate, newPredicate) => {
     if (query === oldPredicate) {
@@ -49,19 +49,8 @@ const updatePredicate = (query, oldPredicate, newPredicate) => {
         }
     }
 
-    const Predicate = (() => {
-        switch (true) {
-            case query instanceof NQAtom:
-                return NQAtom;
-            case query instanceof NQObject:
-                return NQObject;
-            case query instanceof NQGroup:
-                return NQGroup;
-        }
-        return null;
-    })();
     if (query instanceof NQGroup) {
-        return new Predicate({
+        return new NQGroup({
             ...query,
             predicates: query.predicates.map((item) => {
                 return updatePredicate(item, oldPredicate, newPredicate);
@@ -69,7 +58,7 @@ const updatePredicate = (query, oldPredicate, newPredicate) => {
         }, query.data);
     }
     if (query instanceof NQObject) {
-        return new Predicate({
+        return new NQObject({
             ...query,
             predicate: updatePredicate(query.predicate, oldPredicate, newPredicate),
         }, query.data);

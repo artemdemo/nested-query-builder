@@ -15,15 +15,20 @@ export const isEmptyGroup = (predicate) => {
 
 /**
  * Remove predicate from the given query
- * @param query {NQObject|NQGroup|NQRule} - original query object
- * @param predicate {NQObject|NQRule} - predicate that need to be deleted
- * @returns {NQRule|NQGroup|NQObject}
+ * @param query {NQObject|NQGroup|NQRule|NQAtom} - original query object
+ * @param predicate {NQObject|NQGroup|NQRule|NQAtom} - predicate that need to be deleted
+ * @param dropGroupWrapForOneChild {boolean} - drop group wrap if after deleting there is only one child in it.
+ *                                             By default it's `false`, because we don't want it to happen to NQGroup.
+ *                                             But in case of NQObject, it's desired behaviour -
+ *                                             `child` should be converted to single predicate,
+ *                                             in case it is group and has only one predicate.
+ * @returns {NQObject|NQGroup|NQRule|NQAtom}
  */
-const removePredicate = (query, predicate) => {
+const removePredicate = (query, predicate, dropGroupWrapForOneChild = false) => {
     if (query instanceof NQGroup) {
         if (query.predicates.includes(predicate)) {
             const predicates = _without(query.predicates, predicate);
-            if (predicates.length === 1) {
+            if (dropGroupWrapForOneChild && predicates.length === 1) {
                 return predicates[0];
             }
             return new NQGroup({
@@ -41,12 +46,31 @@ const removePredicate = (query, predicate) => {
 
     if (query instanceof NQObject) {
         if (query.predicate instanceof NQGroup) {
+            const childAfterRemoving = removePredicate(query.predicate, predicate, true);
+            return new NQObject({
+                ...query,
+                predicate: (() => {
+                    // If child of the object is an empty group (user deleted the last child),
+                    // then I will replace it with an empty rule.
+                    // In this case it's ok, since user will still be able to delete NQObject object itself.
+                    if (isEmptyGroup(childAfterRemoving)) {
+                        return new NQRule({});
+                    }
+                    return childAfterRemoving;
+                })(),
+            }, query.data);
+        }
+        if (query.predicate === predicate) {
+            return new NQObject({
+                ...query,
+                predicate: new NQRule({}),
+            }, query.data);
+        }
+        if (query.predicate instanceof NQObject) {
             return new NQObject({
                 ...query,
                 predicate: removePredicate(query.predicate, predicate),
             }, query.data);
-        } else if (query.predicate === predicate) {
-            query.predicate = new NQRule({});
         }
     }
 
