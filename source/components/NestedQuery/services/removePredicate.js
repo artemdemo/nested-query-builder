@@ -17,20 +17,12 @@ export const isEmptyGroup = (predicate) => {
  * Remove predicate from the given query
  * @param query {NQObject|NQGroup|NQRule|NQAtom} - original query object
  * @param predicate {NQObject|NQGroup|NQRule|NQAtom} - predicate that need to be deleted
- * @param dropGroupWrapForOneChild {boolean} - drop group wrap if after deleting there is only one child in it.
- *                                             By default it's `false`, because we don't want it to happen to NQGroup.
- *                                             But in case of NQObject, it's desired behaviour -
- *                                             `child` should be converted to single predicate,
- *                                             in case it is group and has only one predicate.
  * @returns {NQObject|NQGroup|NQRule|NQAtom}
  */
-const removePredicate = (query, predicate, dropGroupWrapForOneChild = false) => {
+const removePredicate = (query, predicate) => {
     if (query instanceof NQGroup) {
         if (query.predicates.includes(predicate)) {
             const predicates = _without(query.predicates, predicate);
-            if (dropGroupWrapForOneChild && predicates.length === 1) {
-                return predicates[0];
-            }
             return new NQGroup({
                 ...query,
                 predicates,
@@ -46,7 +38,7 @@ const removePredicate = (query, predicate, dropGroupWrapForOneChild = false) => 
 
     if (query instanceof NQObject) {
         if (query.predicate instanceof NQGroup) {
-            const childAfterRemoving = removePredicate(query.predicate, predicate, true);
+            const childAfterRemoving = removePredicate(query.predicate, predicate);
             return new NQObject({
                 ...query,
                 predicate: (() => {
@@ -55,6 +47,11 @@ const removePredicate = (query, predicate, dropGroupWrapForOneChild = false) => 
                     // In this case it's ok, since user will still be able to delete NQObject object itself.
                     if (isEmptyGroup(childAfterRemoving)) {
                         return new NQRule({});
+                    }
+                    // In case child is group with only one predicate,
+                    // it should be replaced with the child predicate.
+                    if (childAfterRemoving instanceof NQGroup && childAfterRemoving.predicates.length === 1) {
+                        return childAfterRemoving.predicates[0];
                     }
                     return childAfterRemoving;
                 })(),
