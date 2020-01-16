@@ -35,7 +35,7 @@ describe('clearQuery', () => {
     it('should omit for NQGroup', () => {
         const props = {
             predicate_type: predicateTypes.GROUP,
-            operator: 'AND',
+            group_operator: 'AND',
             predicates: [
                 { baseRi: '123-abc' },
                 { baseRi: '456-abc' },

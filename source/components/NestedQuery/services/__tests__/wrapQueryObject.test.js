@@ -43,7 +43,7 @@ describe('wrapQueryObject', () => {
     it('should return NQGroup', () => {
         const props = {
             predicate_type: predicateTypes.GROUP,
-            operator: 'AND',
+            group_operator: 'AND',
             predicates: [
                 {
                     predicate_type: predicateTypes.ATOM,

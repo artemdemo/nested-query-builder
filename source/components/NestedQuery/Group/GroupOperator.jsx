@@ -17,7 +17,7 @@ const GroupOperator = (props) => {
                 'group-operator_empty': data.predicates.length <= 1,
             })}
         >
-            {data.operator}
+            {data.group_operator}
         </button>
     );
 };

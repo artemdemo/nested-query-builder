@@ -175,7 +175,7 @@ class NestedQuery extends React.PureComponent {
             this.state.query,
             group,
             new NQGroup({
-                operator: group.operator === operatorTypes.AND ? operatorTypes.OR : operatorTypes.AND,
+                group_operator: group.group_operator === operatorTypes.AND ? operatorTypes.OR : operatorTypes.AND,
                 predicates: group.predicates,
             }),
         ));

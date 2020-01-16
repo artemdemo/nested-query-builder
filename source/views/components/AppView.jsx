@@ -19,7 +19,7 @@ const customQuery = {
             name: 'Bacon',
             baseRi: 'ce4e2227-a762-4463-b2e5-103d4e7bc9d4',
             predicate: {
-                operator: 'AND',
+                group_operator: 'AND',
                 predicate_type: 'PredicateGroup',
                 predicates: [
                     {

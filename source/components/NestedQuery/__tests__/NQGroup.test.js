@@ -14,14 +14,14 @@ describe('NQGroup', () => {
 
     it('should define with props', () => {
         const props = {
-            operator: operatorTypes.OR,
+            group_operator: operatorTypes.OR,
         };
         const group = new NQGroup(props);
         expect(group).toBeInstanceOf(NQBaseRule);
         expect(group).toBeInstanceOf(NQGroup);
         expect(group.data).toBe(undefined);
         expect(group.predicate_type).toBe(predicateTypes.GROUP);
-        expect(group.operator).toBe(props.operator);
+        expect(group.group_operator).toBe(props.group_operator);
         expect(group.predicates).toEqual([]);
         expect(group._$id).toBe(uuid);
     });
@@ -30,7 +30,7 @@ describe('NQGroup', () => {
         const data = {};
         const group = new NQGroup({}, data);
         expect(group.data).toBe(data);
-        expect(group.operator).toBe(operatorTypes.AND);
+        expect(group.group_operator).toBe(operatorTypes.AND);
         expect(group._$id).toBe(uuid);
     });
 
